@@ -209,3 +209,69 @@
     padding-bottom: calc(100vw*(77/var(--width_base)));
     background: var(--color-beige-web);
 }
+.column-review{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.mrg-l-17{
+    margin-left: calc(100vw*(17/var(--width_base)));
+}
+.list-starts{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.card-comment{
+    width: calc(100vw*(387/var(--width_base)));
+    height: auto;
+
+}
+.list-comments{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100vw*(1257/var(--width_base)));
+}
+.column-comments{
+    display: flex;
+    justify-content: space-between;
+}
+.mrg-40{
+    margin-bottom: calc(100vw*(40/var(--width_base))) !important;
+}
+.column-review{
+    margin-bottom: calc(100vw*(77/var(--width_base)));
+}
+.card-more-products{
+    width: calc(100vw*(415/var(--width_base)));
+    height: calc(100vw*(259/var(--width_base)));
+    display: flex;
+}
+.img-more-products{
+    width: calc(100vw*(110/var(--width_base)));
+    height: auto; 
+}
+.title_more{
+    font-family: 'Larken';
+    font-style: normal;
+    font-weight: 900;
+    font-size: calc(100vw*(35/var(--width_base)));
+    line-height: calc(100vw*(40/var(--width_base)));
+    color: var(--color-beige);
+    }
+.price_more{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(13/var(--width_base)));
+    line-height: calc(100vw*(20/var(--width_base)));
+    color: var(--color-beige);
+}
+.part-desc{
+    margin-left: calc(100vw*(29/var(--width_base)));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
