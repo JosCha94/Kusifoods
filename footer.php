@@ -1,2 +1,76 @@
 <?php
 wp_footer();
+?>
+<?php
+$link_instagram = get_field("link_instagram", 5);
+$link_facebook = get_field("link_facebook", 5);
+$link_whatsapp = get_field("link_whatsapp", 5);
+$direccion = get_field("direccion", 5);
+$email = get_field("email", 5);
+$telefonos = get_field("telefonos", 5);
+?>
+<footer>
+    <div class="container-lg">
+        <div class="head-footer">
+            <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food">
+            <div>
+                <p class="p-titulo_producto color-beige mrg-b-18">Stay Update</p>
+                <p class="p-parraf color-beige">Subscribe for recipes, updates, and more</p>
+                <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
+            </div>
+        </div>
+        <div class="body-redes">
+            <?php if ($link_instagram) : ?>
+                <a class="p-redes" target="_blank" href="<?= $link_instagram; ?>">Instagram</a>
+            <?php endif; ?>
+            <?php if ($link_facebook) : ?>
+                <a class="p-redes" target="_blank" href="<?= $link_facebook; ?>">Facebook</a>
+            <?php endif; ?>
+            <?php if ($link_whatsapp) : ?>
+                <a class="p-redes" target="_blank" href="<?= $link_whatsapp; ?>">Whatsapp</a>
+            <?php endif; ?>
+        </div>
+        <div class="body-address">
+            <div class="box-a">
+                <div>
+                    <p class="p-dir mrg-b-10">To get in touch, visit our contact page or call</p>
+                    <div>
+                        <?php
+                        $counter = 1;
+                        if (have_rows('telefonos')) :
+                            while (have_rows('telefonos')) : the_row();
+                                $sub_value = get_sub_field('telefono');
+                                if ($counter == 1) {
+                        ?>
+                                    <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?> - </a>
+                                <?php
+                                } else {
+                                ?>
+                                    <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?></a>
+                        <?php
+                                }
+                                $counter = $counter + 1;
+                            endwhile;
+                        endif;
+                        ?>
+                    </div>
+                </div>
+                <div>
+                    <?php if ($direccion) : ?>
+                        <p class="p-dir mrg-b-10">Adresse</p>
+                        <a class="p-dir p-dir-bold" href=""><?= $direccion; ?></a>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <div class="box-b">
+                <div>
+                    <?php if ($email) : ?>
+                        <p class="p-dir mrg-b-10">Email</p>
+                        <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>">kusifoods@contact.com</a>
+                    <?php endif; ?>
+                </div>
+                <p class="p-parraf color-beige-web">Copyright © 2023 - Kusi Foods. All rights reserved. </p>
+            </div>
+        </div>
+    </div>
+</footer>

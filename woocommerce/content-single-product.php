@@ -1,0 +1,217 @@
+<?php
+
+/**
+ * The template for displaying product content in the single-product.php template
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/content-single-product.php.
+ *
+ * HOWEVER, on occasion WooCommerce will need to update template files and you
+ * (the theme developer) will need to copy the new files to your theme to
+ * maintain compatibility. We try to do this as little as possible, but it does
+ * happen. When this occurs the version of the template file will be bumped and
+ * the readme will list any important changes.
+ *
+ * @see     https://docs.woocommerce.com/document/template-structure/
+ * @package WooCommerce\Templates
+ * @version 3.6.0
+ */
+
+defined('ABSPATH') || exit;
+
+global $product;
+
+/**
+ * Hook: woocommerce_before_single_product.
+ *
+ * @hooked woocommerce_output_all_notices - 10
+ */
+do_action('woocommerce_before_single_product');
+
+if (post_password_required()) {
+	echo get_the_password_form(); // WPCS: XSS ok.
+	return;
+}
+?>
+<div id="product-<?php the_ID(); ?>" <?php wc_product_class('', $product); ?>>
+	<?php
+	/**
+	 * Hook: woocommerce_before_single_product_summary.
+	 *
+	 * @hooked woocommerce_show_product_sale_flash - 10
+	 * @hooked woocommerce_show_product_images - 20
+	 */
+	// COMENTANDO ESTO NO SALE LA IMAGEN DE ARRIBA Y LA GALERIA DE IMAGENES
+	//do_action('woocommerce_before_single_product_summary');
+	?>
+	<?php
+	$id = get_the_ID();
+	$color = get_field("color_principal", $id);
+	?>
+	<div class="parent-producto">
+		<div class="slider-productos-2">
+			<?php
+			$product = new WC_product($id);
+			$attachment_ids = $product->get_gallery_image_ids();
+
+			foreach ($attachment_ids as $attachment_id) {
+				// Display the image URL
+				$Original_image_url = wp_get_attachment_url($attachment_id);
+			?>
+				<div class="slide-product" style="background: url(<?php echo $Original_image_url ?>)">
+
+				</div>
+			<?php
+			}
+			?>
+
+		</div>
+		<div class="summary entry-summary card-detail-product" style="background-color:<?php echo $color; ?> ">
+			<?php
+			/**
+			 * Hook: woocommerce_single_product_summary.
+			 *
+			 * @hooked woocommerce_template_single_title - 5
+			 * @hooked woocommerce_template_single_rating - 10
+			 * @hooked woocommerce_template_single_price - 10
+			 * @hooked woocommerce_template_single_excerpt - 20
+			 * @hooked woocommerce_template_single_add_to_cart - 30
+			 * @hooked woocommerce_template_single_meta - 40
+			 * @hooked woocommerce_template_single_sharing - 50
+			 * @hooked WC_Structured_Data::generate_product_data() - 60
+			 */
+			do_action('woocommerce_single_product_summary');
+			?>
+		</div>
+	</div>
+	<?php
+	/**
+	 * Hook: woocommerce_after_single_product_summary.
+	 *
+	 * @hooked woocommerce_output_product_data_tabs - 10
+	 * @hooked woocommerce_upsell_display - 15
+	 * @hooked woocommerce_output_related_products - 20
+	 */
+	//do_action('woocommerce_after_single_product_summary');
+	?>
+</div>
+<?php
+	$id = get_the_ID();
+	$titulo_caracteristicas= get_field("titulo_caracteristicas", $id);
+	$subtitulo_caracteristicas= get_field("subtitulo_caracteristicas", $id);
+	$color = get_field("color_principal", $id);
+	$ingredientes = get_field("detalle_ingredientes", $id);
+	$detalle_chef_tips = get_field("detalle_chef_tips", $id);
+	$detalle_presentaciones = get_field("detalle_presentaciones", $id);
+	$titulo_ingredientes = get_field("titulo_ingredientes", $id);
+	$titulo_chef_tips = get_field("titulo_chef_tips", $id);
+	$titulo_presentaciones = get_field("titulo_presentaciones", $id);
+	?>
+<section class="enjoy-meals">
+<div class="container-lg">
+	<div class="column-recipes">
+			<?php if ($titulo_caracteristicas) : ?>
+				<h2 class="color-negro w-645"><?= $titulo_caracteristicas; ?></h2>
+			<?php endif; ?>
+				<img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+	</div>
+	<p class="color-negro p-titulo_box"><?= $subtitulo_caracteristicas; ?></p>
+	<div class="row-caract mrg-top-55">
+		<?php if ($ingredientes) : ?>
+			<div class="col-caract">
+				<div class="parent-tit">
+					<svg width="92" height="62" viewBox="0 0 92 62" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M31.3319 53.3525C33.9313 54.0357 70.0926 64.5902 77.7622 60.9765C85.3018 57.424 91.7716 53.4949 91.7716 53.4949L77.9762 44.1438C73.9072 42.9788 64.0007 35.3178 64.0007 35.3178L45.6181 17.4137L32.5227 7.29242L16.8338 13.9509L16.7137 14.301L5.86883 0.477406L0.138769 4.79179L13.3921 23.3514L14.1319 23.7367L10.9095 35.6757C10.9095 35.6757 28.9325 52.7218 31.3319 53.3525Z" fill="<?= $color;?>"/></svg>
+					<p class="p-titulo_box color-negro"><?= $titulo_ingredientes; ?></p>
+				</div>
+				<p class="p-parraf color-negro"><?= $ingredientes;?></p>
+			</div>
+		<?php endif; ?>
+		<?php if ($detalle_chef_tips) : ?>
+			<div class="col-caract">
+				<div class="parent-tit">
+					<svg width="92" height="62" viewBox="0 0 92 62" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M31.3319 53.3525C33.9313 54.0357 70.0926 64.5902 77.7622 60.9765C85.3018 57.424 91.7716 53.4949 91.7716 53.4949L77.9762 44.1438C73.9072 42.9788 64.0007 35.3178 64.0007 35.3178L45.6181 17.4137L32.5227 7.29242L16.8338 13.9509L16.7137 14.301L5.86883 0.477406L0.138769 4.79179L13.3921 23.3514L14.1319 23.7367L10.9095 35.6757C10.9095 35.6757 28.9325 52.7218 31.3319 53.3525Z" fill="<?= $color;?>"/></svg>
+					<p class="p-titulo_box color-negro"><?= $titulo_chef_tips; ?></p>
+				</div>
+				<p class="p-parraf color-negro"><?= $detalle_chef_tips;?></p>
+			</div>
+		<?php endif; ?>
+		<?php if ($detalle_presentaciones) : ?>
+			<div class="col-caract">
+				<div class="parent-tit">
+					<svg width="92" height="62" viewBox="0 0 92 62" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M31.3319 53.3525C33.9313 54.0357 70.0926 64.5902 77.7622 60.9765C85.3018 57.424 91.7716 53.4949 91.7716 53.4949L77.9762 44.1438C73.9072 42.9788 64.0007 35.3178 64.0007 35.3178L45.6181 17.4137L32.5227 7.29242L16.8338 13.9509L16.7137 14.301L5.86883 0.477406L0.138769 4.79179L13.3921 23.3514L14.1319 23.7367L10.9095 35.6757C10.9095 35.6757 28.9325 52.7218 31.3319 53.3525Z" fill="<?= $color;?>"/></svg>
+					<p class="p-titulo_box color-negro"><?= $titulo_presentaciones; ?></p>
+				</div>
+				<p class="p-parraf color-negro"><?= $detalle_presentaciones;?></p>
+			</div>
+		<?php endif; ?>
+	</div>
+</div>
+</section>
+<?php
+	$id = get_the_ID();
+	$titulo_slider= get_field('titulo_slider',$id);
+	$galeria_de_imagenes= get_field('galeria_de_imagenes',$id);
+?>
+<section class="best-premium">
+	<?php if ($titulo_slider) : ?>
+		<h2 class="color-negro w-1281"><?= $titulo_slider; ?></h2>
+	<?php endif; ?>
+	
+	<?php if( have_rows('galeria_de_imagenes') ): ?>
+		<div class="galeria-de-img">
+			<?php while( have_rows('galeria_de_imagenes') ): the_row(); 
+				$image = get_sub_field('imagen');
+				?>
+				<div class="box-gallery" style="background: url(<?php echo $image['url']; ?>)">
+				</div>
+			<?php endwhile; ?>
+	</div>
+<?php endif; ?>
+
+</section>
+<section class="supermarkets">
+    <div class="container-lg">
+        <div class="column-recipes">
+            <h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
+            <img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+        </div>
+        <?php
+        $slider_markets = get_field("lista",5);
+        ?>
+        <div class="slider-market">
+            <?php foreach ($slider_markets as $item) : ?>
+                <?php
+                $item_image = $item["logo"];
+                $item_direccion = $item["direccion"];
+                $item_image_url = $item_image ? $item_image["url"] : null;
+                ?>
+                <?php if ($item_image) : ?>
+                <div class="card-maket">
+                    <img src="<?php echo $item_image['url']?>" alt="">
+                    <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
+                </div>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<section class="banner-logo">
+	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/LOGO-KUSIFOODS.png" alt="">
+</section>
+<section class="our-customers">
+<div class="container-lg">
+        <div class="column-recipes">
+            <h2 class="color-negro">Our happy customers</h2>
+            <a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Leave a comment</a>
+        </div>
+		<div class="column-review">
+			<div class="list-starts">
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323"/></svg>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323"/></svg>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323"/></svg>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323"/></svg>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323"/></svg>
+		
+			</div>
+		</div>
+</section>
+<?php do_action('woocommerce_after_single_product'); ?>

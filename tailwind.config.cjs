@@ -5,7 +5,8 @@ module.exports = {
     "./footer.php",
     "./src/**/*.{js,js,tsx,jsx}",
     "./templates/**/*.php",
-    "./partials/**/*.php"
+    "./partials/**/*.php",
+    "./page-templates/**/*.php"
   ],
   presets: [],
   darkMode: 'media', // or 'class'
