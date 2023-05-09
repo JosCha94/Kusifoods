@@ -21,7 +21,7 @@ $slider_banner = get_field("imagenes_slider");
                     <p class="description-banner p-parraf color-beige"><?= $item_text; ?></p>
                 <?php endif; ?>
                 <a href="#best-sellers">
-                    <img class="mrg-btn-123 img-scroll-down" src="http://localhost:10043/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                    <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
                 </a>
 
 
@@ -71,7 +71,7 @@ $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story">
-    <img class="img-ornament" src="http://localhost:10043/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
+    <img class="img-ornament" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
     <div class="container-lg d-flex h-100-complete">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
