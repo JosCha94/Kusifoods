@@ -193,6 +193,9 @@ line-height: calc(100vw*(40/var(--width_base)));
 .page-header, .sidebar .widget, .site-main>* {
     margin-bottom: 0px !important; 
 }
+.text-right{
+    text-align: right;
+}
 /*
 @media (min-width: 1921px) {
     *{

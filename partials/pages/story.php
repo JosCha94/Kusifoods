@@ -3,6 +3,7 @@ $imagen_de_fondo= get_field("imagen_de_fondo");
 $titulo= get_field("titulo");
 ?>
 <section class="story-banner" style="background-image: url(<?php echo $imagen_de_fondo['url']; ?>)">
+
     <?php if ($titulo) : ?>
         <h1 class="h1-other"><?= $titulo; ?></h1>
     <?php endif; ?>
@@ -13,6 +14,8 @@ $titulo_story= get_field("titulo_story");
 $descripcion_story= get_field("descripcion_story");
 ?>
 <section class="our-story-2">
+    <img class="img-der"src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-left.png" alt="Logo banner">
+    <img class="img-izq" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-right.png" alt="Logo banner">
 <p class="color-negro mrg-top-20">Our story</p>
 <?php if ($titulo_story) : ?>
     <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
@@ -29,6 +32,10 @@ $imagen_1= get_field("imagen_1");
 $imagen_2= get_field("imagen_2");
 $parrafo= get_field("parrafo");
 $parrafo_2= get_field("parrafo_2");
+$link_correo = get_field("link_correo");
+$url_link_correo = get_field("url_link_correo");
+$link_tree = get_field("link_tree");
+$url_link_tree = get_field("url_link_tree");
 ?>
 <section class="our-chef">
     <div class="container-lg content-our-chef">
@@ -38,7 +45,7 @@ $parrafo_2= get_field("parrafo_2");
                 <h2 class="color-negro p-h2 mrg-b-35-2"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-35-2"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
                 <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
@@ -56,14 +63,32 @@ $parrafo_2= get_field("parrafo_2");
                 <p class="color-negro"><?= $parrafo_2; ?></p>
             <?php endif; ?>
         </div>
+        <div class="columns-text-2">
+            <?php if ($link_correo) : ?>
+                <a class="links" href="mailto:<?= $url_link_correo; ?>"><?= $link_correo; ?></a>
+            <?php endif; ?>
+            <?php if ($link_tree) : ?>
+                <a class="links" target="_blank" href="<?= $url_link_tree; ?>"><?= $link_tree;?></a>
+            <?php endif; ?>
+        </div>
         </div>
     </div>
 </section>
 <?php
 $imagen_de_fondo_2= get_field("imagen_de_fondo_2");
+$titulo_banner_parte_1 = get_field("titulo_banner_parte_1");
+$titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
 ?>
 <section class="secondary-banner" style="background-image: url(<?= $imagen_de_fondo_2['url']; ?>);">
-
+<div class="content-text-exp">
+    <?php if ($titulo_banner_parte_1) : ?>
+        <p class="text-one-exp p-titulo_producto color-beige text-right"><?= $titulo_banner_parte_1; ?></p>
+    <?php endif; ?>
+    <img class="img-exp" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-119.png" alt="Imagen cetrada">
+    <?php if ($titulo_banner_parte_2) : ?>
+        <p class="text-one-exp p-titulo_producto color-beige"><?= $titulo_banner_parte_2; ?></p>
+    <?php endif; ?>
+</div>
 </section>
 <?php
 $titulo_chef= get_field("titulo_chef2");
@@ -72,16 +97,20 @@ $imagen_1= get_field("imagen_12");
 $imagen_2= get_field("imagen_22");
 $parrafo= get_field("parrafo_12");
 $parrafo_2= get_field("parrafo_22");
+$link_correo = get_field("link_correo2");
+$url_link_correo = get_field("url_link_correo2");
+$link_tree = get_field("link_tree2");
+$url_link_tree = get_field("url_link_tree2");
 ?>
 <section class="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="color-negro p-h2 mrg-b-35-2"><?= $titulo_chef; ?></h2>
+                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-35-2"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
                 <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
@@ -97,6 +126,14 @@ $parrafo_2= get_field("parrafo_22");
             <?php endif; ?>
             <?php if ($parrafo_2) : ?>
                 <p class="color-negro"><?= $parrafo_2; ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="columns-text-2">
+            <?php if ($link_correo) : ?>
+                <a class="links" href="mailto:<?= $url_link_correo; ?>"><?= $link_correo; ?></a>
+            <?php endif; ?>
+            <?php if ($link_tree) : ?>
+                <a  class="links" target="_blank" href="<?= $url_link_tree; ?>"><?= $link_tree;?></a>
             <?php endif; ?>
         </div>
         </div>
