@@ -11,6 +11,7 @@
     "zip": "npm run build && node archiver"
   },
   "devDependencies": {
+    "@types/jquery": "^3.5.16",
     "archiver": "^5.3.1",
     "autoprefixer": "^10.4.13",
     "postcss": "^8.4.21",

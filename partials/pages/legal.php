@@ -1,12 +1,18 @@
-<div class="bg-beige">
+<div class="bg-beige contenedor_legales_principal">
+<?php
+            $titulo = get_field("titulo_legal");
 
+            ?>
+
+            <h1 class="color-negro" style="margin-left: 9%;"><?php echo $titulo ?></h1>
+   
     <div class="container-legales">
         <?php
-            $titulo = get_field("titulo_legal");
+  
             $contenido = get_field("contenido_legal");
             ?>
 
-            <h1 class="color-negro"><?php echo $titulo ?></h1>
+
             <?php echo $contenido ?>
 
 
