@@ -1,5 +1,27 @@
 .container-legales {
-    width: calc(100% - 100vw * 780 / var(--width_base)) !important;
-    margin: auto;
-h4{ margin: auto; }
+  width: calc(100% - 100vw * 780 / var(--width_base)) !important;
+  margin: auto;
+}
+
+.container-legales h4 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(100vw * (25 / var(--width_base)));
+  line-height: calc(100vw * (30 / var(--width_base)));
+  margin-top: 6%;
+  margin-bottom: 1.5%;
+}
+
+.container-legales p {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-size: calc(100vw * (15 / var(--width_base)));
+  line-height: calc(100vw * (25 / var(--width_base)));
+}
+
+.contenedor_legales_principal{
+    padding-top:10%;
+    padding-bottom: 10%;
 }
