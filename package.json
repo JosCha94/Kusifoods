@@ -35,7 +35,8 @@
     "header.php",
     "page.php",
     "style.css",
-    "pages-templates/**/*",
-    "partials/**/*"
+    "page-templates/**/*",
+    "partials/**/*",
+    "woocommerce/**/*"
   ]
 }
