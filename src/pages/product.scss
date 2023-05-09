@@ -247,6 +247,8 @@
     width: calc(100vw*(415/var(--width_base)));
     height: calc(100vw*(259/var(--width_base)));
     display: flex;
+    justify-content: space-evenly;
+    align-items: center;
 }
 .img-more-products{
     width: calc(100vw*(110/var(--width_base)));
@@ -269,7 +271,7 @@
     color: var(--color-beige);
 }
 .part-desc{
-    margin-left: calc(100vw*(29/var(--width_base)));
+    width: calc(100vw*(243/var(--width_base)));
     display: flex;
     flex-direction: column;
     align-items: flex-start;

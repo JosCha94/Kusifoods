@@ -120,7 +120,7 @@
 .slider-productos .add_to_cart_button{
     display: none !important;
 }
-.w-button{
+.w-button, .card-more-products a {
     width: calc(100vw*(178/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
 }
@@ -216,9 +216,9 @@
 .img-box-receta{
     width: calc(100vw*(415/var(--width_base)));
     height: calc(100vw*(415/var(--width_base)));
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
 }
 .card-receta{
     width: calc(100vw*(415/var(--width_base)));

@@ -277,7 +277,10 @@ if (post_password_required()) {
 			global $product;
 		?>
 		<div class="card-more-products">
-			<img class="img-more-products" src="" alt="">
+			
+			<?php $image = wp_get_attachment_image_src( get_post_thumbnail_id( $product->ID ), 'single-post-thumbnail' );?>
+                                        
+    <img class="img-more-products" src="<?php  echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
 			<div class="part-desc">
 				<p class="title_more"><?php echo get_the_title() ?></p>
 				<p class="price_more"><?php echo $product->get_price_html(); ?></p>
