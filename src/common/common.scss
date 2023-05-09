@@ -6,7 +6,7 @@
     --color-yellow: #EDAB35;
 }
 *{
-    outline: 1px solid blueviolet;
+ /*   outline: 1px solid blueviolet;*/
 }
 html {
     scroll-behavior: smooth;
@@ -195,6 +195,12 @@ line-height: calc(100vw*(40/var(--width_base)));
 }
 .text-right{
     text-align: right;
+}
+.slick-next:before {
+    display: none !important;
+}
+.slick-prev:before {
+    display: none !important;
 }
 /*
 @media (min-width: 1921px) {
