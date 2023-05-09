@@ -282,8 +282,8 @@ if (post_password_required()) {
                                         
     <img class="img-more-products" src="<?php  echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
 			<div class="part-desc">
-				<p class="title_more"><?php echo get_the_title() ?></p>
-				<p class="price_more"><?php echo $product->get_price_html(); ?></p>
+				<p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
+				<p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
 				<?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
 			</div>
 		</div>

@@ -120,7 +120,7 @@
 .slider-productos .add_to_cart_button{
     display: none !important;
 }
-.w-button, .card-more-products a {
+.w-button{
     width: calc(100vw*(178/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
 }

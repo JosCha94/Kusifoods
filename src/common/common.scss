@@ -32,6 +32,13 @@ h2{
     line-height: calc(100vw*(95/var(--width_base)));
     font-family: 'Larken';
 }
+.p-h2{
+    font-style: normal;
+    font-weight: 900;
+    font-size: calc(100vw*(70/var(--width_base)));
+    line-height: calc(100vw*(85/var(--width_base)));
+    font-family: 'Larken';
+}
 .color-beige{
     color: var(--color-beige);
 }
@@ -68,7 +75,14 @@ p{
     font-size: calc(100vw*(35/var(--width_base)));
     line-height: calc(100vw*(40/var(--width_base)));
 }
-
+/*texto simple*/
+.ptext-simple{
+font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: calc(100vw*(22/var(--width_base)));
+line-height: calc(100vw*(40/var(--width_base)));
+}
 /*redes*/
 .p-redes{
     font-family: 'Inter';
@@ -97,7 +111,7 @@ p{
     width: fit-content;
     text-align: center;
 }
-.btn-dark, .card-more-products a{
+.btn-dark, .card-more-products .add_to_cart_button{
     font-family: 'Inter';
     font-style: normal;
     font-weight: 300;
@@ -107,13 +121,13 @@ p{
     align-items: center;
     justify-content: center;
     color: var(--color-beige);
-    background: var(--color-negro);
+    background-color: var(--color-negro) !important;
     border-radius: calc(100vw*(5/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
     width: fit-content;
     text-align: center;
 }
-.btn-dark:hover{
+.btn-dark:hover, .card-more-products .add_to_cart_button{
     color: var(--color-beige) !important;
 }
 .btn-beige{
@@ -175,6 +189,9 @@ p{
 }
 .d-flex{
     display: flex;
+}
+.page-header, .sidebar .widget, .site-main>* {
+    margin-bottom: 0px !important; 
 }
 /*
 @media (min-width: 1921px) {
