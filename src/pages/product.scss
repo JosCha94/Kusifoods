@@ -134,7 +134,7 @@
 .slider-productos-2 .slick-next {
     right: calc(100vw*(890/var(--width_base)));
 }
-.slider-productos-2 .slick-prev:before, .slider-productos-2 .slick-next:before {
+.slider-productos-2 .slick-prev:before, .slider-productos-2 .slick-next:before , .row-more-products .slick-prev:before, .row-more-products .slick-next:before {
    display: none;
 }
 .enjoy-meals{
@@ -244,9 +244,12 @@
     margin-bottom: calc(100vw*(77/var(--width_base)));
 }
 .card-more-products{
-    width: calc(100vw*(415/var(--width_base)));
+    width: calc(100vw*(415/var(--width_base))) !important;
     height: calc(100vw*(259/var(--width_base)));
-    display: flex;
+    display: flex !important;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-right: calc(100vw*(22/var(--width_base)));
 }
 .img-more-products{
     width: calc(100vw*(110/var(--width_base)));
@@ -269,9 +272,40 @@
     color: var(--color-beige);
 }
 .part-desc{
-    margin-left: calc(100vw*(29/var(--width_base)));
+    width: calc(100vw*(243/var(--width_base)));
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
+}
+.mrg-b-30{
+    margin-bottom: calc(100vw*(30/var(--width_base))) !important;
+}
+.mrg-b-13{
+    margin-bottom: calc(100vw*(13/var(--width_base))) !important;
+}
+.added_to_cart.wc-forward{
+    color: var(--color-beige) !important;
+    text-decoration: underline !important;
+    margin-top: calc(100vw*(8/var(--width_base)));
+}
+.part-desc .add_to_cart_button, .part-desc .added_to_cart.wc-forward{
+    visibility: hidden;
+}
+.card-more-products:hover .part-desc .add_to_cart_button, .card-more-products:hover .part-desc .added_to_cart.wc-forward{
+    visibility: visible;
+}
+.more-products{
+    width: 100%;
+    height:  calc(100vw*(531/var(--width_base)));
+    padding-top: calc(100vw*(54/var(--width_base)));
+}
+.row-more-products .slick-prev, .row-more-products .slick-next{
+    top: 110% !important;
+}
+.row-more-products .slick-prev {
+    left: 0px;
+}
+.row-more-products .slick-next {
+    right: 0px;
 }
