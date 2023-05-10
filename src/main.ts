@@ -132,7 +132,9 @@ $(".row-more-products").slick({
 //@ts-ignore
 $(window).scroll(scrollFunction);
 
-function scrollFunction() {
+function scrollFunction(urlActual) {
+  if (urlActual.includes("story")) {
+    
   if ($(document).scrollTop() > 80) {
     $('.navbar').addClass('scrolled');
     $('.menu li a').addClass('scrolled');
@@ -143,4 +145,14 @@ function scrollFunction() {
     $('.logo path').css('fill', '#EAD2AA');
   }
 }
+}
+
+// function scroll(urlActual) {
+//   if (urlActual == 'a') {
+//     console.log("La URL actual contiene la palabra 'story'.");
+//   } else {
+//     console.log("La URL actual no contiene la palabra 'story'.");
+//   }
+// }
+
 
