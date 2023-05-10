@@ -130,55 +130,39 @@ $(".row-more-products").slick({
 });
 
 //@ts-ignore
-window.onscroll = function () {
-  scrollFunction();
-};
-//@ts-ignore
-var pathname = window.location.pathname;
-const myArray = pathname.split("/");
-console.log(myArray);
-
-function scrollFunction() {
-  if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
-    if(myArray[1]=='products'){
-    document.querySelector(".navbar").classList.add("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.add("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#262323";
-    });
-  }
-  else{
-    document.querySelector(".navbar").classList.add("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.add("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#262323";
-    });
-  }
+$(window).scroll(scrollFunction);
+function scrollFunction(urlActual) {
+  if ($(document).scrollTop() > 80) {
+    $(".navbar").addClass("scrolled");
+    $(".menu li a").addClass("scrolled");
+    $(".logo path").css("fill", "#262323");
   } else {
-    if(myArray[1]!='products'){
-    document.querySelector(".navbar").classList.remove("scrolled");
+    if (
+      window.location.href.indexOf("/products/") > -1 ||
+      window.location.href.indexOf("/recipes/") > -1 ||
+      window.location.href.indexOf("/legales/") > -1
+    ) {
+    }else{
+    $(".navbar").removeClass("scrolled");
+    $(".menu li a").removeClass("scrolled");
+    $(".logo path").css("fill", "#EAD2AA");
+  }}
+}
+function cambiar_menu() {
+  if (
+    window.location.href.indexOf("/products/") > -1 ||
+    window.location.href.indexOf("/recipes/") > -1 ||
+    window.location.href.indexOf("/legales/") > -1
+  ) {
+    document.querySelector(".navbar").classList.add("scrolled");
     document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.remove("scrolled");
+      element.classList.add("scrolled");
     });
     document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#EAD2AA";
+      element.style.fill = "#262323";
     });
-    }
   }
 }
-//@ts-ignore
-jQuery( document ).ready(function() {
-var pathname = window.location.pathname;
-const myArray = pathname.split("/");
-console.log(myArray[1]);
-if(myArray[1]=='products'){
-  jQuery(".menu li a").addClass("scrolled");
-  document.querySelectorAll(".logo path").forEach(function (element) {
-    element.style.fill = "#262323";
-  });
-}
+jQuery(document).ready(function () {
+  cambiar_menu();
 });
