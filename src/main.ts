@@ -165,4 +165,8 @@ function cambiar_menu() {
 }
 jQuery(document).ready(function () {
   cambiar_menu();
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> b2f92b9f43858b44441735cba21f89c7e9477206

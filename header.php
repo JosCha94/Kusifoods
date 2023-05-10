@@ -42,6 +42,3 @@
       <h2>Menu</h2>
     </a>
   </header>
-  <script>
-
-  </script>
