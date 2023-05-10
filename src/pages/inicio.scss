@@ -277,3 +277,6 @@
 .slider-market .slick-prev {
     left: 0px !important;
 }
+.card-maket img {
+    width: calc(100vw*(254/var(--width_base))) !important;
+}

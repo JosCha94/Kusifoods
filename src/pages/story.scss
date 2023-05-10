@@ -71,9 +71,8 @@
     margin: auto;
 }
 
-.columns-text p .columns-a a {
+.columns-text p,  .columns-a a {
     width: calc(100vw * (415 / var(--width_base)));
-
     font-family: "Inter";
     font-style: normal;
     font-weight: 400;

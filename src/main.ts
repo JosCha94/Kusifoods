@@ -134,8 +134,13 @@ window.onscroll = function () {
   scrollFunction();
 };
 //@ts-ignore
+var pathname = window.location.pathname;
+const myArray = pathname.split("/");
+console.log(myArray);
+
 function scrollFunction() {
   if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
+    if(myArray[1]=='products'){
     document.querySelector(".navbar").classList.add("scrolled");
     document.querySelectorAll(".menu li a").forEach(function (element) {
       element.classList.add("scrolled");
@@ -143,7 +148,18 @@ function scrollFunction() {
     document.querySelectorAll(".logo path").forEach(function (element) {
       element.style.fill = "#262323";
     });
+  }
+  else{
+    document.querySelector(".navbar").classList.add("scrolled");
+    document.querySelectorAll(".menu li a").forEach(function (element) {
+      element.classList.add("scrolled");
+    });
+    document.querySelectorAll(".logo path").forEach(function (element) {
+      element.style.fill = "#262323";
+    });
+  }
   } else {
+    if(myArray[1]!='products'){
     document.querySelector(".navbar").classList.remove("scrolled");
     document.querySelectorAll(".menu li a").forEach(function (element) {
       element.classList.remove("scrolled");
@@ -151,5 +167,18 @@ function scrollFunction() {
     document.querySelectorAll(".logo path").forEach(function (element) {
       element.style.fill = "#EAD2AA";
     });
+    }
   }
 }
+//@ts-ignore
+jQuery( document ).ready(function() {
+var pathname = window.location.pathname;
+const myArray = pathname.split("/");
+console.log(myArray[1]);
+if(myArray[1]=='products'){
+  jQuery(".menu li a").addClass("scrolled");
+  document.querySelectorAll(".logo path").forEach(function (element) {
+    element.style.fill = "#262323";
+  });
+}
+});
