@@ -309,3 +309,11 @@
 .row-more-products .slick-next {
     right: 0px;
 }
+.mrg-b-28{
+    margin-top: calc(100vw*(28/var(--width_base))) !important;
+}
+.arrow-cat {
+    width:  calc(100vw*(24.17/var(--width_base)));
+    height: calc(100vw*(24.17/var(--width_base)));
+    opacity: 0.25;
+}

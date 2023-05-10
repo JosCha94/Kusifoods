@@ -131,28 +131,38 @@ $(".row-more-products").slick({
 
 //@ts-ignore
 $(window).scroll(scrollFunction);
-
 function scrollFunction(urlActual) {
-  if (urlActual.includes("story")) {
-    
   if ($(document).scrollTop() > 80) {
-    $('.navbar').addClass('scrolled');
-    $('.menu li a').addClass('scrolled');
-    $('.logo path').css('fill', '#262323');
+    $(".navbar").addClass("scrolled");
+    $(".menu li a").addClass("scrolled");
+    $(".logo path").css("fill", "#262323");
   } else {
-    $('.navbar').removeClass('scrolled');
-    $('.menu li a').removeClass('scrolled');
-    $('.logo path').css('fill', '#EAD2AA');
+    if (
+      window.location.href.indexOf("/products/") > -1 ||
+      window.location.href.indexOf("/recipes/") > -1 ||
+      window.location.href.indexOf("/legales/") > -1
+    ) {
+    }else{
+    $(".navbar").removeClass("scrolled");
+    $(".menu li a").removeClass("scrolled");
+    $(".logo path").css("fill", "#EAD2AA");
+  }}
+}
+function cambiar_menu() {
+  if (
+    window.location.href.indexOf("/products/") > -1 ||
+    window.location.href.indexOf("/recipes/") > -1 ||
+    window.location.href.indexOf("/legales/") > -1
+  ) {
+    document.querySelector(".navbar").classList.add("scrolled");
+    document.querySelectorAll(".menu li a").forEach(function (element) {
+      element.classList.add("scrolled");
+    });
+    document.querySelectorAll(".logo path").forEach(function (element) {
+      element.style.fill = "#262323";
+    });
   }
 }
-}
-
-// function scroll(urlActual) {
-//   if (urlActual == 'a') {
-//     console.log("La URL actual contiene la palabra 'story'.");
-//   } else {
-//     console.log("La URL actual no contiene la palabra 'story'.");
-//   }
-// }
-
-
+jQuery(document).ready(function () {
+  cambiar_menu();
+});
