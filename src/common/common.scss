@@ -202,6 +202,15 @@ line-height: calc(100vw*(40/var(--width_base)));
 .slick-prev:before {
     display: none !important;
 }
+.entry-content:not(:first-child), .entry-summary:not(:first-child), .page-content:not(:first-child) {
+    margin-top: 0px !important;
+}
+.woocommerce-breadcrumb{
+    display: none;
+}
+input[type=submit]{
+    padding: 0px !important;
+}
 /*
 @media (min-width: 1921px) {
     *{
