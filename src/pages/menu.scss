@@ -51,11 +51,6 @@
   font-size: calc(100vw * (15 / var(--width_base)));
   line-height: calc(100vw * (16 / var(--width_base)));
 }
-
-.logo_path_fill {
-  color: #262323;
-}
-
 /* @media screen and (max-width: 768px) {
     .menu {
       display: none;
