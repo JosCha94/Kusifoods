@@ -42,6 +42,20 @@
       <h2>Menu</h2>
     </a>
   </header>
-  <script>
 
+  <script>
+    function cambiar_menu() {
+      if (window.location.href.indexOf('<?php echo home_url(); ?>/products/') > -1 ||
+        window.location.href.indexOf('<?php echo home_url(); ?>/recipes/') > -1 ||
+        window.location.href.indexOf('<?php echo home_url(); ?>/legales/') > -1) {
+        document.querySelector('.navbar').classList.add('scrolled');
+        document.querySelectorAll('.menu li a').forEach(function(element) {
+          element.classList.add('scrolled');
+        });
+        document.querySelectorAll('.logo path').forEach(function(element) {
+          element.style.fill = '#262323';
+        });
+      }
+    }
+    cambiar_menu();
   </script>

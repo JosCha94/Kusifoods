@@ -130,26 +130,17 @@ $(".row-more-products").slick({
 });
 
 //@ts-ignore
-window.onscroll = function () {
-  scrollFunction();
-};
-//@ts-ignore
+$(window).scroll(scrollFunction);
+
 function scrollFunction() {
-  if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
-    document.querySelector(".navbar").classList.add("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.add("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#262323";
-    });
+  if ($(document).scrollTop() > 80) {
+    $('.navbar').addClass('scrolled');
+    $('.menu li a').addClass('scrolled');
+    $('.logo path').css('fill', '#262323');
   } else {
-    document.querySelector(".navbar").classList.remove("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.remove("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#EAD2AA";
-    });
+    $('.navbar').removeClass('scrolled');
+    $('.menu li a').removeClass('scrolled');
+    $('.logo path').css('fill', '#EAD2AA');
   }
 }
+
