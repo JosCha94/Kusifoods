@@ -20,7 +20,7 @@ $slider_banner = get_field("imagenes_slider");
                 <?php if ($item_text) : ?>
                     <p class="description-banner p-parraf color-beige"><?= $item_text; ?></p>
                 <?php endif; ?>
-                <a href="#best-sellers">
+                <a class="mov-hidden" href="#best-sellers">
                     <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
                 </a>
 
