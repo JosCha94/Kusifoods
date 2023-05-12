@@ -2,13 +2,16 @@
   :root {
     --width_base: 375;
   }
-  .mov-flex{
+  .mov-w-100{
+    width: 100%;
+  }
+  .mov-flex {
     display: flex;
   }
-  .mov-flex-wrap{
+  .mov-flex-wrap {
     flex-wrap: wrap;
   }
-  .mov-hidden{
+  .mov-hidden {
     display: none;
   }
   h1 {
@@ -26,7 +29,7 @@
     line-height: calc(100vw * (85 / var(--width_base)));
     font-family: "Larken";
   }
-  
+
   /*TEXTOS*/
   .p-parraf,
   footer form input[type="email"] {
@@ -39,7 +42,7 @@
     line-height: calc(100vw * (25 / var(--width_base)));
   }
   /*TITULO PRODUCTO*/
-  .p-titulo_producto {
+  .p-titulo_producto, .mov-p-titulo_producto {
     font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (25 / var(--width_base)));
   }
@@ -75,10 +78,17 @@
     height: calc(100vw * (40 / var(--width_base)));
   }
 
-  .mov-mrg-b-22{
-    margin-bottom: calc(100vw*(22/var(--width_base))) !important;
+  .mov-mrg-b-22 {
+    margin-bottom: calc(100vw * (22 / var(--width_base))) !important;
   }
-  
+
+  .mov-mrg-top-0 {
+    margin-top: 0;
+  }
+
+  .mov-mrg-b-33 {
+    margin-bottom: calc(100vw * (33 / var(--width_base))) !important;
+  }
   /*
     *{
         outline: 1px solid red;
@@ -91,4 +101,5 @@
         margin: auto;
     }
     */
+  
 }

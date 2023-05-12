@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
 
-console.log("readey.js");
+
 
 //@ts-ignore
 $(".main-banner").slick({
@@ -190,6 +190,7 @@ function cambiar_menu() {
 }
 jQuery(document).ready(function () {
   cambiar_menu();
+  console.log("readey.js");
 });
 
 jQuery( ".arrow-cat" ).on( "click", function() {
