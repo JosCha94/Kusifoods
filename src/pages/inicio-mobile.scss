@@ -28,4 +28,8 @@
     .part-slider{
         width: 100%;
     }
+    .tribal-recipes{
+        height: calc(100vw*(38.45/var(--width_base)));
+        width: calc(100vw*(153/var(--width_base)));
+    }
 }

@@ -2,7 +2,7 @@
   :root {
     --width_base: 375;
   }
-  .mov-w-100{
+  .mov-w-100 {
     width: 100%;
   }
   .mov-flex {
@@ -23,11 +23,8 @@
     line-height: calc(100vw * (55 / var(--width_base)));
   }
   .p-h2 {
-    font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw * (70 / var(--width_base)));
-    line-height: calc(100vw * (85 / var(--width_base)));
-    font-family: "Larken";
+    font-size: calc(100vw * (45 / var(--width_base)));
+    line-height: calc(100vw * (55 / var(--width_base)));
   }
 
   /*TEXTOS*/
@@ -42,7 +39,8 @@
     line-height: calc(100vw * (25 / var(--width_base)));
   }
   /*TITULO PRODUCTO*/
-  .p-titulo_producto, .mov-p-titulo_producto {
+  .p-titulo_producto,
+  .mov-p-titulo_producto {
     font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (25 / var(--width_base)));
   }
@@ -89,10 +87,16 @@
   .mov-mrg-b-33 {
     margin-bottom: calc(100vw * (33 / var(--width_base))) !important;
   }
+  .mov-mrg-b-38 {
+    margin-bottom: calc(100vw * (38 / var(--width_base))) !important;
+  }
 
   .mov-mrg-top-63 {
     margin-top: calc(100vw * (63 / var(--width_base)));
-}
+  }
+  .mov-mrg-b-30 {
+    margin-bottom: calc(100vw * (30 / var(--width_base))) !important;
+  }
   /*
     *{
         outline: 1px solid red;
@@ -105,5 +109,4 @@
         margin: auto;
     }
     */
-  
 }

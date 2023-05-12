@@ -40,9 +40,9 @@ $url_link_tree = get_field("url_link_tree");
 <section class="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2">Our chef</p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="color-negro p-h2 mrg-b-35-2"><?= $titulo_chef; ?></h2>
+                <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
                 <P class="color-negro ptext-simple mrg-b-77"><?= $texto_chef; ?></P>
