@@ -191,3 +191,12 @@ function cambiar_menu() {
 jQuery(document).ready(function () {
   cambiar_menu();
 });
+
+jQuery( ".arrow-cat" ).on( "click", function() {
+  jQuery(this).parent().find('.col-links-prod').css('display','flex');
+  jQuery(this).parent().find('.col-links-prod').css('visibility','visible');
+  jQuery(this).parent().find('.op-text p').css('-webkit-line-clamp','100');
+  jQuery(this).parent().find('.op-text p').css('cursor','pointer');
+  jQuery(this).parent().find('.op-text').css('opacity','1');
+  jQuery(this).css('display','none');
+} );
