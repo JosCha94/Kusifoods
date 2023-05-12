@@ -2,7 +2,7 @@
   :root {
     --width_base: 375;
   }
-  .mov-w-100{
+  .mov-w-100 {
     width: 100%;
   }
   .mov-flex {
@@ -14,6 +14,12 @@
   .mov-hidden {
     display: none;
   }
+  .mov-text-center{
+    text-align: center;
+  }
+  .mov-mrg-auto{
+    margin: auto;
+  }
   h1 {
     font-size: calc(100vw * (55 / var(--width_base)));
     line-height: calc(100vw * (60 / var(--width_base)));
@@ -23,11 +29,8 @@
     line-height: calc(100vw * (55 / var(--width_base)));
   }
   .p-h2 {
-    font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw * (70 / var(--width_base)));
-    line-height: calc(100vw * (85 / var(--width_base)));
-    font-family: "Larken";
+    font-size: calc(100vw * (45 / var(--width_base)));
+    line-height: calc(100vw * (55 / var(--width_base)));
   }
 
   /*TEXTOS*/
@@ -42,21 +45,23 @@
     line-height: calc(100vw * (25 / var(--width_base)));
   }
   /*TITULO PRODUCTO*/
-  .p-titulo_producto, .mov-p-titulo_producto {
+  .p-titulo_producto,
+  .mov-p-titulo_producto {
     font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (25 / var(--width_base)));
   }
-  .p-titulo_producto-2 {
+  .p-titulo_producto-2,.mov-p-titulo_producto-2 {
     font-size: calc(100vw * (25 / var(--width_base)));
     line-height: calc(100vw * (40 / var(--width_base)));
   }
+  .mov-p-titulo_producto-3 {
+    font-size: calc(100vw * (40 / var(--width_base)));
+    line-height: calc(100vw * (50 / var(--width_base)));
+  }
   /*texto simple*/
   .ptext-simple {
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 400;
-    font-size: calc(100vw * (22 / var(--width_base)));
-    line-height: calc(100vw * (40 / var(--width_base)));
+    font-size: calc(100vw * (17 / var(--width_base)));
+    line-height: calc(100vw * (25 / var(--width_base)));
   }
   /*redes*/
   .p-redes {
@@ -89,6 +94,29 @@
   .mov-mrg-b-33 {
     margin-bottom: calc(100vw * (33 / var(--width_base))) !important;
   }
+  .mov-mrg-b-38 {
+    margin-bottom: calc(100vw * (38 / var(--width_base))) !important;
+  }
+
+  .mov-mrg-top-63 {
+    margin-top: calc(100vw * (63 / var(--width_base)));
+  }
+  .mov-mrg-b-30 {
+    margin-bottom: calc(100vw * (30 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-60{
+    margin-bottom: calc(100vw * (60 / var(--width_base))) !important;    
+  }
+
+  .mov-fw-500{
+    font-weight: 500;
+  }
+
+  .btn-dark, .card-more-products .add_to_cart_button, .card-list-cat .add_to_cart_button{
+    font-weight: 400;
+    font-size: calc(100vw*(13/var(--width_base)));
+    line-height: calc(100vw*(22/var(--width_base)));
+}
   /*
     *{
         outline: 1px solid red;
@@ -101,5 +129,4 @@
         margin: auto;
     }
     */
-  
 }

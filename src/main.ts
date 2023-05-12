@@ -4,9 +4,6 @@ import "slick-carousel";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
-
-
-
 //@ts-ignore
 $(".main-banner").slick({
   slidesToShow: 1,
@@ -25,13 +22,12 @@ $(".main-banner").slick({
     {
       breakpoint: 480,
       settings: {
-        dots: true,
+        dots: false,
         arrows: false,
       },
     },
   ],
 });
-
 //@ts-ignore
 $(".slider-productos ul").slick({
   slidesToShow: 3,
@@ -46,18 +42,7 @@ $(".slider-productos ul").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
-  responsive: [
-    {
-      breakpoint: 767,
-      settings: {
-        slidesToShow: 1,
-        arrows: true,
-        dots: false,
-      },
-    },
-  ],
 });
-
 //@ts-ignore
 $(".slider-chefs").slick({
   slidesToShow: 3,
@@ -70,19 +55,7 @@ $(".slider-chefs").slick({
   centerMode: true,
   vertical: true,
   verticalSwiping: true,
-  responsive: [
-    {
-      breakpoint: 480,
-      settings: {
-        slidesToShow: 1,
-        vertical: false,
-        verticalSwiping: false,
-        dots: false,
-      },
-    },
-  ],
 });
-
 //@ts-ignore
 $(".slider-market").slick({
   slidesToShow: 4,
@@ -98,7 +71,6 @@ $(".slider-market").slick({
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
 });
-
 //@ts-ignore
 $(".slider-productos-2").slick({
   slidesToShow: 1,
@@ -151,8 +123,17 @@ $(".row-more-products").slick({
   variableWidth: true,
   centerMode: false,
   infinity: true,
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        variableWidth: false,
+        dots: true,
+      },
+    },
+  ],
 });
-
 //@ts-ignore
 $(window).scroll(scrollFunction);
 function scrollFunction(urlActual) {
@@ -190,14 +171,12 @@ function cambiar_menu() {
 }
 jQuery(document).ready(function () {
   cambiar_menu();
-  console.log("readey.js");
 });
-
-jQuery( ".arrow-cat" ).on( "click", function() {
-  jQuery(this).parent().find('.col-links-prod').css('display','flex');
-  jQuery(this).parent().find('.col-links-prod').css('visibility','visible');
-  jQuery(this).parent().find('.op-text p').css('-webkit-line-clamp','100');
-  jQuery(this).parent().find('.op-text p').css('cursor','pointer');
-  jQuery(this).parent().find('.op-text').css('opacity','1');
-  jQuery(this).css('display','none');
-} );
+jQuery(".arrow-cat").on("click", function () {
+  jQuery(this).parent().find(".col-links-prod").css("display", "flex");
+  jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
+  jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100");
+  jQuery(this).parent().find(".op-text p").css("cursor", "pointer");
+  jQuery(this).parent().find(".op-text").css("opacity", "1");
+  jQuery(this).css("display", "none");
+});
