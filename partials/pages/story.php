@@ -23,7 +23,7 @@ $descripcion_story = get_field("descripcion_story");
     <?php if ($descripcion_story) : ?>
         <p class="color-negro p-parraf p-w-705 mov-w-100"><?= $descripcion_story; ?></p>
     <?php endif; ?>
-    <img class="tribal-recipes mrg-top-73" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+    <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 </section>
 <?php
 $titulo_chef = get_field("titulo_chef");

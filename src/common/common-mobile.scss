@@ -89,6 +89,10 @@
   .mov-mrg-b-33 {
     margin-bottom: calc(100vw * (33 / var(--width_base))) !important;
   }
+
+  .mov-mrg-top-63 {
+    margin-top: calc(100vw * (63 / var(--width_base)));
+}
   /*
     *{
         outline: 1px solid red;
