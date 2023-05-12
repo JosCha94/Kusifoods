@@ -23,7 +23,8 @@ $(".main-banner").slick({
     {
       breakpoint: 480,
       settings: {
-        dots: true,
+        dots: false,
+        arrows: false,
       },
     },
   ],
