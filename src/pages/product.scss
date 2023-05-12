@@ -317,3 +317,114 @@
     height: calc(100vw*(24.17/var(--width_base)));
     opacity: 0.25;
 }
+
+// MODAL REVIEWS
+.floating-label {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.floating-label input {
+    font-size: 16px;
+    padding: 4px;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    transition: border-bottom-color 0.3s;
+}
+
+.floating-label textarea {
+    font-size: 16px;
+    padding: 4px;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    transition: border-bottom-color 0.3s;
+}
+
+.floating-label label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transition: top 0.3s, font-size 0.3s;
+}
+
+.floating-label input:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+}
+
+.floating-label textarea:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+}
+
+.floating-label input:valid,
+.floating-label input:focus:valid {
+    border-bottom-color: #28a745;
+}
+
+.floating-label textarea:valid,
+.floating-label textarea:focus:valid {
+    border-bottom-color: #28a745;
+}
+
+.floating-label input:valid+label,
+.floating-label input:focus:valid+label {
+    top: -20px;
+    font-size: 12px;
+}
+
+.floating-label textarea:valid+label,
+.floating-label textarea:focus:valid+label {
+    top: -20px;
+    font-size: 12px;
+}
+
+#author,
+#email,
+#comment {
+    border-radius: 10px;
+    background-color: #FFF;
+    border: none;
+}
+
+#ex1{
+    width:100%;
+    max-width:calc(100vw*(1430/var(--width_base))) !important; 
+    margin-top: 140px;
+    background: var(--color-beige-web);
+}
+
+.modal a.close-modal{
+    display:none !important;
+}
+
+.contenedor_insideModal {
+    /* display: none; */
+    /* position: absolute; */
+    width:100%;
+    top: 20px;
+    left: 0;
+    right: 0;
+    // border: 1px solid #000;
+    // border-radius: 10px;
+}
+// END MODAL REVIEWS
+
+.star-rating::before {
+    opacity: .25;
+    float: left;
+}
+
+.star-rating::before, .star-rating span::before {
+    content: "";
+    top: 0;
+    left: 0;
+    position: absolute;
+}
+
+.star-rating span:before, .quantity .plus, .quantity .minus, p.stars a:hover:after, p.stars a:after, .star-rating span:before, #payment .payment_methods li input[type=radio]:first-child:checked+label:before {
+    color: #7f54b3;
+}
