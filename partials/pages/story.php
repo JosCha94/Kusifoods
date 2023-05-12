@@ -44,20 +44,26 @@ $url_link_tree = get_field("url_link_tree");
             <?php if ($titulo_chef) : ?>
                 <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
+            <?php if ($imagen_1) : ?>
+                <div class="img-part-one " style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
+            <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-77"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
+                <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
             <?php endif; ?>
         </div>
         <div class="part-two">
             <?php if ($imagen_1) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
+                <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <div class="columns-text">
                 <?php if ($parrafo) : ?>
                     <p class="color-negro"><?= $parrafo; ?></p>
+                <?php endif; ?>
+                <?php if ($imagen_2) : ?>
+                <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
                     <p class="color-negro"><?= $parrafo_2; ?></p>
@@ -82,11 +88,11 @@ $titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
 <section class="secondary-banner" style="background-image: url(<?= $imagen_de_fondo_2['url']; ?>);">
     <div class="content-text-exp">
         <?php if ($titulo_banner_parte_1) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige text-right"><?= $titulo_banner_parte_1; ?></p>
+            <p class="text-one-exp p-titulo_producto color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
         <?php endif; ?>
         <img class="img-exp" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-119.png" alt="Imagen cetrada">
         <?php if ($titulo_banner_parte_2) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige"><?= $titulo_banner_parte_2; ?></p>
+            <p class="text-one-exp p-titulo_producto color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
         <?php endif; ?>
     </div>
 </section>
@@ -105,24 +111,30 @@ $url_link_tree = get_field("url_link_tree2");
 <section class="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2">Our chef</p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2"><?= $titulo_chef; ?></h2>
+                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+            <?php endif; ?>
+            <?php if ($imagen_1) : ?>
+                <div class="img-part-one" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-77"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
+                <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
             <?php endif; ?>
         </div>
         <div class="part-two">
             <?php if ($imagen_1) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
+                <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <div class="columns-text">
                 <?php if ($parrafo) : ?>
                     <p class="color-negro"><?= $parrafo; ?></p>
+                <?php endif; ?>
+                <?php if ($imagen_2) : ?>
+                    <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
                     <p class="color-negro"><?= $parrafo_2; ?></p>

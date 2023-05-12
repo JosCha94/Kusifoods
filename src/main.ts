@@ -123,6 +123,16 @@ $(".row-more-products").slick({
   variableWidth: true,
   centerMode: false,
   infinity: true,
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        variableWidth: false,
+        dots: true,
+      },
+    },
+  ],
 });
 //@ts-ignore
 $(window).scroll(scrollFunction);
