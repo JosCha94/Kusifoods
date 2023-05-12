@@ -1,0 +1,27 @@
+@media (max-width: 768px) {
+  .contenedor_legales_principal {
+    padding-top: calc(100vw * (127 / var(--width_base)));
+    padding-bottom: calc(100vw * (127 / var(--width_base)));
+  }
+  .container-legales {
+    width: calc(100% - 100vw * 60 / var(--width_base)) !important;
+  }
+  .contenedor_legales_principal h1 {
+    width: calc(100% - 100vw * 60 / var(--width_base)) !important;
+    margin: 0;
+    margin-bottom: calc(100vw * (32 / var(--width_base)));
+  }
+  .container-legales h4 {
+    font-size: calc(100vw * (17 / var(--width_base)));
+    line-height: calc(100vw * (25 / var(--width_base)));
+    margin-top: 0;
+    margin-bottom: calc(100vw * (20 / var(--width_base)));
+  }
+  
+  .container-legales p {
+    font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+    margin-bottom: calc(100vw * (20 / var(--width_base))) !important;
+  }
+}
+

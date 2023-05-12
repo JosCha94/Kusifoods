@@ -124,6 +124,16 @@ $(".row-more-products").slick({
   variableWidth: true,
   centerMode: false,
   infinity: true,
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        variableWidth: false,
+        dots: true,
+      },
+    },
+  ],
 });
 //@ts-ignore
 $(window).scroll(scrollFunction);
@@ -162,11 +172,11 @@ function cambiar_menu() {
 $(document).ready(function () {
   cambiar_menu();
 });
-$( ".arrow-cat" ).on( "click", function() {
-  $(this).parent().find('.col-links-prod').css('display','flex');
-  $(this).parent().find('.col-links-prod').css('visibility','visible');
-  $(this).parent().find('.op-text p').css('-webkit-line-clamp','100');
-  $(this).parent().find('.op-text p').css('cursor','pointer');
-  $(this).parent().find('.op-text').css('opacity','1');
-  $(this).css('display','none');
-} );
+jQuery(".arrow-cat").on("click", function () {
+  jQuery(this).parent().find(".col-links-prod").css("display", "flex");
+  jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
+  jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100");
+  jQuery(this).parent().find(".op-text p").css("cursor", "pointer");
+  jQuery(this).parent().find(".op-text").css("opacity", "1");
+  jQuery(this).css("display", "none");
+});
