@@ -14,7 +14,7 @@ $telefonos = get_field("telefonos", 5);
         <div class="head-footer">
             <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food">
             <div>
-                <p class="p-titulo_producto color-beige mrg-b-18">Stay Update</p>
+                <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20">Stay Update</p>
                 <p class="p-parraf color-beige">Subscribe for recipes, updates, and more</p>
                 <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
             </div>
@@ -33,8 +33,8 @@ $telefonos = get_field("telefonos", 5);
         <div class="body-address">
             <div class="box-a">
                 <div>
-                    <p class="p-dir mrg-b-10">To get in touch, visit our contact page or call</p>
-                    <div>
+                    <p class="p-dir mrg-b-10 mov-mrg-b-0">To get in touch, visit our contact page or call</p>
+                    <div class="mov-mrg-b-35">
                         <?php
                         $counter = 1;
                         if (have_rows('telefonos')) :
@@ -55,17 +55,17 @@ $telefonos = get_field("telefonos", 5);
                         ?>
                     </div>
                 </div>
-                <div>
+                <div class="mov-mrg-b-40">
                     <?php if ($direccion) : ?>
-                        <p class="p-dir mrg-b-10">Adresse</p>
+                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Adresse</p>
                         <a class="p-dir p-dir-bold" href=""><?= $direccion; ?></a>
                     <?php endif; ?>
                 </div>
             </div>
             <div class="box-b">
-                <div>
+                <div class="mov-mrg-b-49">
                     <?php if ($email) : ?>
-                        <p class="p-dir mrg-b-10">Email</p>
+                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
                         <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>">kusifoods@contact.com</a>
                     <?php endif; ?>
                 </div>

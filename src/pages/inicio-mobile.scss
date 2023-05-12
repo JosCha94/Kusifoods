@@ -1,0 +1,31 @@
+@media (max-width: 768px) {
+    .container-lg{
+        width: calc( 100% - (100vw*(60/var(--width_base))) );
+        margin: auto;
+    }
+    .bg-main-banner{
+        height: calc(100vw*(667/var(--width_base)));
+        padding-top: calc(100vw*(164/var(--width_base)));
+        padding-bottom: calc(100vw*(22/var(--width_base)));
+        }
+    .title-banner{
+        width: calc(100vw*(315/var(--width_base)));
+        margin-bottom: calc(100vw*(37/var(--width_base)));
+    }
+    .description-banner{
+        margin-bottom: calc(100vw*(116/var(--width_base))) !important;
+        width: calc(100vw*(257/var(--width_base)));
+    }
+    .best-sellers {
+        height: calc(100vw * 667 / var(--width_base));
+    }
+    .our-story{
+        height: auto;
+    }
+    .part-text{
+        width: 100%;
+    }
+    .part-slider{
+        width: 100%;
+    }
+}
