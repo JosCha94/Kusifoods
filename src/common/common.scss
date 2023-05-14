@@ -83,6 +83,14 @@ font-weight: 400;
 font-size: calc(100vw*(22/var(--width_base)));
 line-height: calc(100vw*(40/var(--width_base)));
 }
+/*texto simple 2*/
+.ptext-simple-2{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(20/var(--width_base)));
+    line-height: calc(100vw*(30/var(--width_base)));
+    }
 /*redes*/
 .p-redes{
     font-family: 'Inter';
@@ -111,7 +119,7 @@ line-height: calc(100vw*(40/var(--width_base)));
     width: fit-content;
     text-align: center;
 }
-.btn-dark, .card-more-products .add_to_cart_button{
+.btn-dark, .card-more-products .add_to_cart_button, .card-list-cat .add_to_cart_button{
     font-family: 'Inter';
     font-style: normal;
     font-weight: 300;
@@ -127,7 +135,7 @@ line-height: calc(100vw*(40/var(--width_base)));
     width: fit-content;
     text-align: center;
 }
-.btn-dark:hover, .card-more-products .add_to_cart_button{
+.btn-dark:hover, .card-more-products .add_to_cart_button, .card-list-cat .add_to_cart_button{
     color: var(--color-beige) !important;
 }
 .btn-beige{

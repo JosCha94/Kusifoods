@@ -23,6 +23,8 @@ $texto_color_5 = get_field("texto_color_5");
 </section>
 
 <section class="list-cat" id="lista-categorias">
+    <img class="img-listcat-1" src="http://localhost:10043/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="img-listcat-2" src="http://localhost:10043/wp-content/uploads/2023/05/Group-63-1.png" alt="">
     <h2 class="color-negro text-center">Sauces</h2>
     <div class="container-list-cat">
         <?php
@@ -42,8 +44,8 @@ $texto_color_5 = get_field("texto_color_5");
                     <p class="color-negro p-parraf mrg-b-44"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                     <div class="color-negro p-parraf op-text"><?php the_content() ?> </div>
                     <div class="col-links-prod d-flex mrg-b-35">
-                        <a class="btn-trans w-button btn-r" href="http://localhost:10043/shop" tabindex="0">See all</a>
-                        <a class="btn-dark w-button" href="http://localhost:10043/product/yellow-chili-hot-sauce/" tabindex="0">See detail</a>
+                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink( $loop->post->ID ) ?>" tabindex="0">See detail</a>
+                        <?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
                     </div>
                     <img class="arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
                 </div>
@@ -57,7 +59,7 @@ $texto_color_5 = get_field("texto_color_5");
     </div>
     <div class="line-hr"></div>
     <h2 class="color-negro text-center">Seasonings</h2>
-    <div class="container-list-cat">
+    <div class="container-list-cat-2">
         <?php
         $args = array(
             'post_type' => 'product',
@@ -75,8 +77,8 @@ $texto_color_5 = get_field("texto_color_5");
                     <p class="color-negro p-parraf mrg-b-44"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                     <div class="color-negro p-parraf op-text"><?php the_content() ?> </div>
                     <div class="col-links-prod d-flex mrg-b-35">
-                        <a class="btn-trans w-button btn-r" href="http://localhost:10043/shop" tabindex="0">See all</a>
-                        <a class="btn-dark w-button" href="http://localhost:10043/product/yellow-chili-hot-sauce/" tabindex="0">See detail</a>
+                    <a class="btn-trans w-button btn-r" href="<?php echo get_permalink( $loop->post->ID ) ?>" tabindex="0">See detail</a>
+                        <?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
                     </div>
                     <img class="arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
                 </div>
@@ -87,5 +89,55 @@ $texto_color_5 = get_field("texto_color_5");
         }
         wp_reset_postdata();
         ?>
+    </div>
+</section>
+<?php
+$imagen_de_fondo = get_field("imagen_de_fondo");
+$texto = get_field("texto");
+?>
+<section class="banner-products" style="background: url(<?php echo $imagen_de_fondo['url'];?>)">
+    <h2 class="color-beige w-1720"><?= $texto;?></h2>
+</section>
+<section class="recipes pdg-top-55">
+    <div class="container-lg">
+        <div class="column-recipes">
+            <h2 class="color-negro">Recipes</h2>
+            <a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
+        </div>
+        <?php
+        $args_posts = array(
+            'post_type' => 'recipes',
+            'posts_per_page' => 4,
+            'post_status' => 'publish',
+            'order' => 'desc',
+        );
+
+        $posts = get_posts($args_posts);
+        ?>
+        <div class="container-recetas">
+            <?php foreach ($posts as $item) : ?>
+                <?php
+                $item_id = $item->ID;
+                $item_title = $item->post_title;
+                $item_image_id = get_post_thumbnail_id($item_id);
+                $item_url = get_permalink($item_id);
+                $attachment_image = wp_get_attachment_url(get_post_thumbnail_id($item_id));
+                $image = get_field("imagen_principal", $item_id);
+                $chef = get_field("nombre_chef", $item_id);
+
+                ?>
+                <a class="link-receta" href="<?= $item_url; ?>">
+                    <div class="card-receta">
+                        <div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
+                        <div class="card-receta-text">
+                            <?php if ($item_title) : ?>
+                                <p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>
+                                <p class="p-parraf color-negro mrg-top-13"><?= $chef; ?></p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </div>
     </div>
 </section>
