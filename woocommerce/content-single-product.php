@@ -80,7 +80,7 @@ if (post_password_required()) {
 			 * @hooked woocommerce_template_single_sharing - 50
 			 * @hooked WC_Structured_Data::generate_product_data() - 60
 			 */
-			// do_action('woocommerce_single_product_summary');
+			do_action('woocommerce_single_product_summary');
 			?>
 		</div>
 	</div>
@@ -93,6 +93,7 @@ if (post_password_required()) {
 	 * @hooked woocommerce_output_related_products - 20
 	 */
 	// do_action('woocommerce_after_single_product_summary');
+	do_action('woocommerce_template_single_rating()');
 	?>
 </div>
 <?php
@@ -173,19 +174,76 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 			<?php endwhile; ?>
 		</div>
 	<?php endif; ?>
-	<!-- Modal HTML embedded directly into document -->
-	<div id="ex1" class="modal">
+
+	<div id="modal_review" class="modal">
 		<div class="contenedor_insideModal">
 			<div>
 				<div style="display:flex; justify-content: space-between;">
+					<?php
+					$comments = get_comments(array(
+						'post_id' => $product->get_id(),
+						'status' => 'approve',
+						'orderby' => 'comment_date_gmt',
+						'order' => 'DESC'
+					));
+
+					$comentarios = 0;
+
+					foreach ($comments as $comment) {
+						$comentarios = $comentarios + 1;
+					}
+
+					$star = 0;
+
+					switch ($comentarios) {
+						case ($comentarios < 20):
+							$star = 0;
+							break;
+						case ($comentarios < 40):
+							$star = 1;
+							break;
+						case ($comentarios < 60):
+							$star = 2;
+							break;
+						case ($comentarios < 80):
+							$star = 3;
+							break;
+						case ($comentarios < 100):
+							$star = 4;
+							break;
+						case ($comentarios >= 100):
+							$star = 5;
+							break;
+					}
+
+					?>
+
 					<h2>ALL REVIEWS</h2>
 					<a href="#" rel="modal:close" style="text-decoration:none; color:#000;">&times;</a>
 				</div>
 				<div style="display:flex; justify-content: space-between;">
-					<div>
-						<div class="star-rating" role="img" aria-label="Valorado en 3 de 5" style="display: inline-flex;"><span style="width:60%">Valorado en <strong class="rating"> 3 </strong> de 5</span></div><span style="margin-left:5px;">60 reviews</span>
+					<div style="display: flex;">
+						<?php
+						echo '<div class="list-starts mrg-40">';
+						for ($i = 1; $i <= 5; $i++) {
+							if ($star > 0) {
+								echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
+								</svg>';
+								$star = $star - 1;
+							} else {
+								echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+								  </svg>								  
+								  ';
+							}
+						}
+						echo '</div>';
+						?>
+						<span style="margin-left:5px;" class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</span>
 					</div>
-					<p style="color:red;">*Indicates a required field</p>
+
+					<p class="mrg-l-17 p-parraf" style="color:red;">*Indicates a required field</p>
 				</div>
 			</div>
 
@@ -214,25 +272,16 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						}
 						?>
 						<div class="comment-form-rating" style="margin-top: 20px;">
-							<label for="rating"><span class="required">*</span>&nbsp;Score</label>
-							<br />
 							<p class="stars">
-								<span>
-									<a class="star-1" href="#">1</a>
-									<a class="star-2" href="#">2</a>
-									<a class="star-3" href="#">3</a>
-									<a class="star-4" href="#">4</a>
-									<a class="star-5" href="#">5</a>
+								<label for="rating"><span class="required" style="color:red;">*</span>&nbsp;Score</label><br />
+								<span class="star-rating">
+									<input type="radio" id="radio5" name="rating" value="5" /><label for="radio5">★</label>
+									<input type="radio" id="radio4" name="rating" value="4" /><label for="radio4">★</label>
+									<input type="radio" id="radio3" name="rating" value="3" /><label for="radio3">★</label>
+									<input type="radio" id="radio2" name="rating" value="2" /><label for="radio2">★</label>
+									<input type="radio" id="radio1" name="rating" value="1" /><label for="radio1">★</label>
 								</span>
 							</p>
-							<select name="rating" id="rating" required="" style="display: none;">
-								<option value="">Puntuar…</option>
-								<option value="5">Perfecto</option>
-								<option value="4">Bueno</option>
-								<option value="3">Normal</option>
-								<option value="2">No está tan mal</option>
-								<option value="1">Muy pobre</option>
-							</select>
 						</div>
 					</div>
 
@@ -241,7 +290,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div>
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
-									<label for="comment"><span class="required">*</span>&nbsp;Review</label>
+									<label for="comment"><span class="required" style="color:red;">*</span>&nbsp;Review</label>
 
 								</div>
 							</div>
@@ -249,21 +298,24 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								<div style="padding:10px 10px 10px 0px">
 									<div class="floating-label">
 										<input id="author" name="author" type="text" value="" size="30" required="">
-										<label for="author"><span class="required">*</span>&nbsp;Your Name</label>
+										<label for="author"><span class="required" style="color:red;">*</span>&nbsp;Your Name</label>
 									</div>
 								</div>
 								<div style="padding:10px 0px 10px 10px">
 									<div class="floating-label">
 										<input id="email" name="email" type="email" value="" size="30" required="" style="width:230px;">
-										<label for="email"><span class="required">*</span>&nbsp;Email</label>
+										<label for="email"><span class="required" style="color:red;">*</span>&nbsp;Email</label>
 									</div>
 								</div>
 							</div>
 							<!-- <p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes"> <label for="wp-comment-cookies-consent">Guarda mi nombre, correo electrónico y web en este navegador para la próxima vez que comente.</label></p> -->
 
-							<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Enviar"> <input type="hidden" name="comment_post_ID" value="<?php echo $id_producto ?>" id="comment_post_ID">
+							<div style="display:flex; justify-content:end;">
+								<input type="hidden" name="comment_post_ID" value="<?php echo $id_producto ?>" id="comment_post_ID">
 								<input type="hidden" name="comment_parent" id="comment_parent" value="0">
-							</p>
+								<input name="submit" type="submit" id="submit" class="submit" value="Send" style="background:#262323; color:#EAD2AA;">
+
+							</div>
 							<input type="hidden" id="_wp_unfiltered_html_comment_disabled" name="_wp_unfiltered_html_comment" value="c82f55258a">
 							<script>
 								(function() {
@@ -288,54 +340,39 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					'order' => 'DESC'
 				));
 				foreach ($comments as $comment) {
-					// $comentarios = $comentarios + 1; 
-					echo '<div class="comment" style="width:260px; height: 120px; margin-bottom: 20px">';
+					echo '<div class="card-comment" style="margin-bottom: 30px; margin-left: 30px;">';
 					$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
 
 					$stars = 0;
 
-					switch ($calificacion) {
-						case 0:
-							$stars = 0;
-							break;
-						case 1:
-							$stars = 20;
-							break;
-						case 2:
-							$stars = 40;
-							break;
-						case 3:
-							$stars = 60;
-							break;
-						case 4:
-							$stars = 80;
-							break;
-						case 5:
-							$stars = 100;
-							break;
+					echo '<div class="list-starts mrg-40">';
+					for ($i = 1; $i <= 5; $i++) {
+						if ($calificacion > 0) {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
+						</svg>';
+							$calificacion = $calificacion - 1;
+						} else {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+						  </svg>
+						  
+						  ';
+						}
 					}
-
-					echo '<div class="star-rating" role="img" aria-label="Valorado en ' . $calificacion . ' de 5"><span style="width:' . $stars . '%">Valorado en <strong class="rating"> ' . $calificacion . ' </strong> de 5</span></div><br/>';
-
-					// echo '<p>Calificación: ' . $calificacion . '<br/>'
-					echo '<p>'
-						. get_comment_text($comment) . '<br/><br/>'
-						. get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
-
+					echo '</div>';
+					echo '<p class="p-parraf color-negro mrg-40" mrg-40>' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
 					echo '</div>';
 				}
 				?>
 			</div>
 		</div>
-		<!-- <p>Thanks for clicking. That felt good.</p>
-  <a href="#" rel="modal:close">Close</a> -->
 	</div>
-
-	<!-- Link to open the modal -->
-	<a href="#ex1" rel="modal:open"><button>Reviews</button></a>
-
-
 </section>
+<div style="display:flex; justify-content:end; background:#FAF5E5;">
+<a href="#modal_review" rel="modal:open"><button>Reviews</button></a>
+</div>
 <section class="supermarkets">
 	<div class="container-lg">
 		<div class="column-recipes">
