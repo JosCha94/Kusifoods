@@ -411,14 +411,20 @@
 }
 
 .contenedor_insideModal {
-  /* display: none; */
-  /* position: absolute; */
   width: 100%;
   top: 20px;
   left: 0;
   right: 0;
-  // border: 1px solid #000;
-  // border-radius: 10px;
+}
+.form_modal_div{
+  width: 100%;
+  max-width: calc(100vw * (670 / var(--width_base))) !important;
+  padding:10px;
+}
+
+.img_modal{
+  width: calc(100vw * (150 / var(--width_base))) !important;
+  margin-top: 10px;
 }
 // END MODAL REVIEWS
 
@@ -461,7 +467,7 @@ input[type="radio"]:checked ~ label {
 }
 
 .star-rating label {
-  font-size: 22px;
+  font-size: 24px;
   color: #cfc8c8;
   margin-right: -5px;
 }

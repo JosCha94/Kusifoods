@@ -188,32 +188,46 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					));
 
 					$comentarios = 0;
+					$one = 0;
+					$two = 0;
+					$three = 0;
+					$four = 0;
+					$five = 0;
+					$star = 0;
+					$max = 0;
 
 					foreach ($comments as $comment) {
 						$comentarios = $comentarios + 1;
+						$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
+						if ($calificacion == 5) {
+							$five = $five + 1;
+						} elseif ($calificacion == 4) {
+							$four = $four + 1;
+						} elseif ($calificacion == 3) {
+							$three = $three + 1;
+						} elseif ($calificacion == 2) {
+							$two = $two + 1;
+						} elseif ($calificacion == 1) {
+							$one = $one + 1;
+						}
 					}
-
-					$star = 0;
-
-					switch ($comentarios) {
-						case ($comentarios < 20):
-							$star = 0;
-							break;
-						case ($comentarios < 40):
-							$star = 1;
-							break;
-						case ($comentarios < 60):
-							$star = 2;
-							break;
-						case ($comentarios < 80):
-							$star = 3;
-							break;
-						case ($comentarios < 100):
-							$star = 4;
-							break;
-						case ($comentarios >= 100):
-							$star = 5;
-							break;
+					$max = $five;
+					$star = 5;
+					if ($four > $max) {
+						$max = $four;
+						$star = 4;
+					}
+					if ($three > $max) {
+						$max = $three;
+						$star = 3;
+					}
+					if ($two > $max) {
+						$max = $two;
+						$star = 2;
+					}
+					if ($one > $max) {
+						$max = $one;
+						$star = 1;
 					}
 
 					?>
@@ -250,8 +264,8 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 			<div style="background:#000; padding:0.5px; width:100%;  margin-bottom: 25px;"></div>
 			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review <small><a rel="nofollow" id="cancel-comment-reply-link" href="/WORDPRESS/peruvian_furikake/producto/torta-1/#respond" style="display:none;">Cancelar la respuesta</a></small></span>
 			<form action="http://localhost/WORDPRESS/apros/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
-				<div id="respond" class="comment-respond" style="display:flex;">
-					<div style="width: 50%;">
+				<div id="respond" class="comment-respond" style="display:flex; flex-wrap: wrap;">
+					<div class="form_modal_div">
 						<?php
 						global $post;
 						$id_producto = $post->ID;
@@ -265,7 +279,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								$query->the_post();
 								$img_producto = get_the_post_thumbnail_url($id_producto, 'full');
 						?>
-								<img src="<?php echo esc_url($img_producto); ?>" alt="Imagen del producto" style="margin-top: 20px;">
+								<img src="<?php echo esc_url($img_producto); ?>" alt="Imagen del producto" class="img_modal">
 						<?php
 							}
 							wp_reset_postdata();
@@ -285,7 +299,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						</div>
 					</div>
 
-					<div style="width: 50%; padding:10px;">
+					<div class="form_modal_div">
 						<div>
 							<div>
 								<div class="floating-label">
@@ -371,7 +385,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	</div>
 </section>
 <div style="display:flex; justify-content:end; background:#FAF5E5;">
-<a href="#modal_review" rel="modal:open"><button>Reviews</button></a>
+	<a href="#modal_review" rel="modal:open"><button>Reviews</button></a>
 </div>
 <section class="supermarkets">
 	<div class="container-lg">
