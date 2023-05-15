@@ -129,9 +129,34 @@
   .mov-mrg-t-9 {
     margin-top: calc(100vw * (9 / var(--width_base)));
   }
-  .mov-d-flex{
+  .mov-d-flex {
     display: flex;
   }
+  .mov-mrg-b-57 {
+    margin-bottom: calc(100vw * (57 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-87 {
+    margin-bottom: calc(100vw * (87 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-35 {
+    margin-bottom: calc(100vw * (35 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-40 {
+    margin-bottom: calc(100vw * (40 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-49 {
+    margin-bottom: calc(100vw * (49 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-20 {
+    margin-bottom: calc(100vw * (20 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-0 {
+    margin-bottom: 0 !important;
+  }
+  .btn-beige{
+    font-size: calc(100vw*(13/var(--width_base)));
+    line-height: calc(100vw*(22/var(--width_base)));
+}
   /*
     *{
         outline: 1px solid red;

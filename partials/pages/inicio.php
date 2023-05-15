@@ -70,7 +70,7 @@ $texto_boton_story = get_field('texto_boton_story');
 $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
-<section class="our-story">
+<section class="our-story inicio-our-story">
     <img class="img-ornament" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
     <div class="container-lg d-flex h-100-complete mov-flex-wrap">
         <div class="part-text">
@@ -78,10 +78,10 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-titulo_box color-beige mrg-b-40 mov-mrg-b-22"><?= $subtitulo_story; ?></p>
             <?php endif; ?>
             <?php if ($titulo_story) : ?>
-                <h2 class="color-beige w-846 mrg-b-40 mov-w-100"><?= $titulo_story; ?></h2>
+                <h2 class="color-beige w-846 mrg-b-40 mov-w-100 mov-mrg-b-57"><?= $titulo_story; ?></h2>
             <?php endif; ?>
             <?php if ($descripcion_story) : ?>
-                <p class="p-parraf color-beige w-415 mrg-b-40 mov-w-100"><?= $descripcion_story; ?></p>
+                <p class="p-parraf color-beige w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
                 <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
@@ -102,9 +102,8 @@ $slider_vertical = get_field('slider_vertical');
 </section>
 <section class="recipes pdg-top-55">
     <div class="container-lg">
-    <h2 class="color-negro">Recipes</h2>
         <div class="column-recipes">
-
+            <h2 class="color-negro">Recipes</h2>
         <?php
         $args_posts = array(
             'post_type' => 'recipes',

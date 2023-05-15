@@ -40,9 +40,9 @@ $(".slider-productos ul").slick({
   variableWidth: true,
   centerMode: true,
   prevArrow:
-  '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
+    '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
-  '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
+    '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
   responsive: [
     {
       breakpoint: 767,
@@ -72,6 +72,8 @@ $(".slider-chefs").slick({
     {
       breakpoint: 767,
       settings: {
+        centerMode: false,
+        variableWidth: true,
         dots: false,
         arrows: false,
         slidesToShow: 1,
@@ -95,6 +97,18 @@ $(".slider-market").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        centerMode: false,
+        variableWidth: true,
+        dots: false,
+        arrows: false,
+        slidesToShow: 1,
+      },
+    },
+  ],
 });
 //@ts-ignore
 $(".slider-productos-2").slick({
@@ -172,11 +186,12 @@ function scrollFunction(urlActual) {
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1
     ) {
-    }else{
-    $(".navbar").removeClass("scrolled");
-    $(".menu li a").removeClass("scrolled");
-    $(".logo path").css("fill", "#EAD2AA");
-  }}
+    } else {
+      $(".navbar").removeClass("scrolled");
+      $(".menu li a").removeClass("scrolled");
+      $(".logo path").css("fill", "#EAD2AA");
+    }
+  }
 }
 
 function cambiar_menu() {
