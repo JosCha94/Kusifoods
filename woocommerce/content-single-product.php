@@ -374,7 +374,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						}
 					}
 					echo '</div>';
-					echo '<p class="p-parraf color-negro mrg-40" mrg-40>' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
 					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
 					echo '</div>';
 				}
