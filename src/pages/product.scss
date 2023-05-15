@@ -349,6 +349,7 @@
   border: none;
   border-bottom: 1px solid #ccc;
   transition: border-bottom-color 0.3s;
+
 }
 
 .floating-label label {
@@ -357,6 +358,7 @@
   left: 0;
   pointer-events: none;
   transition: top 0.3s, font-size 0.3s;
+  margin-top: 10px;
 }
 
 .floating-label input:focus {
@@ -381,13 +383,13 @@
 
 .floating-label input:valid + label,
 .floating-label input:focus:valid + label {
-  top: -20px;
+  top: -30px;
   font-size: 12px;
 }
 
 .floating-label textarea:valid + label,
 .floating-label textarea:focus:valid + label {
-  top: -20px;
+  top: -30px;
   font-size: 12px;
 }
 
@@ -397,6 +399,7 @@
   border-radius: 10px;
   background-color: #fff;
   border: none;
+  padding-left: 15px;
 }
 
 #modal_review {
@@ -426,11 +429,58 @@
   width: calc(100vw * (150 / var(--width_base))) !important;
   margin-top: 10px;
 }
-// END MODAL REVIEWS
+
+.cerrar_modal{
+  text-decoration:none; color:#000;
+}
+.header_modal{
+  display:flex; justify-content: space-between;
+}
+.warp_modal{
+  display:flex; flex-wrap: wrap;
+}
+
+.divider{
+  background:#000; padding:0.5px; width:100%;  margin-bottom: 25px;
+}
+
+.comment_modal{
+  margin-bottom: 30px; margin-left: 30px;
+}
+
+.div_btn_send{
+  display:flex;
+  justify-content:end;
+}
+.div_btn_send .btn_send{
+  background:#262323; color:#EAD2AA;
+}
+.caja_flex{
+  display:flex;
+}
+
+.red{
+  color:red;
+  margin-left:10px
+}
+
+.div_name{
+  padding:10px 10px 10px 0px
+}
+.div_email{
+  padding:10px 0px 10px 10px
+}
+.ml-5{
+  margin-left:5px;
+}
+
+.mrg-t-20 {
+  margin-top: calc(100vw * (20 / var(--width_base)));
+}
 
 // -----------------------------
 
-// --------------------------------------
+// STARS MODAL
 
 label {
   color: grey;
@@ -471,3 +521,6 @@ input[type="radio"]:checked ~ label {
   color: #cfc8c8;
   margin-right: -5px;
 }
+// --------------------------------------
+
+// END MODAL REVIEWS
