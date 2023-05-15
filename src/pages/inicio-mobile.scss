@@ -174,5 +174,8 @@ display: none;
 .slider-productos .slick-slide{
 margin-inline: calc(100vw * 30 / var(--width_base));
 }
-
+.slider-chefs .slick-list {
+  height: auto !important;
+  padding: 0 0px !important;
+}
 }
