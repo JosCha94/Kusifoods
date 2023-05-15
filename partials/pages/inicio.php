@@ -104,8 +104,6 @@ $slider_vertical = get_field('slider_vertical');
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro">Recipes</h2>
-            <a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
-        </div>
         <?php
         $args_posts = array(
             'post_type' => 'recipes',
