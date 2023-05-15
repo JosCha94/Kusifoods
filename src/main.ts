@@ -19,15 +19,7 @@ $(".main-banner").slick({
   dots: false,
   fade: false,
   cssEase: "linear",
-  responsive: [
-    {
-      breakpoint: 480,
-      settings: {
-        dots: false,
-        arrows: false,
-      },
-    },
-  ],
+  
 });
 //@ts-ignore
 $(".slider-productos ul").slick({
@@ -56,6 +48,20 @@ $(".slider-chefs").slick({
   centerMode: true,
   vertical: true,
   verticalSwiping: true,
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        dots: false,
+        arrows: false,
+        slidesToShow: 1,
+        vertical: false,
+        centerMode: false,
+        verticalSwiping: false,
+        variableWidth: true,
+      },
+    },
+  ],
 });
 //@ts-ignore
 $(".slider-market").slick({
