@@ -326,7 +326,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div class="div_btn_send">
 								<input type="hidden" name="comment_post_ID" value="<?php echo $id_producto ?>" id="comment_post_ID">
 								<input type="hidden" name="comment_parent" id="comment_parent" value="0">
-								<input name="submit" type="submit" id="submit" class="submit btn_send" value="Send" >
+								<input name="submit" type="submit" id="submit" class="submit btn_send" value="Send">
 
 							</div>
 							<input type="hidden" id="_wp_unfiltered_html_comment_disabled" name="_wp_unfiltered_html_comment" value="c82f55258a">
@@ -425,91 +425,119 @@ $imagen_ = get_field('imagen_happy');
 			<a class="btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 		</div>
 		<div class="column-review">
+			<?php
+			$comments = get_comments(array(
+				'post_id' => $product->get_id(),
+				'status' => 'approve',
+				'orderby' => 'comment_date_gmt',
+				'order' => 'DESC'
+			));
+
+			$comentarios = 0;
+			$one = 0;
+			$two = 0;
+			$three = 0;
+			$four = 0;
+			$five = 0;
+			$star = 0;
+			$max = 0;
+
+			foreach ($comments as $comment) {
+				$comentarios = $comentarios + 1;
+				$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
+				if ($calificacion == 5) {
+					$five = $five + 1;
+				} elseif ($calificacion == 4) {
+					$four = $four + 1;
+				} elseif ($calificacion == 3) {
+					$three = $three + 1;
+				} elseif ($calificacion == 2) {
+					$two = $two + 1;
+				} elseif ($calificacion == 1) {
+					$one = $one + 1;
+				}
+			}
+			$max = $five;
+			$star = 5;
+			if ($four > $max) {
+				$max = $four;
+				$star = 4;
+			}
+			if ($three > $max) {
+				$max = $three;
+				$star = 3;
+			}
+			if ($two > $max) {
+				$max = $two;
+				$star = 2;
+			}
+			if ($one > $max) {
+				$max = $one;
+				$star = 1;
+			}
+
+			?>
 			<div class="list-starts">
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
+		
+					<?php
+					echo '<div class="list-starts mrg-40 mrg-t-18">';
+					for ($i = 1; $i <= 5; $i++) {
+						if ($star > 0) {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
+								</svg>';
+							$star = $star - 1;
+						} else {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+								  </svg>								  
+								  ';
+						}
+					}
+					echo '</div>';
+					?>
+	
 			</div>
-			<p class="mrg-l-17 p-parraf color-negro">77 reviews</p>
+			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
 		</div>
 		<div class="column-comments">
 			<img src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<div class="list-comments">
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<?php
+				$comments3 = get_comments(array(
+					'post_id' => $product->get_id(),
+					'status' => 'approve',
+					'orderby' => 'comment_date_gmt',
+					'order' => 'DESC',
+					'number' => 3
+				));
+				foreach ($comments3 as $comment) {
+					echo '<div class="card-comment" >';
+					$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
+
+					$stars = 0;
+
+					echo '<div class="list-starts mrg-40">';
+					for ($i = 1; $i <= 5; $i++) {
+						if ($calificacion > 0) {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40" mrg-40>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
+						</svg>';
+							$calificacion = $calificacion - 1;
+						} else {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+						  </svg>
+						  
+						  ';
+						}
+					}
+					echo '</div>';
+					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
+					echo '</div>';
+				}
+				?>
 			</div>
 		</div>
 </section>
