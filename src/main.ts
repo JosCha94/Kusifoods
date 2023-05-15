@@ -170,6 +170,7 @@ function cambiar_menu() {
 jQuery(document).ready(function () {
   cambiar_menu();
 });
+
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
