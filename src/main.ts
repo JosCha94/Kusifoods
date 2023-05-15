@@ -23,7 +23,7 @@ $(".main-banner").slick({
     {
       breakpoint: 480,
       settings: {
-        dots: false,
+        dots: true,
         arrows: false,
       },
     },
@@ -154,24 +154,22 @@ function scrollFunction(urlActual) {
     $(".logo path").css("fill", "#EAD2AA");
   }}
 }
+
 function cambiar_menu() {
   if (
     window.location.href.indexOf("/products/") > -1 ||
     window.location.href.indexOf("/recipes/") > -1 ||
     window.location.href.indexOf("/legales/") > -1
   ) {
-    document.querySelector(".navbar").classList.add("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.add("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#262323";
-    });
+    $(".navbar").addClass("scrolled");
+    $(".menu li a").addClass("scrolled");
+    $(".logo path").css("fill", "#262323");
   }
 }
 $(document).ready(function () {
   cambiar_menu();
 });
+
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
