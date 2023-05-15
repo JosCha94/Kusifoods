@@ -280,3 +280,20 @@
 .card-maket img {
     width: calc(100vw*(254/var(--width_base))) !important;
 }
+.center-title-price h2{
+    order: 1;
+}
+.center-title-price .price{
+    order: 2;
+}
+.center-title-price .star-rating{
+    order: 3;
+}
+.woocommerce ul.products li.product .star-rating {
+    font-size: calc(100vw*(13/var(--width_base))) !important;
+}
+.woocommerce .products .star-rating {
+    display: block;
+    margin: 0 0 0 0 !important; 
+    float: none;
+}

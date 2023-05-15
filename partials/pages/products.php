@@ -23,8 +23,8 @@ $texto_color_5 = get_field("texto_color_5");
 </section>
 
 <section class="list-cat" id="lista-categorias">
-    <img class="img-listcat-1" src="http://localhost:10043/wp-content/uploads/2023/05/Group-63-1.png" alt="">
-    <img class="img-listcat-2" src="http://localhost:10043/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="img-listcat-1" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="img-listcat-2" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
     <h2 class="color-negro text-center">Sauces</h2>
     <div class="container-list-cat">
         <?php

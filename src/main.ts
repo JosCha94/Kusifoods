@@ -5,6 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
 //@ts-ignore
+
 $(".main-banner").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
@@ -147,12 +148,11 @@ function scrollFunction(urlActual) {
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1
     ) {
-    } else {
-      $(".navbar").removeClass("scrolled");
-      $(".menu li a").removeClass("scrolled");
-      $(".logo path").css("fill", "#EAD2AA");
-    }
-  }
+    }else{
+    $(".navbar").removeClass("scrolled");
+    $(".menu li a").removeClass("scrolled");
+    $(".logo path").css("fill", "#EAD2AA");
+  }}
 }
 
 function cambiar_menu() {
@@ -166,8 +166,7 @@ function cambiar_menu() {
     $(".logo path").css("fill", "#262323");
   }
 }
-
-jQuery(document).ready(function () {
+$(document).ready(function () {
   cambiar_menu();
 });
 
