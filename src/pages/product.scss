@@ -363,23 +363,18 @@
 
 .floating-label input:focus {
   outline: none;
-  border-bottom-color: #007bff;
+  border-bottom-color: #ff049f;
 }
 
-.floating-label textarea:focus {
-  outline: none;
-  border-bottom-color: #007bff;
-}
 
-.floating-label input:valid,
-.floating-label input:focus:valid {
-  border-bottom-color: #28a745;
-}
+//   border-bottom-color: #007bff;
 
-.floating-label textarea:valid,
-.floating-label textarea:focus:valid {
-  border-bottom-color: #28a745;
-}
+
+// .floating-label input:valid,
+// .floating-label input:focus:valid {
+//   border-bottom-color: #28a745;
+// }
+
 
 .floating-label input:valid + label,
 .floating-label input:focus:valid + label {
@@ -522,8 +517,6 @@ input[type="radio"]:checked ~ label {
   margin-right: -5px;
 }
 
-.mrg-t-18{
-  margin-top: 18px;
-}
 // --------------------------------------
+
 // END MODAL REVIEWS

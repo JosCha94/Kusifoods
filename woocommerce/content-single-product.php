@@ -477,27 +477,24 @@ $imagen_ = get_field('imagen_happy');
 			}
 
 			?>
-			<div class="list-starts">
-		
-					<?php
-					echo '<div class="list-starts mrg-40 mrg-t-18">';
-					for ($i = 1; $i <= 5; $i++) {
-						if ($star > 0) {
-							echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<?php
+			echo '<div class="list-starts">';
+			for ($i = 1; $i <= 5; $i++) {
+				if ($star > 0) {
+					echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
 								</svg>';
-							$star = $star - 1;
-						} else {
-							echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+					$star = $star - 1;
+				} else {
+					echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
 									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
 								  </svg>								  
 								  ';
-						}
-					}
-					echo '</div>';
-					?>
-	
-			</div>
+				}
+			}
+			echo '</div>';
+			?>
+
 			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
 		</div>
 		<div class="column-comments">
