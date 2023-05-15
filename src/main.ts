@@ -22,7 +22,7 @@ $(".main-banner").slick({
     {
       breakpoint: 767,
       settings: {
-        dots: true,
+        dots: false,
         arrows: false,
       },
     },
@@ -46,7 +46,8 @@ $(".slider-productos ul").slick({
     {
       breakpoint: 767,
       settings: {
-        variableWidth: false,
+        variableWidth: true,
+        slidesToScroll: 1,
         dots: false,
         arrows: true,
         slidesToShow: 1,

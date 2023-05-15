@@ -18,9 +18,13 @@
   }
   .best-sellers {
     height: auto;
+    padding-bottom: calc(100vw * (66 / var(--width_base)));
+    padding-top: calc(100vw * (66 / var(--width_base)));
   }
   .our-story {
     height: auto;
+    padding-top: calc(100vw * (65 / var(--width_base)));
+    padding-bottom: calc(100vw * (65 / var(--width_base)));
   }
   .part-text {
     width: 100%;
@@ -54,39 +58,49 @@
     padding-top: calc(100vw * 61 / var(--width_base));
     padding-bottom: calc(100vw * 55 / var(--width_base));
   }
+  .column-recipes {
+    flex-wrap: wrap;
+  }
   .column-recipes h2 {
     margin-bottom: calc(100vw * 56 / var(--width_base));
+    width: 100%;
   }
-  .column-recipes a {
-    display: none;
-  }
-  .link-receta{
+
+  .link-receta {
     width: calc(100vw * 153.79 / var(--width_base));
     margin-bottom: calc(100vw * 56 / var(--width_base));
   }
-  .card-receta{
+  .card-receta {
     width: auto;
     height: auto;
   }
-  .card-receta .p-titulo_box{
+  .card-receta .p-titulo_box {
     height: calc(100vw * 100 / var(--width_base));
   }
-  .img-box-receta{
+  .img-box-receta {
     width: calc(100vw * 153.79 / var(--width_base));
     height: calc(100vw * 153.79 / var(--width_base));
   }
+  .slider-productos{
+    width: 100%;
+  }
   .slider-productos ul {
-    width: calc(100vw * 375 / var(--width_base));
-}
-.slider-productos .slick-next{
+    width: auto;
+  }
+  .slider-productos .slick-next {
     right: 0;
-}
-.slider-productos .slick-prev{
+  }
+  .slider-productos .slick-prev {
     left: 0;
-}
-.best-sellers .woocommerce ul.products li.product, .best-sellers .woocommerce-page ul.products li.product{
+  }
+  .best-sellers .woocommerce ul.products li.product,
+  .best-sellers .woocommerce-page ul.products li.product {
     width: 100% !important;
     display: inline-block !important;
     margin: 0;
-}
+  }
+  .img-ornament{
+    width: calc(100vw * 101 / var(--width_base)) !important;
+    height: calc(100vw * 101 / var(--width_base));
+  }
 }
