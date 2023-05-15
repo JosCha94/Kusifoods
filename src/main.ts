@@ -5,6 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
 //@ts-ignore
+
 $(".main-banner").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
@@ -18,15 +19,7 @@ $(".main-banner").slick({
   dots: false,
   fade: false,
   cssEase: "linear",
-  responsive: [
-    {
-      breakpoint: 480,
-      settings: {
-        dots: true,
-        arrows: false,
-      },
-    },
-  ],
+  
 });
 //@ts-ignore
 $(".slider-productos ul").slick({
@@ -55,6 +48,20 @@ $(".slider-chefs").slick({
   centerMode: true,
   vertical: true,
   verticalSwiping: true,
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: {
+        dots: false,
+        arrows: false,
+        slidesToShow: 1,
+        vertical: false,
+        centerMode: false,
+        verticalSwiping: false,
+        variableWidth: true,
+      },
+    },
+  ],
 });
 //@ts-ignore
 $(".slider-market").slick({
@@ -147,30 +154,30 @@ function scrollFunction(urlActual) {
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1
     ) {
-    } else {
-      $(".navbar").removeClass("scrolled");
-      $(".menu li a").removeClass("scrolled");
-      $(".logo path").css("fill", "#EAD2AA");
-    }
-  }
+    }else{
+    $(".navbar").removeClass("scrolled");
+    $(".menu li a").removeClass("scrolled");
+    $(".logo path").css("fill", "#EAD2AA");
+  }}
 }
-
 function cambiar_menu() {
   if (
     window.location.href.indexOf("/products/") > -1 ||
     window.location.href.indexOf("/recipes/") > -1 ||
     window.location.href.indexOf("/legales/") > -1
   ) {
-    $(".navbar").addClass("scrolled");
-    $(".menu li a").addClass("scrolled");
-    $(".logo path").css("fill", "#262323");
+    document.querySelector(".navbar").classList.add("scrolled");
+    document.querySelectorAll(".menu li a").forEach(function (element) {
+      element.classList.add("scrolled");
+    });
+    document.querySelectorAll(".logo path").forEach(function (element) {
+      element.style.fill = "#262323";
+    });
   }
 }
-
-jQuery(document).ready(function () {
+$(document).ready(function () {
   cambiar_menu();
 });
-
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");

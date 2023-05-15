@@ -78,3 +78,9 @@
     justify-self: center;
     margin-bottom: calc(100vw*(33/var(--width_base)));
 }
+.recipes .column-recipes{
+    flex-wrap: wrap;
+}
+.container-recetas{
+    width: 100%;
+}
