@@ -178,7 +178,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	<div id="modal_review" class="modal">
 		<div class="contenedor_insideModal">
 			<div>
-				<div style="display:flex; justify-content: space-between;">
+				<div class="header_modal">
 					<?php
 					$comments = get_comments(array(
 						'post_id' => $product->get_id(),
@@ -233,10 +233,10 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					?>
 
 					<h2>ALL REVIEWS</h2>
-					<a href="#" rel="modal:close" style="text-decoration:none; color:#000;">&times;</a>
+					<a href="#" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
-				<div style="display:flex; justify-content: space-between;">
-					<div style="display: flex;">
+				<div class="header_modal">
+					<div class="caja_flex">
 						<?php
 						echo '<div class="list-starts mrg-40">';
 						for ($i = 1; $i <= 5; $i++) {
@@ -254,17 +254,24 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						}
 						echo '</div>';
 						?>
-						<span style="margin-left:5px;" class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</span>
+						<span class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</span>
 					</div>
 
-					<p class="mrg-l-17 p-parraf" style="color:red;">*Indicates a required field</p>
+					<p class="mrg-l-17 p-parraf red">*Indicates a required field</p>
 				</div>
 			</div>
 
+<<<<<<< HEAD
+			<div class="divider"></div>
+			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review</span>
+			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
+				<div id="respond" class="comment-respond warp_modal">
+=======
 			<div style="background:#000; padding:0.5px; width:100%;  margin-bottom: 25px;"></div>
 			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review <small><a rel="nofollow" id="cancel-comment-reply-link" href="/WORDPRESS/peruvian_furikake/producto/torta-1/#respond" style="display:none;">Cancelar la respuesta</a></small></span>
 			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
 				<div id="respond" class="comment-respond" style="display:flex; flex-wrap: wrap;">
+>>>>>>> 117838cbed25b7918c07bd6b56a917aa43b602cd
 					<div class="form_modal_div">
 						<?php
 						global $post;
@@ -285,9 +292,9 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							wp_reset_postdata();
 						}
 						?>
-						<div class="comment-form-rating" style="margin-top: 20px;">
+						<div class="comment-form-rating mrg-t-20">
 							<p class="stars">
-								<label for="rating"><span class="required" style="color:red;">*</span>&nbsp;Score</label><br />
+								<label for="rating" class="p-parraf"><span class="required red">*</span>&nbsp;Score</label><br />
 								<span class="star-rating">
 									<input type="radio" id="radio5" name="rating" value="5" /><label for="radio5">★</label>
 									<input type="radio" id="radio4" name="rating" value="4" /><label for="radio4">★</label>
@@ -304,30 +311,29 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div>
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
-									<label for="comment"><span class="required" style="color:red;">*</span>&nbsp;Review</label>
+									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;Review</label>
 
 								</div>
 							</div>
-							<div style="display:flex;">
-								<div style="padding:10px 10px 10px 0px">
+							<div class="caja_flex">
+								<div class="div_name">
 									<div class="floating-label">
 										<input id="author" name="author" type="text" value="" size="30" required="">
-										<label for="author"><span class="required" style="color:red;">*</span>&nbsp;Your Name</label>
+										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label>
 									</div>
 								</div>
-								<div style="padding:10px 0px 10px 10px">
+								<div class="div_email">
 									<div class="floating-label">
-										<input id="email" name="email" type="email" value="" size="30" required="" style="width:230px;">
-										<label for="email"><span class="required" style="color:red;">*</span>&nbsp;Email</label>
+										<input id="email" name="email" type="email" value="" size="30" required="">
+										<label for="email" class="p-parraf"><span class="required red">*</span>&nbsp;Email</label>
 									</div>
 								</div>
 							</div>
-							<!-- <p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes"> <label for="wp-comment-cookies-consent">Guarda mi nombre, correo electrónico y web en este navegador para la próxima vez que comente.</label></p> -->
 
-							<div style="display:flex; justify-content:end;">
+							<div class="div_btn_send">
 								<input type="hidden" name="comment_post_ID" value="<?php echo $id_producto ?>" id="comment_post_ID">
 								<input type="hidden" name="comment_parent" id="comment_parent" value="0">
-								<input name="submit" type="submit" id="submit" class="submit" value="Send" style="background:#262323; color:#EAD2AA;">
+								<input name="submit" type="submit" id="submit" class="submit btn_send" value="Send">
 
 							</div>
 							<input type="hidden" id="_wp_unfiltered_html_comment_disabled" name="_wp_unfiltered_html_comment" value="c82f55258a">
@@ -343,9 +349,9 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 				</div>
 			</form>
 			<!-- -------------------------------- -->
-			<div style="background:#000; padding:0.5px; width:100%; margin-top: 25px; margin-bottom: 25px;"></div>
+			<div class="divider"></div>
 			<!-- COMENTARIOS -->
-			<div style="display:flex; flex-wrap: wrap;">
+			<div class="warp_modal">
 				<?php
 				$comments = get_comments(array(
 					'post_id' => $product->get_id(),
@@ -354,7 +360,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					'order' => 'DESC'
 				));
 				foreach ($comments as $comment) {
-					echo '<div class="card-comment" style="margin-bottom: 30px; margin-left: 30px;">';
+					echo '<div class="card-comment comment_modal" >';
 					$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
 
 					$stars = 0;
@@ -375,7 +381,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						}
 					}
 					echo '</div>';
-					echo '<p class="p-parraf color-negro mrg-40" mrg-40>' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
 					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
 					echo '</div>';
 				}
@@ -384,9 +390,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 		</div>
 	</div>
 </section>
-<div style="display:flex; justify-content:end; background:#FAF5E5;">
-	<a href="#modal_review" rel="modal:open"><button>Reviews</button></a>
-</div>
+
 <section class="supermarkets">
 	<div class="container-lg">
 		<div class="column-recipes">
@@ -425,94 +429,119 @@ $imagen_ = get_field('imagen_happy');
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro"><?= $titulo_happy; ?></h2>
-			<a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes"><?= $titulo_leave_a_comment; ?></a>
+			<a class="btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 		</div>
 		<div class="column-review">
-			<div class="list-starts">
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-				</svg>
-			</div>
-			<p class="mrg-l-17 p-parraf color-negro">77 reviews</p>
+			<?php
+			$comments = get_comments(array(
+				'post_id' => $product->get_id(),
+				'status' => 'approve',
+				'orderby' => 'comment_date_gmt',
+				'order' => 'DESC'
+			));
+
+			$comentarios = 0;
+			$one = 0;
+			$two = 0;
+			$three = 0;
+			$four = 0;
+			$five = 0;
+			$star = 0;
+			$max = 0;
+
+			foreach ($comments as $comment) {
+				$comentarios = $comentarios + 1;
+				$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
+				if ($calificacion == 5) {
+					$five = $five + 1;
+				} elseif ($calificacion == 4) {
+					$four = $four + 1;
+				} elseif ($calificacion == 3) {
+					$three = $three + 1;
+				} elseif ($calificacion == 2) {
+					$two = $two + 1;
+				} elseif ($calificacion == 1) {
+					$one = $one + 1;
+				}
+			}
+			$max = $five;
+			$star = 5;
+			if ($four > $max) {
+				$max = $four;
+				$star = 4;
+			}
+			if ($three > $max) {
+				$max = $three;
+				$star = 3;
+			}
+			if ($two > $max) {
+				$max = $two;
+				$star = 2;
+			}
+			if ($one > $max) {
+				$max = $one;
+				$star = 1;
+			}
+
+			?>
+			<?php
+			echo '<div class="list-starts">';
+			for ($i = 1; $i <= 5; $i++) {
+				if ($star > 0) {
+					echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
+								</svg>';
+					$star = $star - 1;
+				} else {
+					echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+									<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+								  </svg>								  
+								  ';
+				}
+			}
+			echo '</div>';
+			?>
+
+			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
 		</div>
 		<div class="column-comments">
 			<img src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<div class="list-comments">
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<?php
+				$comments3 = get_comments(array(
+					'post_id' => $product->get_id(),
+					'status' => 'approve',
+					'orderby' => 'comment_date_gmt',
+					'order' => 'DESC',
+					'number' => 3
+				));
+				foreach ($comments3 as $comment) {
+					echo '<div class="card-comment" >';
+					$calificacion = get_comment_meta($comment->comment_ID, 'rating', true);
+
+					$stars = 0;
+
+					echo '<div class="list-starts mrg-40">';
+					for ($i = 1; $i <= 5; $i++) {
+						if ($calificacion > 0) {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40" mrg-40>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
-				<div class="card-comment">
-					<div class="list-starts mrg-40">
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#262323" />
-						</svg>
-					</div>
-					<p class="p-parraf color-negro mrg-40">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-					<p class="p-parraf color-negro">Alice DeeJay - 00/00/2023</p>
-				</div>
+						</svg>';
+							$calificacion = $calificacion - 1;
+						} else {
+							echo '<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+							<path d="M7.875 0.75L9.69918 6.36424H15.6023L10.8266 9.83403L12.6508 15.4483L7.875 11.9785L3.09924 15.4483L4.92342 9.83403L0.147666 6.36424H6.05082L7.875 0.75Z" fill="#CFC8C8" />
+						  </svg>
+						  
+						  ';
+						}
+					}
+					echo '</div>';
+					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
+					echo '</div>';
+				}
+				?>
 			</div>
 		</div>
 </section>
