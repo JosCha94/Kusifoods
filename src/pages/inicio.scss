@@ -58,7 +58,6 @@
   flex-direction: column;
   align-items: center;
 }
-
 .best-sellers .woocommerce ul.products li.product,
 .best-sellers .woocommerce-page ul.products li.product {
   float: left;
@@ -196,8 +195,8 @@
   height: calc(100vw * (900 / var(--width_base)));
 }
 .slider-chefs .slick-list {
-  height: auto !important;
-  padding: 0 0px !important;
+  height: calc(100vw * (900 / var(--width_base))) !important;
+  padding: calc(100vw * (150 / var(--width_base))) 0px !important;
 }
 .slider-chefs .slick-list .slick-slide {
   margin-top: calc(100vw * (26 / var(--width_base))) !important;
@@ -293,10 +292,10 @@
   order: 3;
 }
 .woocommerce ul.products li.product .star-rating {
-  font-size: calc(100vw * (13 / var(--width_base))) !important;
+  font-size: calc(100vw * (13 / var(--width_base)));
 }
 .woocommerce .products .star-rating {
   display: block;
-  margin: 0 0 0 0 !important;
+  margin: 0 0 0px !important;
   float: none;
 }

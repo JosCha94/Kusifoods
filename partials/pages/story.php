@@ -45,7 +45,7 @@ $url_link_tree = get_field("url_link_tree");
                 <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
-                <div class="img-part-one " style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
+                <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
                 <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
@@ -63,7 +63,7 @@ $url_link_tree = get_field("url_link_tree");
                     <p class="color-negro"><?= $parrafo; ?></p>
                 <?php endif; ?>
                 <?php if ($imagen_2) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
+                <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
                     <p class="color-negro"><?= $parrafo_2; ?></p>
@@ -116,7 +116,7 @@ $url_link_tree = get_field("url_link_tree2");
                 <h2 class="w-h2 color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
-                <div class="img-part-one" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
+                <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
                 <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
@@ -134,7 +134,7 @@ $url_link_tree = get_field("url_link_tree2");
                     <p class="color-negro"><?= $parrafo; ?></p>
                 <?php endif; ?>
                 <?php if ($imagen_2) : ?>
-                    <div class="img-part-one" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
+                    <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
                     <p class="color-negro"><?= $parrafo_2; ?></p>

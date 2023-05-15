@@ -130,7 +130,7 @@
     margin-top: calc(100vw * (9 / var(--width_base)));
   }
   .mov-d-flex {
-    display: flex;
+    display: flex !important;
   }
   .mov-mrg-b-57 {
     margin-bottom: calc(100vw * (57 / var(--width_base))) !important;
@@ -156,6 +156,9 @@
   .btn-beige{
     font-size: calc(100vw*(13/var(--width_base)));
     line-height: calc(100vw*(22/var(--width_base)));
+}
+.desk-hidden{
+  display: block;
 }
   /*
     *{
