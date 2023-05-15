@@ -21,7 +21,7 @@ $(".main-banner").slick({
   cssEase: "linear",
   responsive: [
     {
-      breakpoint: 767,
+      breakpoint: 480,
       settings: {
         dots: false,
         arrows: false,
@@ -43,18 +43,6 @@ $(".slider-productos ul").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
-  responsive: [
-    {
-      breakpoint: 767,
-      settings: {
-        variableWidth: true,
-        slidesToScroll: 1,
-        dots: false,
-        arrows: true,
-        slidesToShow: 1,
-      },
-    },
-  ],
 });
 //@ts-ignore
 $(".slider-chefs").slick({
@@ -68,20 +56,6 @@ $(".slider-chefs").slick({
   centerMode: true,
   vertical: true,
   verticalSwiping: true,
-  responsive: [
-    {
-      breakpoint: 767,
-      settings: {
-        centerMode: false,
-        variableWidth: true,
-        dots: false,
-        arrows: false,
-        slidesToShow: 1,
-        vertical: false,
-        verticalSwiping: false,
-      },
-    },
-  ],
 });
 //@ts-ignore
 $(".slider-market").slick({
@@ -97,18 +71,6 @@ $(".slider-market").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
-  responsive: [
-    {
-      breakpoint: 767,
-      settings: {
-        centerMode: false,
-        variableWidth: true,
-        dots: false,
-        arrows: false,
-        slidesToShow: 1,
-      },
-    },
-  ],
 });
 //@ts-ignore
 $(".slider-productos-2").slick({
@@ -186,29 +148,30 @@ function scrollFunction(urlActual) {
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1
     ) {
-    } else {
-      $(".navbar").removeClass("scrolled");
-      $(".menu li a").removeClass("scrolled");
-      $(".logo path").css("fill", "#EAD2AA");
-    }
-  }
+    }else{
+    $(".navbar").removeClass("scrolled");
+    $(".menu li a").removeClass("scrolled");
+    $(".logo path").css("fill", "#EAD2AA");
+  }}
 }
-
 function cambiar_menu() {
   if (
     window.location.href.indexOf("/products/") > -1 ||
     window.location.href.indexOf("/recipes/") > -1 ||
     window.location.href.indexOf("/legales/") > -1
   ) {
-    $(".navbar").addClass("scrolled");
-    $(".menu li a").addClass("scrolled");
-    $(".logo path").css("fill", "#262323");
+    document.querySelector(".navbar").classList.add("scrolled");
+    document.querySelectorAll(".menu li a").forEach(function (element) {
+      element.classList.add("scrolled");
+    });
+    document.querySelectorAll(".logo path").forEach(function (element) {
+      element.style.fill = "#262323";
+    });
   }
 }
 $(document).ready(function () {
   cambiar_menu();
 });
-
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
