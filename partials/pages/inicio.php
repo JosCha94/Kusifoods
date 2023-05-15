@@ -52,7 +52,7 @@ $descripcion_best = get_field("descripcion_best");
 <section class="best-sellers" id="best-sellers">
     <div>
         <?php if ($titulo_best) : ?>
-            <h2 class="color-negro"><?= $titulo_best; ?></h2>
+            <h2 class="color-negro mov-mb-11"><?= $titulo_best; ?></h2>
         <?php endif; ?>
         <?php if ($descripcion_best) : ?>
             <p class="p-titulo_box text-center"><?= $descripcion_best; ?></p>
@@ -78,10 +78,10 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-titulo_box color-beige mrg-b-40 mov-mrg-b-22"><?= $subtitulo_story; ?></p>
             <?php endif; ?>
             <?php if ($titulo_story) : ?>
-                <h2 class="color-beige w-846 mrg-b-40"><?= $titulo_story; ?></h2>
+                <h2 class="color-beige w-846 mrg-b-40 mov-w-100"><?= $titulo_story; ?></h2>
             <?php endif; ?>
             <?php if ($descripcion_story) : ?>
-                <p class="p-parraf color-beige w-415 mrg-b-40"><?= $descripcion_story; ?></p>
+                <p class="p-parraf color-beige w-415 mrg-b-40 mov-w-100"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
                 <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
@@ -133,14 +133,15 @@ $slider_vertical = get_field('slider_vertical');
                         <div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
                         <div class="card-receta-text">
                             <?php if ($item_title) : ?>
-                                <p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>
-                                <p class="p-parraf color-negro mrg-top-13"><?= $chef; ?></p>
+                                <p class="p-titulo_box color-negro mrg-top-18 mov-mrg-t-12 "><?= $item_title; ?></p>
+                                <p class="p-parraf color-negro mrg-top-13 mov-mrg-b-9"><?= $chef; ?></p>
                             <?php endif; ?>
                         </div>
                     </div>
                 </a>
             <?php endforeach; ?>
         </div>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
     </div>
 </section>
 <section class="supermarkets">
