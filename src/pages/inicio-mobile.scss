@@ -1,4 +1,7 @@
 @media (max-width: 768px) {
+  .main-banner .slick-arrow, .slider-market .slick-arrow{
+    display: none;
+  }
   .container-lg {
     width: calc(100% - (100vw * (60 / var(--width_base))));
     margin: auto;
@@ -51,13 +54,10 @@
     .inicio-our-story .container-lg .part-text{
         margin-inline: calc(100vw * (30 / var(--width_base)));
     }
-    .inicio-our-story .container-lg .part-slider{
-        padding-left: calc(100vw * (30 / var(--width_base)));
-
-    }
   .slider-chefs {
-    width: 100% !important;
+    width:  calc(100vw * 361 / var(--width_base)) !important;
     height: auto;
+    margin-left: calc(100vw * (14 / var(--width_base)));
   }
   .slider-chefs img,
   .slider-chefs .slick-slide > div {
@@ -124,6 +124,7 @@
   .slider-chefs .slick-list .slick-slide {
     margin-top: calc(100vw * 66 / var(--width_base)) !important;
     margin-inline: calc(100vw * 7 / var(--width_base));
+    width: calc(100vw * 316 / var(--width_base)) !important;
 }
 .supermarkets{
     height: auto;
