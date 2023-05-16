@@ -186,3 +186,9 @@ jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".op-text").css("opacity", "1");
   jQuery(this).css("display", "none");
 });
+
+jQuery( ".combo-products" ).on( "change", function() {
+  //alert( "Handler for `change` called." );
+  let url_jump= jQuery(".combo-products option:selected").attr('data-href');
+  $(location).attr('href',url_jump);
+} );
