@@ -9,6 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 ?>
+
+<?php
+$color = get_field("color_principal_receta");
+$imagen_principal = get_field("imagen_principal");
+$titulo = get_field("titulo");
+$mensaje = get_field("mensaje");
+?>
+<img src="<?php echo $imagen_principal['url']?>" alt="Imagen principal receta">
+<h1><?php the_title();?></h1>
+<h2><?= $titulo;?></h2>
+<p><?= $mensaje; ?></p>
 <!--
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?> <?php generate_do_microdata( 'article' ); ?>>
 	<div class="inside-article claseeeee">

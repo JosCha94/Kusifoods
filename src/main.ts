@@ -175,9 +175,11 @@ function cambiar_menu() {
     });
   }
 }
-$(document).ready(function () {
+//@ts-ignore
+jQuery(document).ready(function () {
   cambiar_menu();
 });
+//@ts-ignore
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
@@ -186,9 +188,8 @@ jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".op-text").css("opacity", "1");
   jQuery(this).css("display", "none");
 });
-
+//@ts-ignore
 jQuery( ".combo-products" ).on( "change", function() {
-  //alert( "Handler for `change` called." );
   let url_jump= jQuery(".combo-products option:selected").attr('data-href');
   $(location).attr('href',url_jump);
 } );
