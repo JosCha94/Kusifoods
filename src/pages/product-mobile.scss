@@ -290,13 +290,13 @@
     height:  calc(100vw*(531/var(--width_base)));
     padding-top: calc(100vw*(54/var(--width_base)));
 }
-.row-more-products .slick-prev, .row-more-products .slick-next{
+.row-more-products .slick-prev, .row-more-products .slick-next, .slider-steps .slick-prev, .slider-steps  .slick-next{
     top: 110% !important;
 }
-.row-more-products .slick-prev {
+.row-more-products .slick-prev, .slider-steps .slick-prev  {
     left: 0px;
 }
-.row-more-products .slick-next {
+.row-more-products .slick-next, .slider-steps .slick-next {
     right: 0px;
 }
 .mrg-b-28{

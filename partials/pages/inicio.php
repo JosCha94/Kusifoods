@@ -2,7 +2,8 @@
 $slider_banner = get_field("imagenes_slider");
 ?>
 <?php if ($slider_banner) : ?>
-    <section class="main-banner">
+    <section class="main-banner img-banner-othe">
+
         <?php foreach ($slider_banner as $item) : ?>
             <?php
             $item_image = $item["imagen_banner"];
@@ -104,6 +105,8 @@ $slider_vertical = get_field('slider_vertical');
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro">Recipes</h2>
+            <a class="btn-dark large-bottom-dark btn-desk" href="<?php echo home_url(); ?>/recipes" >Read more</a>	
+		</div>
         <?php
         $args_posts = array(
             'post_type' => 'recipes',

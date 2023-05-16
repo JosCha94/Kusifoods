@@ -232,13 +232,13 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 
 					?>
 
-					<h2>ALL REVIEWS</h2>
+					<h2 class="title-coments">All reviews</h2>
 					<a href="#" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
 				<div class="header_modal">
-					<div class="caja_flex">
+					<div class="caja_flex mrg-b-25">
 						<?php
-						echo '<div class="list-starts mrg-40">';
+						echo '<div class="list-starts">';
 						for ($i = 1; $i <= 5; $i++) {
 							if ($star > 0) {
 								echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -344,7 +344,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 			<!-- -------------------------------- -->
 			<div class="divider"></div>
 			<!-- COMENTARIOS -->
-			<div class="warp_modal">
+			<div class="warp_modal-2">
 				<?php
 				$comments = get_comments(array(
 					'post_id' => $product->get_id(),
@@ -418,7 +418,7 @@ $titulo_happy = get_field("titulo_happy");
 $titulo_leave_a_comment = get_field("titulo_leave_a_comment");
 $imagen_ = get_field('imagen_happy');
 ?>
-<section class="our-customers">
+<section class="our-customers" id="reviews">
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro"><?= $titulo_happy; ?></h2>

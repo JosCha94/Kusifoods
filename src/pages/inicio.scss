@@ -538,3 +538,26 @@
     margin: 0 0 0px !important;
     float: none;
 }
+.add-image{
+    position: absolute;
+    width: calc(100vw * (225 / var(--width_base)));
+    height: calc(100vw * (223 / var(--width_base)));
+    bottom: 0;
+    left: 0;
+}
+.img-banner-othe:after {
+    background: url('http://localhost:10043/wp-content/uploads/2023/05/Frame-1.png');
+    position: absolute;
+    width: calc(100vw * (225 / var(--width_base)));
+    height: calc(100vw * (223 / var(--width_base)));
+    bottom: 0;
+    left: 0;
+    display: block;
+    content: "";
+    background-size: cover;
+}
+.large-bottom-dark{
+    width: calc(100vw * (178 / var(--width_base)));
+    height: calc(100vw * (40 / var(--width_base)));
+    padding: 0px !important;
+}
