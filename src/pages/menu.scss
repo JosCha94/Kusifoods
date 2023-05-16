@@ -50,7 +50,13 @@
   font-weight: 400;
   font-size: calc(100vw * (15 / var(--width_base)));
   line-height: calc(100vw * (16 / var(--width_base)));
-} 
+}
+#slideoutmenu{
+  display: none;
+}
+.toggle-menu{
+  display: none;
+}
 /* @media screen and (max-width: 768px) {
     .menu {
       display: none;
