@@ -261,17 +261,10 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 				</div>
 			</div>
 
-<<<<<<< HEAD
 			<div class="divider"></div>
 			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review</span>
 			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
 				<div id="respond" class="comment-respond warp_modal">
-=======
-			<div style="background:#000; padding:0.5px; width:100%;  margin-bottom: 25px;"></div>
-			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review <small><a rel="nofollow" id="cancel-comment-reply-link" href="/WORDPRESS/peruvian_furikake/producto/torta-1/#respond" style="display:none;">Cancelar la respuesta</a></small></span>
-			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
-				<div id="respond" class="comment-respond" style="display:flex; flex-wrap: wrap;">
->>>>>>> 117838cbed25b7918c07bd6b56a917aa43b602cd
 					<div class="form_modal_div">
 						<?php
 						global $post;
