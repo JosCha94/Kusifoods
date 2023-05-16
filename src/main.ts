@@ -6,7 +6,7 @@ import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
 //@ts-ignore
 
-$(".main-banner").slick({
+$(".main-banner").not('.img-banner-other').slick({
   slidesToShow: 1,
   slidesToScroll: 1,
   autoplay: true,
@@ -141,6 +141,22 @@ $(".row-more-products").slick({
   ],
 });
 //@ts-ignore
+$(".slider-steps").slick({
+  slidesToShow: 2,
+  slidesToScroll: 1,
+  autoplay: false,
+  autoplaySpeed: 2000,
+  arrows: true,
+  dots: false,
+  variableWidth: true,
+  centerMode: false,
+  infinity: true,
+  prevArrow:
+    '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
+  nextArrow:
+    '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#EAD2AA"/></svg></div>',
+});
+//@ts-ignore
 $(window).scroll(scrollFunction);
 function scrollFunction(urlActual) {
   if ($(document).scrollTop() > 80) {
@@ -175,7 +191,8 @@ function cambiar_menu() {
     });
   }
 }
-$(document).ready(function () {
+//@ts-ignore
+jQuery(document).ready(function () {
   cambiar_menu();
 
   $(".toggle-menu").click(function () {
@@ -186,6 +203,7 @@ $(document).ready(function () {
     $("#slideoutmenu").toggleClass("active-menu");
   });
 });
+//@ts-ignore
 jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
@@ -194,9 +212,8 @@ jQuery(".arrow-cat").on("click", function () {
   jQuery(this).parent().find(".op-text").css("opacity", "1");
   jQuery(this).css("display", "none");
 });
-
+//@ts-ignore
 jQuery( ".combo-products" ).on( "change", function() {
-  //alert( "Handler for `change` called." );
   let url_jump= jQuery(".combo-products option:selected").attr('data-href');
   $(location).attr('href',url_jump);
 } );
