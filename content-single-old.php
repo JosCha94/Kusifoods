@@ -142,6 +142,7 @@ $color = get_field("color_principal_receta");
         </div>
     </div>
 </section>
+
 <!--
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?> <?php generate_do_microdata('article'); ?>>
 	<div class="inside-article claseeeee">

@@ -65,7 +65,7 @@
     <?php
         $args_posts = array(
             'post_type' => 'recipes',
-            'posts_per_page' => 4,
+            'posts_per_page' => -1,
             'post_status' => 'publish',
             'order' => 'desc',
         );

@@ -45,6 +45,8 @@ $texto_color_5 = get_field("texto_color_5");
                     <div class="color-negro p-parraf op-text"><?php the_content() ?> </div>
                     <div class="col-links-prod d-flex mrg-b-35">
                         <a class="btn-trans w-button btn-r" href="<?php echo get_permalink( $loop->post->ID ) ?>" tabindex="0">See detail</a>
+
+                       
                         <?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
                     </div>
                     <img class="arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
