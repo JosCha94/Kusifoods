@@ -104,7 +104,6 @@ $color = get_field("color_principal_receta");
 <?php
 $featured_posts = get_field('select_related_product');
 if ($featured_posts) : ?>
-
 	<?php foreach ($featured_posts as $featured_post) :
 		$product = new WC_Product($featured_post);
 		$product_ = wc_get_product($featured_post);
