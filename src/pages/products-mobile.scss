@@ -1,0 +1,79 @@
+@media (max-width: 768px) {
+  .intro-products {
+    padding-top: calc(100vw * 168 / var(--width_base));
+    padding-inline: calc(100vw * 30 / var(--width_base));
+    .p-titulo_box {
+      margin-bottom: calc(100vw * 29 / var(--width_base)) !important;
+    }
+    a {
+      display: none;
+    }
+    img:last-child {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+    }
+    .titulo-colors {
+      font-size: calc(100vw * 45 / var(--width_base));
+      line-height: calc(100vw * 55 / var(--width_base));
+      width: 100%;
+      margin-bottom: calc(100vw * 128 / var(--width_base)) !important;
+    }
+  }
+  .list-cat {
+    width: 100%;
+    padding-top: calc(100vw * 74 / var(--width_base));
+    padding-bottom: calc(100vw * 30 / var(--width_base));
+    &>img:last-child{
+        margin: auto;
+    }
+  }
+  .container-list-cat {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .container-list-cat-2 {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .card-list-cat {
+    width: 100%;
+    padding: 0;
+    padding-left: calc(100vw * 30 / var(--width_base));
+    padding-right: calc(100vw * 30 / var(--width_base));
+    margin-bottom: calc(100vw * 120 / var(--width_base));
+    .p-parraf {
+      font-weight: 500;
+      font-size: calc(100vw * 17 / var(--width_base));
+      line-height: calc(100vw * 25 / var(--width_base));
+      margin-bottom: calc(100vw * 21 / var(--width_base));
+    }
+    .col-links-prod {
+      margin-top: 0;
+      display: flex;
+    }
+  }
+  .img-more-products {
+    width: calc(100vw * 135 / var(--width_base));
+    margin-bottom: calc(100vw * 26 / var(--width_base));
+  }
+
+  .line-hr {
+    margin-top: 0;
+    margin-inline: calc(100vw * 30 / var(--width_base));
+    width: auto;
+    margin-bottom: calc(100vw * 60 / var(--width_base));
+}
+.banner-products{
+    height: calc(100vw * 556 / var(--width_base));
+    h2{
+        margin-inline: calc(100vw * 30 / var(--width_base));
+        width: 100%;
+        margin-bottom: 0;
+    }
+  }
+  .recipes{
+
+  }
+}

@@ -7,8 +7,8 @@ $texto_color_5 = get_field("texto_color_5");
 ?>
 <section class="intro-products">
     <p class="p-titulo_box color-negro">All products</p>
-    <img class="img-intro-1" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63.png" alt="">
-    <img class="img-intro-2" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-2.png" alt="">
+    <img class="img-intro-1 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63.png" alt="">
+    <img class="img-intro-2 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-2.png" alt="">
     <p class="text-color titulo-colors">
         <span class="color-1"><?= $texto_color_1; ?></span>
         <span class="color-2"><?= $texto_color_2; ?></span>
@@ -17,15 +17,15 @@ $texto_color_5 = get_field("texto_color_5");
         <span class="color-5"><?= $texto_color_5; ?></span>
     </p>
     <a class="scroll-down" href="#lista-categorias"">
-        <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/SCROLL.png" alt="">
+        <img src=" <?php echo home_url(); ?>/wp-content/uploads/2023/05/SCROLL.png" alt="">
     </a>
-
+    <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 </section>
 
 <section class="list-cat" id="lista-categorias">
-    <img class="img-listcat-1" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
-    <img class="img-listcat-2" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
-    <h2 class="color-negro text-center">Sauces</h2>
+    <img class="img-listcat-1 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="img-listcat-2 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <h2 class="color-negro text-center mov-mrg-b-45">Sauces</h2>
     <div class="container-list-cat">
         <?php
         $args = array(
@@ -42,12 +42,12 @@ $texto_color_5 = get_field("texto_color_5");
                     <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
                     <img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf mrg-b-44"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="color-negro p-parraf op-text"><?php the_content() ?> </div>
+                    <div class="color-negro p-parraf op-text mov-hidden"><?php the_content() ?> </div>
                     <div class="col-links-prod d-flex mrg-b-35">
-                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink( $loop->post->ID ) ?>" tabindex="0">See detail</a>
-                        <?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
+                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
+                        <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
-                    <img class="arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
+                    <img class="arrow-cat mrg-b-28 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
                 </div>
         <?php
             endwhile;
@@ -75,12 +75,12 @@ $texto_color_5 = get_field("texto_color_5");
                     <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
                     <img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf mrg-b-44"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="color-negro p-parraf op-text"><?php the_content() ?> </div>
+                    <div class="mov-hidden color-negro p-parraf op-text"><?php the_content() ?> </div>
                     <div class="col-links-prod d-flex mrg-b-35">
-                    <a class="btn-trans w-button btn-r" href="<?php echo get_permalink( $loop->post->ID ) ?>" tabindex="0">See detail</a>
-                        <?php woocommerce_template_loop_add_to_cart( $loop->post, $product ); ?>
+                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
+                        <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
-                    <img class="arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
+                    <img class="mov-hidden arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
                 </div>
         <?php
             endwhile;
@@ -90,19 +90,22 @@ $texto_color_5 = get_field("texto_color_5");
         wp_reset_postdata();
         ?>
     </div>
+    <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 </section>
 <?php
 $imagen_de_fondo = get_field("imagen_de_fondo");
 $texto = get_field("texto");
+$texto_movil = get_field("texto_movil");
 ?>
-<section class="banner-products" style="background: url(<?php echo $imagen_de_fondo['url'];?>)">
-    <h2 class="color-beige w-1720"><?= $texto;?></h2>
+<section class="banner-products" style="background: url(<?php echo $imagen_de_fondo['url']; ?>)">
+    <h2 class="color-beige w-1720 mov-hidden"><?= $texto; ?></h2>
+    <h2 class="color-beige w-1720 desk-hidden"><?= $texto_movil; ?></h2>
 </section>
 <section class="recipes pdg-top-55">
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro">Recipes</h2>
-            <a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
+            <a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
         </div>
         <?php
         $args_posts = array(
@@ -139,5 +142,6 @@ $texto = get_field("texto");
                 </a>
             <?php endforeach; ?>
         </div>
+        <a class="btn-dark pdt-btn desk-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
     </div>
 </section>
