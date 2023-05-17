@@ -102,53 +102,53 @@ $color = get_field("color_principal_receta");
 
 
 <?php
-	$featured_posts = get_field('select_related_product');
-	if ($featured_posts) : ?>
-		
-			<?php foreach ($featured_posts as $featured_post) :
-				$product = new WC_Product($featured_post);
-				$product_ = wc_get_product($featured_post);
-				$color_principal = get_field('color_principal',$product->id);
-			?>
-			<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
-				<div class="container-lg d-flex d-flex-space-b">
-					<div class="img-presentation" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
-					<div class="part-presentation">
-						<div class="w-415">
-							<h2 class="colo-negro">Best Sellers</h2>
-							<svg class="mrg-b-203" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
-								<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
-								<path d="M39.5 9L40.9593 13.4914L45.6819 13.4914L41.8613 16.2672L43.3206 20.7586L39.5 17.9828L35.6794 20.7586L37.1387 16.2672L33.3181 13.4914H38.0407L39.5 9Z" fill="#262323" />
-								<path d="M54.5 9L55.9593 13.4914L60.6819 13.4914L56.8613 16.2672L58.3206 20.7586L54.5 17.9828L50.6794 20.7586L52.1387 16.2672L48.3181 13.4914H53.0407L54.5 9Z" fill="#262323" />
-								<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
-								<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
-							</svg>
+$featured_posts = get_field('select_related_product');
+if ($featured_posts) : ?>
 
-							<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
-							<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
-							<p class="p-titulo_box"><?php echo $product->get_price_html(); ?></p>
-							<div class="d-flex mrg-b-35">
+	<?php foreach ($featured_posts as $featured_post) :
+		$product = new WC_Product($featured_post);
+		$product_ = wc_get_product($featured_post);
+		$color_principal = get_field('color_principal', $product->id);
+	?>
+		<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+			<div class="container-lg d-flex d-flex-space-b">
+				<div class="img-presentation" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
+				<div class="part-presentation">
+					<div class="w-415">
+						<h2 class="colo-negro">Best Sellers</h2>
+						<svg class="mrg-b-203" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
+							<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
+							<path d="M39.5 9L40.9593 13.4914L45.6819 13.4914L41.8613 16.2672L43.3206 20.7586L39.5 17.9828L35.6794 20.7586L37.1387 16.2672L33.3181 13.4914H38.0407L39.5 9Z" fill="#262323" />
+							<path d="M54.5 9L55.9593 13.4914L60.6819 13.4914L56.8613 16.2672L58.3206 20.7586L54.5 17.9828L50.6794 20.7586L52.1387 16.2672L48.3181 13.4914H53.0407L54.5 9Z" fill="#262323" />
+							<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
+							<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
+						</svg>
+
+						<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
+						<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
+						<p class="p-titulo_box"><?php echo $product->get_price_html(); ?></p>
+						<div class="d-flex mrg-b-35">
 							<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
 							<div id="row-cart-response">
-							<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
-								<?php echo "Add to cart"; ?>
-							</a>
-						</div>
+								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
+									<?php echo "Add to cart"; ?>
+								</a>
 							</div>
 						</div>
-						<div class="w-322">
-							<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-                    		<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
-							
-						</div>
+					</div>
+					<div class="w-322">
+						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
+
 					</div>
 				</div>
-			</section>
-			<?php endforeach; ?>
-		
-	<?php wp_reset_postdata();
-	endif; ?>
+			</div>
+		</section>
+	<?php endforeach; ?>
+
+<?php wp_reset_postdata();
+endif; ?>
 
 
 <section class="recipes pdg-top-55">
