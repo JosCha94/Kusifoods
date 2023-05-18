@@ -37,6 +37,7 @@
     "style.css",
     "page-templates/**/*",
     "partials/**/*",
-    "woocommerce/**/*"
+    "woocommerce/**/*",
+    "single-recipes.php"
   ]
 }
