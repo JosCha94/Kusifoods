@@ -1,0 +1,53 @@
+.div_closeModal{
+    display: flex; justify-content: flex-end; margin-bottom:10px
+  }
+  .div_closeModal a{
+    text-decoration: none !important;
+    color: #000;
+  }
+
+  .div_inside-modalCart{
+    width:100%; 
+    // padding:10px; 
+    display: flex; 
+    flex-direction:column;
+  }
+  .div_kep-chk {
+    display: flex;
+    gap: 10px;
+    margin-bottom:15px;
+}
+
+// .blocker {
+//     text-align: end !important;;
+// }
+
+#modal_cart {
+    width: 100%;
+    // max-width: calc(100vw * (995 / var(1920px))) !important;
+    max-width:800px;
+    margin-top: 80px;
+    background: var(--color-beige-web);
+}
+
+.div_cantidad {
+    width: calc(100vw * (380 / var(1920px))) !important;
+    /* display: flex; 
+    justify-content: space-between;  */
+    margin-bottom: 15px;
+}
+
+
+.modal a.close-modal {
+    display: none !important;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}

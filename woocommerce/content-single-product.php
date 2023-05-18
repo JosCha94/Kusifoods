@@ -233,7 +233,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					?>
 
 					<h2 class="title-coments">All reviews</h2>
-					<a href="#" rel="modal:close" class="cerrar_modal">&times;</a>
+					<a href="#modal_review" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
 				<div class="header_modal">
 					<div class="caja_flex mrg-b-25">
@@ -580,7 +580,5 @@ $color = get_field("color_principal", $id);
 			?>
 		</div>
 	</div>
-
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
 </section>
 <?php do_action('woocommerce_after_single_product'); ?>

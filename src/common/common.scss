@@ -240,17 +240,3 @@ input[type=submit]{
 .d-space-b{
     justify-content: space-between;
 }
-/*
-@media (min-width: 1921px) {
-    *{
-        outline: 1px solid red;
-    }
-    :root {
-        --width_base: 2520;
-    }
-    .container-lg {
-        width: calc(100% - 100vw * 600 / var(--width_base)) !important;
-        margin: auto;
-    }
-  }
-  */

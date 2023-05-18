@@ -282,3 +282,15 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+
+
+// MODAL CARRITO
+
+const btnCantidad = document.querySelectorAll('[name="btn_cantidad"]');
+const btnActualizar = document.querySelector('[name="update_cart"]');
+
+btnCantidad.forEach(btn => {
+  btn.addEventListener('click', function() {
+    btnActualizar.style.display = 'block';
+  });
+});

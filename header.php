@@ -36,7 +36,6 @@
       <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
       <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
       <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      <li><a href="<?php echo home_url(); ?>/cart/">Carrito</a></li>
     </ul>
     <a href="#" class="btn_menu" style="text-decoration: none;">
       <h2>Menu</h2>
@@ -44,7 +43,7 @@
     <div class="mobile-navs">
 
       <div class="carro-icon">
-        <a href="<?php echo home_url(); ?>/cart/">
+        <a href="#modal_cart" rel="modal:open">
           <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
               <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
@@ -64,6 +63,7 @@
       </div>
     </div>
   </header>
+
   <div id="slideoutmenu">
     <nav class="navigation">
       <ul class="">
@@ -87,3 +87,147 @@
       </div>
     </div>
   </div>
+</body>
+<!-- MODAL CART -->
+<div id="modal_cart" class="modal">
+  <div class="div_inside-modalCar">
+    <div class="div_closeModal">
+      <a href="#" rel="modal:close">&times;</a>
+    </div>
+    <div style="display: flex; justify-content:space-between;">
+      <p class="p-h2">Your Cart</p>
+      <a class="btn-yellow" href="#" target="_blank">
+        FREE SHIPPING on orders over $50!
+        &nbsp;
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <mask id="mask0_255_1710" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+            <rect x="18" y="18" width="18" height="18" transform="rotate(-180 18 18)" fill="#D9D9D9" />
+          </mask>
+          <g mask="url(#mask0_255_1710)">
+            <path d="M9 5.25C8.7875 5.25 8.60925 5.322 8.46525 5.466C8.32175 5.6095 8.25 5.7875 8.25 6C8.25 6.2125 8.32175 6.39075 8.46525 6.53475C8.60925 6.67825 8.7875 6.75 9 6.75C9.2125 6.75 9.3905 6.67825 9.534 6.53475C9.678 6.39075 9.75 6.2125 9.75 6C9.75 5.7875 9.678 5.6095 9.534 5.466C9.3905 5.322 9.2125 5.25 9 5.25ZM9.75 8.25L8.25 8.25L8.25 12.75L9.75 12.75L9.75 8.25ZM9 1.5C10.0375 1.5 11.0125 1.697 11.925 2.091C12.8375 2.4845 13.6313 3.01875 14.3063 3.69375C14.9813 4.36875 15.5155 5.1625 15.909 6.075C16.303 6.9875 16.5 7.9625 16.5 9C16.5 10.0375 16.303 11.0125 15.909 11.925C15.5155 12.8375 14.9813 13.6313 14.3063 14.3062C13.6313 14.9812 12.8375 15.5157 11.925 15.9097C11.0125 16.3032 10.0375 16.5 9 16.5C7.9625 16.5 6.9875 16.3032 6.075 15.9097C5.1625 15.5157 4.36875 14.9812 3.69375 14.3062C3.01875 13.6312 2.4845 12.8375 2.091 11.925C1.697 11.0125 1.5 10.0375 1.5 9C1.5 7.9625 1.697 6.9875 2.091 6.075C2.4845 5.1625 3.01875 4.36875 3.69375 3.69375C4.36875 3.01875 5.1625 2.4845 6.075 2.091C6.9875 1.697 7.9625 1.5 9 1.5ZM9 3C7.325 3 5.90625 3.58125 4.74375 4.74375C3.58125 5.90625 3 7.325 3 9C3 10.675 3.58125 12.0937 4.74375 13.2562C5.90625 14.4187 7.325 15 9 15C10.675 15 12.0938 14.4187 13.2563 13.2563C14.4188 12.0938 15 10.675 15 9C15 7.325 14.4188 5.90625 13.2563 4.74375C12.0938 3.58125 10.675 3 9 3Z" fill="#262323" />
+          </g>
+        </svg>
+
+      </a>
+    </div>
+    <div style="padding:0.5px; background:#000; margin-top:15px; margin-bottom:15px;"></div>
+    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" style="width:100%; margin-bottom:15px;">
+      <?php
+      global $woocommerce;
+
+      $carrito = $woocommerce->cart->get_cart();
+      $total = 0;
+    
+      if (!empty($carrito)) {
+        foreach ($carrito as $producto_carrito => $cart_item) {
+
+          $product_id = $cart_item['product_id'];
+          $quantity = $cart_item['quantity'];
+
+          $product = wc_get_product($product_id);
+
+          $price = $product->get_price();
+          $subtotal = $product->get_price() * $quantity;
+          $descrip = $product->get_short_description();
+
+          // $img_producto = get_the_post_thumbnail($product_id, 'thumbnail');
+          $image_url = wp_get_attachment_image_src(get_post_thumbnail_id($product_id), 'thumbnail');
+          $image_url = $image_url[0];
+
+          $total = $total + $subtotal;
+
+          echo '<div style="width: 100%; display:flex; margin-bottom:15px;">';
+          echo '<div style="width: 50%;">
+				<img src="' . $image_url . '" alt="' . get_the_title($product_id) . '">
+				</div>';
+          echo '<div style="width: 50%;">';
+
+          echo '<h3>' . get_the_title($product_id) . '</h3>';
+          echo '<p>' . $descrip . '</p>';
+          echo '<h3 style="margin-top:1px">' . wc_price($price) . '</h3>';
+          echo '<p id="precio' . $product_id . '" style="display:none;">' . $price . '</p>';
+
+          echo '<p id="p_subtotal' . $product_id . '" style="display:none;">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
+
+
+          echo '<div class="div_cantidad">';
+
+          echo '<div style="background-color: #fff; padding: 5px; width:100%" >';
+          echo '	<span style="margin-left:45px; margin-right: 15px;">Quantity</span>';
+
+
+          echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" style="background:transparent; border: none;">---</button>';
+
+
+          echo '<input type="number" style="padding-left: 15px; width: 40px; border: none;" class="input-text qty text" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '">';
+
+          echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" style="background:transparent; border: none;">+++</button>';
+          echo '<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="f2c021f4a7">';
+          echo '<input type="hidden" name="_wp_http_referer" value="' . home_url() . '">';
+
+          echo '</div>';
+
+          echo '</div>';
+
+          echo '</div>';
+
+          echo '<div class="product-remove">
+				<a href="' . esc_url(wc_get_cart_remove_url($producto_carrito)) . '" class="remove" aria-label="Borrar este artículo" data-product_id="' . $product_id . '" data-product_sku="">×</a>						</div>';
+
+          echo '</div>';
+
+          echo "<script>
+    const iptCantidad" . $product_id . " = document.querySelector('#quantity_" . $product_id . "');
+    const menosBtn" . $product_id . " = document.querySelector('#menos" . $product_id . "');
+    const masBtn" . $product_id . " = document.querySelector('#mas" . $product_id . "');
+	const subtotal" . $product_id . " = document.querySelector('#subtotal" . $product_id . "');
+	const precio" . $product_id . " = document.querySelector('#precio" . $product_id . "');
+	const p_subtotal" . $product_id . " = document.querySelector('#p_subtotal" . $product_id . "');
+
+
+
+    menosBtn" . $product_id . ".addEventListener('click', () => {
+        if (iptCantidad" . $product_id . ".value > 0) {
+            iptCantidad" . $product_id . ".value--;
+			let newSubTotal = parseFloat(precio" . $product_id . ".textContent) * parseFloat(iptCantidad" . $product_id . ".value);
+			p_subtotal" . $product_id . ".style.display = 'block';
+			subtotal" . $product_id . ".textContent = newSubTotal;
+			}
+    });
+
+    masBtn" . $product_id . ".addEventListener('click', () => {
+        iptCantidad" . $product_id . ".value++;
+		let newSubTotal = parseFloat(precio" . $product_id . ".textContent) * parseFloat(iptCantidad" . $product_id . ".value);
+		p_subtotal" . $product_id . ".style.display = 'block';
+		subtotal" . $product_id . ".textContent = newSubTotal;
+
+    });
+</script>";
+        }
+      } else {
+        echo 'No hay productos en el carrito.';
+      }
+      ?>
+      <div class="div_kep-chk">
+        <p class="p-titulo_box">Total: <?php echo $total ?></p>
+        <tr>
+          <td colspan="6" class="actions">
+
+
+            <button type="submit" class="button wp-element-button" name="update_cart" value="Actualizar carrito" aria-disabled="false" style="display:none;">Actualizar carrito</button>
+            <input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
+            <input type="hidden" name="_wp_http_referer" value="/WORDPRESS/peruvian_furikake/carrito/">
+          </td>
+
+        </tr>
+      </div>
+    </form>
+    <div class="div_kep-chk">
+
+      <a class="btn-trans w-button btn-r" href="#" rel="modal:close" tabindex="0">Keep buying</a>
+      <a class="btn-dark w-button" href="#" tabindex="0">CheckOut</a>
+    </div>
+    <p class="p-titulo_box">Products Recommended for you</p>
+    <div style="padding:0.5px; background:#000; margin-top:0px; margin-bottom:15px;"></div>
+  </div>
+</div>
