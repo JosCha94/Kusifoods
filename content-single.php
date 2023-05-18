@@ -22,23 +22,23 @@ $descripcion = get_field("descripcion");
 
 
 <section class="intro-recipes">
-	<div class="container-lg d-flex d-space-b">
+	<div class="container-lg d-flex d-space-b mov-flex-wrap">
 		<div class="img-receta-p" style="background: url('<?php echo $imagen_principal['url']; ?>')">
 			<svg class="position-b-down" width="191" height="171" viewBox="0 0 191 171" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<path d="M134.009 139.616C128.456 141.935 51.4767 176.847 33.6112 169.509C16.0486 162.295 0.746264 153.886 0.746264 153.886L28.7137 127.154C37.3817 123.282 57.2165 101.703 57.2165 101.703L93.0523 52.3677L119.273 23.856L155.626 37.0187L155.983 37.8731L176.267 0.55264L190.039 10.1024L165.688 59.9081L164.158 61.049L174.404 90.3839C174.404 90.3839 139.136 137.475 134.009 139.616Z" fill="<?= $color; ?>" />
 			</svg>
 
 		</div>
-		<div class="box-text-851">
+		<div class="box-text-851 mov-w-100">
 			<h1 class="color-negro"><?php the_title(); ?></h1>
-			<p class="w-561 ptext-simple-2 color-negro"><?= $descripcion; ?></p>
+			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
 </section>
 <section class="message-text">
 	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
 	<div class="container-lg">
-		<p class="ptext-simple-3 color-negro w-1140"><?= $mensaje; ?></p>
+		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
 </section>
 <?php
@@ -50,8 +50,8 @@ $imagen_ingredientes = get_field("imagen_ingredientes");
 
 ?>
 <section class="enjoy-meals-2">
-	<div class="container-lg d-flex d-space-b">
-		<div class="w-645">
+	<div class="container-lg d-flex d-space-b mov-flex-wrap">
+		<div class="w-645 mov-w-100 mov-mrg-b-62">
 			<h2 class="color-negro"><?= $titulo_2; ?></h2>
 			<p class="color-negro ptext-simple-4"><?= $subtitulo_2; ?></p>
 			<p class="color-negro ptitle-simple-4"><?= $titulo_ingredientes; ?></p>
@@ -80,7 +80,7 @@ $color = get_field("color_principal_receta");
 					$titulo = get_sub_field('titulo');
 					$descripcion = get_sub_field('descripcion');
 				?>
-					<div class="card-step d-flex d-flex-space-b">
+					<div class="card-step d-flex d-flex-space-b mov-flex-wrap">
 						<div class="img-step" style="background: url('<?php echo $image['url']; ?>')"></div>
 						<div class="text-step">
 							<div class="parent-tit">
@@ -101,7 +101,7 @@ $color = get_field("color_principal_receta");
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro">More recipes</h2>
-            <a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
+            <a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
         </div>
         <?php
 		$id = get_the_ID();
@@ -140,6 +140,7 @@ $color = get_field("color_principal_receta");
                 </a>
             <?php endforeach; ?>
         </div>
+		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
     </div>
 </section>
 <!--
