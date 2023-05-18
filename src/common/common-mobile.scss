@@ -64,6 +64,31 @@
     font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (25 / var(--width_base)));
   }
+  .ptext-simple-2 {
+    font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+  }
+  .ptext-simple-3 {
+    font-size: calc(100vw * (17 / var(--width_base)));
+    line-height: calc(100vw * (25 / var(--width_base)));
+  }
+  .ptext-simple-4 {
+    font-weight: 500;
+    font-size: calc(100vw * (17 / var(--width_base)));
+    line-height: calc(100vw * (25 / var(--width_base)));
+    margin-bottom: calc(100vw * (73 / var(--width_base))) !important;
+  }
+  .ptitle-simple-4 {
+    font-weight: 500;
+    font-size: calc(100vw * (17 / var(--width_base)));
+    line-height: calc(100vw * (25 / var(--width_base)));
+    margin-bottom: calc(100vw * (20 / var(--width_base))) !important;
+  }
+  .ptitle-simple-5 p {
+    font-weight: 300;
+    font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+  }
   /*redes*/
   .p-redes {
     font-family: "Inter";
@@ -107,6 +132,9 @@
   }
   .mov-mrg-b-60 {
     margin-bottom: calc(100vw * (60 / var(--width_base))) !important;
+  }
+  .mov-mrg-b-62 {
+    margin-bottom: calc(100vw * (62 / var(--width_base))) !important;
   }
 
   .mov-fw-500 {
@@ -156,13 +184,13 @@
   .mov-mrg-b-0 {
     margin-bottom: 0 !important;
   }
-  .btn-beige{
-    font-size: calc(100vw*(13/var(--width_base)));
-    line-height: calc(100vw*(22/var(--width_base)));
-}
-.desk-hidden{
-  display: block;
-}
+  .btn-beige {
+    font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (22 / var(--width_base)));
+  }
+  .desk-hidden {
+    display: block;
+  }
   /*
     *{
         outline: 1px solid red;
@@ -175,7 +203,7 @@
         margin: auto;
     }
     */
-    .btn-desk{
-      display: none;
-    }
+  .btn-desk {
+    display: none;
+  }
 }

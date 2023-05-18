@@ -10,7 +10,7 @@
             <h1 class="color-negro"><?= $titulo; ?></h1>
         <?php endif; ?>
         <?php if ($descripcion) : ?>
-            <p class="ptext-simple-2 color-negro w-415"><?= $descripcion; ?></p>
+            <p class="ptext-simple-2 color-negro w-415 mov-w-100"><?= $descripcion; ?></p>
         <?php endif; ?>
         </div>
         <?php if ($imagen) : ?>
