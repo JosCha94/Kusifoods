@@ -63,6 +63,18 @@
         background: var(--color-beige-web);
         padding-bottom:  0;
     }
+    .best-sellers-2{
+        padding-top: calc(100vw * 58 / var(--width_base));
+        padding-bottom: calc(100vw * 78 / var(--width_base));
+    }
+    .best-sellers-2 .w-415{
+        margin: 0;
+    }
+    .img-presentation{
+        width: 100%;
+        height: calc(100vw * 153 / var(--width_base));
+        margin-bottom: calc(100vw * 39 / var(--width_base));
+    }
 }
 
 
