@@ -5,11 +5,9 @@
  *
  * @package GeneratePress
  */
-
-if (!defined('ABSPATH')) {
-	exit; // Exit if accessed directly.
-}
+get_header();
 ?>
+
 
 <?php
 $color = get_field("color_principal_receta");
@@ -22,23 +20,23 @@ $descripcion = get_field("descripcion");
 
 
 <section class="intro-recipes">
-	<div class="container-lg d-flex d-space-b mov-flex-wrap">
+	<div class="container-lg d-flex d-space-b">
 		<div class="img-receta-p" style="background: url('<?php echo $imagen_principal['url']; ?>')">
 			<svg class="position-b-down" width="191" height="171" viewBox="0 0 191 171" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<path d="M134.009 139.616C128.456 141.935 51.4767 176.847 33.6112 169.509C16.0486 162.295 0.746264 153.886 0.746264 153.886L28.7137 127.154C37.3817 123.282 57.2165 101.703 57.2165 101.703L93.0523 52.3677L119.273 23.856L155.626 37.0187L155.983 37.8731L176.267 0.55264L190.039 10.1024L165.688 59.9081L164.158 61.049L174.404 90.3839C174.404 90.3839 139.136 137.475 134.009 139.616Z" fill="<?= $color; ?>" />
 			</svg>
 
 		</div>
-		<div class="box-text-851 mov-w-100">
+		<div class="box-text-851">
 			<h1 class="color-negro"><?php the_title(); ?></h1>
-			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
+			<p class="w-561 ptext-simple-2 color-negro"><?= $descripcion; ?></p>
 		</div>
 	</div>
 </section>
 <section class="message-text">
 	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
 	<div class="container-lg">
-		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
+		<p class="ptext-simple-3 color-negro w-1140"><?= $mensaje; ?></p>
 	</div>
 </section>
 <?php
@@ -50,8 +48,8 @@ $imagen_ingredientes = get_field("imagen_ingredientes");
 
 ?>
 <section class="enjoy-meals-2">
-	<div class="container-lg d-flex d-space-b mov-flex-wrap">
-		<div class="w-645 mov-w-100 mov-mrg-b-62">
+	<div class="container-lg d-flex d-space-b">
+		<div class="w-645">
 			<h2 class="color-negro"><?= $titulo_2; ?></h2>
 			<p class="color-negro ptext-simple-4"><?= $subtitulo_2; ?></p>
 			<p class="color-negro ptitle-simple-4"><?= $titulo_ingredientes; ?></p>
@@ -70,9 +68,9 @@ $lista_de_pasos = get_field('lista_de_pasos');
 $color = get_field("color_principal_receta");
 ?>
 <section class="steps">
-	
+
 	<div class="container-lg">
-	<h2 class="color-negro">Steps.</h2>
+		<h2 class="color-negro">Steps.</h2>
 		<?php if (have_rows('lista_de_pasos')) : ?>
 			<div class="slider-steps">
 				<?php while (have_rows('lista_de_pasos')) : the_row();
@@ -80,12 +78,12 @@ $color = get_field("color_principal_receta");
 					$titulo = get_sub_field('titulo');
 					$descripcion = get_sub_field('descripcion');
 				?>
-					<div class="card-step d-flex d-flex-space-b mov-flex-wrap">
+					<div class="card-step d-flex d-flex-space-b">
 						<div class="img-step" style="background: url('<?php echo $image['url']; ?>')"></div>
 						<div class="text-step">
 							<div class="parent-tit">
 								<svg width="92" height="62" viewBox="0 0 92 62" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<path d="M31.3319 53.3525C33.9313 54.0357 70.0926 64.5902 77.7622 60.9765C85.3018 57.424 91.7716 53.4949 91.7716 53.4949L77.9762 44.1438C73.9072 42.9788 64.0007 35.3178 64.0007 35.3178L45.6181 17.4137L32.5227 7.29242L16.8338 13.9509L16.7137 14.301L5.86883 0.477406L0.138769 4.79179L13.3921 23.3514L14.1319 23.7367L10.9095 35.6757C10.9095 35.6757 28.9325 52.7218 31.3319 53.3525Z" fill="<?= $color;?>"></path>
+									<path d="M31.3319 53.3525C33.9313 54.0357 70.0926 64.5902 77.7622 60.9765C85.3018 57.424 91.7716 53.4949 91.7716 53.4949L77.9762 44.1438C73.9072 42.9788 64.0007 35.3178 64.0007 35.3178L45.6181 17.4137L32.5227 7.29242L16.8338 13.9509L16.7137 14.301L5.86883 0.477406L0.138769 4.79179L13.3921 23.3514L14.1319 23.7367L10.9095 35.6757C10.9095 35.6757 28.9325 52.7218 31.3319 53.3525Z" fill="<?= $color; ?>"></path>
 								</svg>
 								<p class="p-titulo_box color-negro"><?= $titulo; ?></p>
 							</div>
@@ -97,52 +95,107 @@ $color = get_field("color_principal_receta");
 		<?php endif; ?>
 	</div>
 </section>
+<?php
+$lista_de_pasos = get_field('lista_de_pasos');
+$color = get_field("color_principal_receta");
+?>
+
+
+<?php
+$featured_posts = get_field('select_related_product');
+if ($featured_posts) : ?>
+	<?php foreach ($featured_posts as $featured_post) :
+		$product = new WC_Product($featured_post);
+		$product_ = wc_get_product($featured_post);
+		$color_principal = get_field('color_principal', $product->id);
+	?>
+		<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+			<div class="container-lg d-flex d-flex-space-b">
+				<div class="img-presentation" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
+				<div class="part-presentation">
+					<div class="w-415">
+						<h2 class="colo-negro">Best Sellers</h2>
+						<svg class="mrg-b-203" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
+							<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
+							<path d="M39.5 9L40.9593 13.4914L45.6819 13.4914L41.8613 16.2672L43.3206 20.7586L39.5 17.9828L35.6794 20.7586L37.1387 16.2672L33.3181 13.4914H38.0407L39.5 9Z" fill="#262323" />
+							<path d="M54.5 9L55.9593 13.4914L60.6819 13.4914L56.8613 16.2672L58.3206 20.7586L54.5 17.9828L50.6794 20.7586L52.1387 16.2672L48.3181 13.4914H53.0407L54.5 9Z" fill="#262323" />
+							<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
+							<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
+						</svg>
+
+						<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
+						<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
+						<p class="p-titulo_box"><?php echo $product->get_price_html(); ?></p>
+						<div class="d-flex mrg-b-35">
+							<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
+							<div id="row-cart-response">
+								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
+									<?php echo "Add to cart"; ?>
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="w-322">
+						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
+
+					</div>
+				</div>
+			</div>
+		</section>
+	<?php endforeach; ?>
+
+<?php wp_reset_postdata();
+endif; ?>
+
+
 <section class="recipes pdg-top-55">
-    <div class="container-lg">
-        <div class="column-recipes">
-            <h2 class="color-negro">More recipes</h2>
-            <a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
-        </div>
-        <?php
+	<div class="container-lg">
+		<div class="column-recipes">
+			<h2 class="color-negro">More recipes</h2>
+			<a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
+		</div>
+		<?php
 		$id = get_the_ID();
-        $args_posts = array(
-            'post_type' => 'recipes',
-            'posts_per_page' => 4,
-            'post_status' => 'publish',
+		$args_posts = array(
+			'post_type' => 'recipes',
+			'posts_per_page' => 4,
+			'post_status' => 'publish',
 			'post__not_in' => array($id),
-            'order' => 'desc',
-        );
+			'order' => 'desc',
+		);
 
-        $posts = get_posts($args_posts);
-        ?>
-        <div class="container-recetas">
-            <?php foreach ($posts as $item) : ?>
-                <?php
-                $item_id = $item->ID;
-                $item_title = $item->post_title;
-                $item_image_id = get_post_thumbnail_id($item_id);
-                $item_url = get_permalink($item_id);
-                $attachment_image = wp_get_attachment_url(get_post_thumbnail_id($item_id));
-                $image = get_field("imagen_principal", $item_id);
-                $chef = get_field("nombre_chef", $item_id);
+		$posts = get_posts($args_posts);
+		?>
+		<div class="container-recetas">
+			<?php foreach ($posts as $item) : ?>
+				<?php
+				$item_id = $item->ID;
+				$item_title = $item->post_title;
+				$item_image_id = get_post_thumbnail_id($item_id);
+				$item_url = get_permalink($item_id);
+				$attachment_image = wp_get_attachment_url(get_post_thumbnail_id($item_id));
+				$image = get_field("imagen_principal", $item_id);
+				$chef = get_field("nombre_chef", $item_id);
 
-                ?>
-                <a class="link-receta" href="<?= $item_url; ?>">
-                    <div class="card-receta">
-                        <div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
-                        <div class="card-receta-text">
-                            <?php if ($item_title) : ?>
-                                <p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>
-                                <p class="p-parraf color-negro mrg-top-13"><?= $chef; ?></p>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </a>
-            <?php endforeach; ?>
-        </div>
-		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
-    </div>
+				?>
+				<a class="link-receta" href="<?= $item_url; ?>">
+					<div class="card-receta">
+						<div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
+						<div class="card-receta-text">
+							<?php if ($item_title) : ?>
+								<p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>
+								<p class="p-parraf color-negro mrg-top-13"><?= $chef; ?></p>
+							<?php endif; ?>
+						</div>
+					</div>
+				</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
 </section>
+
 <!--
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?> <?php generate_do_microdata('article'); ?>>
 	<div class="inside-article claseeeee">
@@ -236,3 +289,6 @@ $color = get_field("color_principal_receta");
 	</div>
 </article>
 		-->
+<?php
+get_footer();
+?>

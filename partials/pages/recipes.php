@@ -65,7 +65,7 @@
     <?php
         $args_posts = array(
             'post_type' => 'recipes',
-            'posts_per_page' => 4,
+            'posts_per_page' => -1,
             'post_status' => 'publish',
             'order' => 'desc',
         );
@@ -82,9 +82,23 @@
                 $attachment_image = wp_get_attachment_url(get_post_thumbnail_id($item_id));
                 $image = get_field("imagen_principal", $item_id);
                 $chef = get_field("nombre_chef", $item_id);
-
+                $featured_posts = get_field('select_related_product',$item_id);
+               $clase='';
+                if ($featured_posts) :
+                $tamano = sizeof($featured_posts);
+                for ($i = 0; $i < sizeof($featured_posts); $i++) {
+                   
+                    if($i < $tamano){
+                        $clase= $clase.' '.'filter-'.$featured_posts[$i];
+                    }
+                    else{
+                        $clase= $clase.$featured_posts[$i];
+                    }
+                    }
+                endif;
+                
                 ?>
-                <a class="link-receta" href="<?= $item_url; ?>">
+                <a class="all link-receta <?=$clase?> id-<?= $item_id?>" href="<?= $item_url; ?>">
                     <div class="card-receta-2">
                         <div class="img-box-receta-2" style="background: url( <?php echo $image['url']; ?>);"></div>
                         <div class="card-receta-text">
