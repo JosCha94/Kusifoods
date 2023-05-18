@@ -2,16 +2,13 @@
     .intro-recipes{
         padding-top: calc(100vw*(125/var(--width_base)));
     }
-}
-.box-1-recipes{
-    width: calc(100vw*(1015/var(--width_base)));
-}
-.box-2-recipes{
-    width: calc(100vw*(705/var(--width_base)));
-    height: calc(100vw*(705/var(--width_base)));
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
+    .box-1-recipes{
+        width: 100%;
+    }
+    .box-2-recipes{
+        width: 100%;
+        height: calc(100vw*(350/var(--width_base)));
+    }
 }
 .box-1-recipes {
     h1{
