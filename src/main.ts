@@ -217,3 +217,68 @@ jQuery( ".combo-products" ).on( "change", function() {
   let url_jump= jQuery(".combo-products option:selected").attr('data-href');
   $(location).attr('href',url_jump);
 } );
+
+
+jQuery(".btn_send").on("click", function () {
+  let radioButtons = $('[name="rating"]');
+  let comment = $('#comment');
+  let author = $('#author');
+  let email = $('#email');
+
+  let msj_stars = $('#msj_stars');
+  let msj_comment = $('#msj_comment');
+  let msj_author = $('#msj_author');
+  let msj_email = $('#msj_email');
+
+  let seleccionado = false;
+  radioButtons.each(function() {
+      if ($(this).is(':checked')) {
+          seleccionado = true;
+          return false;
+      }
+  });
+
+  if (!seleccionado) {
+
+      msj_stars.css('display', 'block').text('Por favor, seleccione una puntuación.');
+      return false;
+  } else {
+      radioButtons.eq(0).parent().css('border', 'none');
+      msj_stars.css('display', 'none');
+
+  }
+
+  if ($.trim(comment.val()).length === 0) {
+      comment.css('border', '1px solid #A52312');
+      msj_comment.css('display', 'block').text('Por favor, escriba un comentario.');
+      return false;
+  } else {
+      comment.css('border', 'none');
+      msj_comment.css('display', 'none');
+  }
+
+  if ($.trim(author.val()).length === 0) {
+      author.css('border', '1px solid #A52312');
+      msj_author.css('display', 'block').text('Por favor, ingrese su nombre.');
+      return false;
+  } else {
+      author.css('border', 'none');
+      msj_author.css('display', 'none');
+  }
+
+  if ($.trim(email.val()).length === 0 || !EmailValido(email.val())) {
+      email.css('border', '1px solid #A52312');
+      msj_email.css('display', 'block').text('Por favor, ingrese un correo electrónico válido.');
+      return false;
+  } else {
+      email.css('border', 'none');
+      msj_email.css('display', 'none');
+  }
+
+  return true;
+});
+
+function EmailValido(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}

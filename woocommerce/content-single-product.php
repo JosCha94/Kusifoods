@@ -297,6 +297,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								</span>
 							</p>
 						</div>
+						<p class="p-parraf red" style="display:none;" id="msj_stars"></p>
 					</div>
 
 					<div class="form_modal_div">
@@ -305,20 +306,22 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
 									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;Review</label>
-
+<p class="p-parraf red" style="display:none;" id="msj_comment"></p>
 								</div>
+								
 							</div>
 							<div class="caja_flex">
 								<div class="div_name">
 									<div class="floating-label">
 										<input id="author" name="author" type="text" value="" size="30" required="">
-										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label>
+										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label><p class="p-parraf red" style="display:none;" id="msj_author"></p>
 									</div>
 								</div>
 								<div class="div_email">
 									<div class="floating-label">
 										<input id="email" name="email" type="email" value="" size="30" required="">
 										<label for="email" class="p-parraf"><span class="required red">*</span>&nbsp;Email</label>
+										<p class="p-parraf red" style="display:none;" id="msj_email"></p>
 									</div>
 								</div>
 							</div>
@@ -579,6 +582,5 @@ $color = get_field("color_principal", $id);
 	</div>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
-
 </section>
 <?php do_action('woocommerce_after_single_product'); ?>
