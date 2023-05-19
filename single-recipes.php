@@ -20,23 +20,23 @@ $descripcion = get_field("descripcion");
 
 
 <section class="intro-recipes">
-	<div class="container-lg d-flex d-space-b">
+	<div class="container-lg d-flex d-space-b mov-flex-wrap">
 		<div class="img-receta-p" style="background: url('<?php echo $imagen_principal['url']; ?>')">
 			<svg class="position-b-down" width="191" height="171" viewBox="0 0 191 171" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<path d="M134.009 139.616C128.456 141.935 51.4767 176.847 33.6112 169.509C16.0486 162.295 0.746264 153.886 0.746264 153.886L28.7137 127.154C37.3817 123.282 57.2165 101.703 57.2165 101.703L93.0523 52.3677L119.273 23.856L155.626 37.0187L155.983 37.8731L176.267 0.55264L190.039 10.1024L165.688 59.9081L164.158 61.049L174.404 90.3839C174.404 90.3839 139.136 137.475 134.009 139.616Z" fill="<?= $color; ?>" />
 			</svg>
 
 		</div>
-		<div class="box-text-851">
+		<div class="box-text-851 mov-w-100">
 			<h1 class="color-negro"><?php the_title(); ?></h1>
-			<p class="w-561 ptext-simple-2 color-negro"><?= $descripcion; ?></p>
+			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
 </section>
 <section class="message-text">
 	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
 	<div class="container-lg">
-		<p class="ptext-simple-3 color-negro w-1140"><?= $mensaje; ?></p>
+		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
 </section>
 <?php
@@ -48,8 +48,8 @@ $imagen_ingredientes = get_field("imagen_ingredientes");
 
 ?>
 <section class="enjoy-meals-2">
-	<div class="container-lg d-flex d-space-b">
-		<div class="w-645">
+	<div class="container-lg d-flex d-space-b mov-flex-wrap">
+		<div class="w-645 mov-w-100 mov-mrg-b-62">
 			<h2 class="color-negro"><?= $titulo_2; ?></h2>
 			<p class="color-negro ptext-simple-4"><?= $subtitulo_2; ?></p>
 			<p class="color-negro ptitle-simple-4"><?= $titulo_ingredientes; ?></p>
@@ -78,7 +78,7 @@ $color = get_field("color_principal_receta");
 					$titulo = get_sub_field('titulo');
 					$descripcion = get_sub_field('descripcion');
 				?>
-					<div class="card-step d-flex d-flex-space-b">
+					<div class="card-step d-flex d-flex-space-b mov-flex-wrap">
 						<div class="img-step" style="background: url('<?php echo $image['url']; ?>')"></div>
 						<div class="text-step">
 							<div class="parent-tit">
@@ -110,10 +110,10 @@ if ($featured_posts) : ?>
 		$color_principal = get_field('color_principal', $product->id);
 	?>
 		<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
-			<div class="container-lg d-flex d-flex-space-b">
-				<div class="img-presentation" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
+			<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
+				<div class="img-presentation mov-hidden" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
 				<div class="part-presentation">
-					<div class="w-415">
+					<div class="w-415 mov-w-100">
 						<h2 class="colo-negro">Best Sellers</h2>
 						<svg class="mrg-b-203" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
@@ -123,7 +123,7 @@ if ($featured_posts) : ?>
 							<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
 							<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
 						</svg>
-
+						<div class="img-presentation desk-hidden" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
 						<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
 						<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
 						<p class="p-titulo_box"><?php echo $product->get_price_html(); ?></p>
@@ -136,7 +136,7 @@ if ($featured_posts) : ?>
 							</div>
 						</div>
 					</div>
-					<div class="w-322">
+					<div class="w-322 mov-w-100">
 						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
 						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
 
@@ -154,7 +154,7 @@ endif; ?>
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro">More recipes</h2>
-			<a class="btn-dark pdt-btn" href="<?php echo home_url(); ?>/recipes">Read more</a>
+			<a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
 		</div>
 		<?php
 		$id = get_the_ID();
@@ -193,6 +193,7 @@ endif; ?>
 				</a>
 			<?php endforeach; ?>
 		</div>
+		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
 	</div>
 </section>
 
