@@ -36,7 +36,6 @@
       <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
       <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
       <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      <li><a href="<?php echo home_url(); ?>/cart/">Carrito</a></li>
     </ul>
     <a href="#" class="btn_menu" style="text-decoration: none;">
       <h2>Menu</h2>
@@ -44,7 +43,7 @@
     <div class="mobile-navs">
 
       <div class="carro-icon">
-        <a href="<?php echo home_url(); ?>/cart/">
+        <a href="#" class="open-cart">
           <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
               <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
