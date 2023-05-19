@@ -292,11 +292,24 @@ function EmailValido(email) {
 
 // MODAL CARRITO
 
-const btnCantidad = document.querySelectorAll('[name="btn_cantidad"]');
-const btnActualizar = document.querySelector('[name="update_cart"]');
+const btnCantidad = $('[name="btn_cantidad"]');
+const btnActualizar = $('[name="update_cart"]');
 
-btnCantidad.forEach(btn => {
-  btn.addEventListener('click', function() {
-    btnActualizar.style.display = 'block';
+btnCantidad.each(function() {
+  $(this).on('click', function() {
+    btnActualizar.css('display', 'block');
   });
 });
+
+
+const cartForm = $('#cart-form');
+let total = $('#total');
+const sub = $('.sub');
+
+cartForm.on('submit', function(event) {
+  event.preventDefault();
+  btnActualizar.css('display', 'none');
+  sub.css('display', 'none');
+
+});
+

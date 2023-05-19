@@ -111,7 +111,7 @@
       </a>
     </div>
     <div class="divider"></div>
-    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-15">
+    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-15" id="cart-form">
       <?php
       global $woocommerce;
 
@@ -148,8 +148,8 @@
           echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
           echo '<p id="precio' . $product_id . '" class="d-none">' . $price . '</p>';
 
-          echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
-
+          echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none sub">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
+ 
 
 
 
@@ -160,13 +160,17 @@
           echo '<div class="divider_vertical"></div>';
 
           echo '<div class="div_cantidad_child">';
-          echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad">-</button>';
+          echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad"><svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"/>
+          </svg>
+          </button>';
 
           echo '<input type="number" class="input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '">';
 
-          echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad">+</button>';
-          echo '<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="f2c021f4a7">';
-          echo '<input type="hidden" name="_wp_http_referer" value="' . home_url() . '">';
+          echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
+          </svg>
+          </button>';
           echo '</div>';
           echo '</div>';
 
@@ -212,11 +216,11 @@
       }
       ?>
       <div class="div_kep-chk">
-        <p class="p-titulo_box">Total: <?php echo $total ?></p>
+        <p class="p-titulo_box" id="total">Total: <?php echo $total ?></p>
 
         <button type="submit" class="btn-dark w-button" name="update_cart" value="Update Cart" aria-disabled="false" style="display:none;">Update Cart</button>
         <input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
-        <input type="hidden" name="_wp_http_referer" value="<?php echo home_url(); ?>">
+        <input type="hidden" name="_wp_http_referer" value="">
       </div>
     </form>
     <div class="div_kep-chk">
@@ -227,5 +231,53 @@
 
     <p class="p-titulo_box">Products Recommended for you</p>
     <div class="divider_m-cart_2"></div>
+
+    <?php
+
+    $productos_en_carrito = array();
+    foreach ($carrito as $item) {
+      $productos_en_carrito[] = $item['product_id'];
+    }
+
+    $args = array(
+      'post_type'      => 'product',
+      'posts_per_page' => 10,
+      'post__not_in'   => $productos_en_carrito,
+    );
+
+
+    $query = new WP_Query($args);
+
+    if ($query->have_posts()) {
+      foreach ($query->posts as $post) {
+        setup_postdata($post);
+        $imagen_url = get_the_post_thumbnail_url($post->ID, 'full');
+        $product = wc_get_product($post->ID);
+        $price = $product->get_price();
+
+
+
+        echo '<div class="w-100_mb-15 d-flex">';
+        echo '<div class="cart_product">
+				<img src="' . $imagen_url . '" alt="' . the_title() . '">
+				</div>';
+        echo '<div class="cart_product">';
+
+        echo '<p class="p-titulo_box">' . the_title() . '</p>';
+        echo '<p class="p-parraf">TextoTextoTexto</p>';
+        // echo '<p class="p-parraf">' . $descrip . '</p>';
+        echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
+
+
+        echo '</div>';
+
+        echo '</div>';
+      }
+      wp_reset_postdata();
+    } else {
+      echo 'No se encontraron productos.';
+    }
+
+    ?>
   </div>
 </div>
