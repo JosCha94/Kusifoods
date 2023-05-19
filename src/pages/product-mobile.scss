@@ -32,4 +32,10 @@
     height: calc(100vw * (38 / var(--width_base))) !important;
     margin-right: calc(100vw * (12 / var(--width_base)));
   }
+  main{
+    &>.product{
+    
+  
+    }
+  }
 }
