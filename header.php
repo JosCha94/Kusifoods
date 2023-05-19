@@ -95,7 +95,7 @@
       <a href="#" rel="modal:close">&times;</a>
     </div>
     <div style="display: flex; justify-content:space-between;">
-      <p class="p-h2">Your Cart</p>
+      <h2>Your Cart</h2>
       <a class="btn-yellow" href="#" target="_blank">
         FREE SHIPPING on orders over $50!
         &nbsp;
@@ -110,14 +110,14 @@
 
       </a>
     </div>
-    <div style="padding:0.5px; background:#000; margin-top:15px; margin-bottom:15px;"></div>
-    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" style="width:100%; margin-bottom:15px;">
+    <div class="divider"></div>
+    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-15">
       <?php
       global $woocommerce;
 
       $carrito = $woocommerce->cart->get_cart();
       $total = 0;
-    
+
       if (!empty($carrito)) {
         foreach ($carrito as $producto_carrito => $cart_item) {
 
@@ -136,40 +136,43 @@
 
           $total = $total + $subtotal;
 
-          echo '<div style="width: 100%; display:flex; margin-bottom:15px;">';
-          echo '<div style="width: 50%;">
+          echo '<div class="w-100_mb-15 d-flex">';
+          echo '<div class="cart_product">
 				<img src="' . $image_url . '" alt="' . get_the_title($product_id) . '">
 				</div>';
-          echo '<div style="width: 50%;">';
+          echo '<div class="cart_product">';
 
-          echo '<h3>' . get_the_title($product_id) . '</h3>';
-          echo '<p>' . $descrip . '</p>';
-          echo '<h3 style="margin-top:1px">' . wc_price($price) . '</h3>';
-          echo '<p id="precio' . $product_id . '" style="display:none;">' . $price . '</p>';
+          echo '<p class="p-titulo_box">' . get_the_title($product_id) . '</p>';
+          echo '<p class="p-parraf">TextoTextoTexto</p>';
+          // echo '<p class="p-parraf">' . $descrip . '</p>';
+          echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
+          echo '<p id="precio' . $product_id . '" class="d-none">' . $price . '</p>';
 
-          echo '<p id="p_subtotal' . $product_id . '" style="display:none;">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
-
-
-          echo '<div class="div_cantidad">';
-
-          echo '<div style="background-color: #fff; padding: 5px; width:100%" >';
-          echo '	<span style="margin-left:45px; margin-right: 15px;">Quantity</span>';
+          echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
 
 
-          echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" style="background:transparent; border: none;">---</button>';
 
 
-          echo '<input type="number" style="padding-left: 15px; width: 40px; border: none;" class="input-text qty text" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '">';
+          echo '<div class="div_cantidad_dad" >';
+          echo '<div class="div_cantidad_child2">';
+          echo '	<span class="p-parraf">Quantity</span>';
+          echo '</div>';
+          echo '<div class="divider_vertical"></div>';
 
-          echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" style="background:transparent; border: none;">+++</button>';
+          echo '<div class="div_cantidad_child">';
+          echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad">-</button>';
+
+          echo '<input type="number" class="input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '">';
+
+          echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad">+</button>';
           echo '<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="f2c021f4a7">';
           echo '<input type="hidden" name="_wp_http_referer" value="' . home_url() . '">';
-
+          echo '</div>';
           echo '</div>';
 
           echo '</div>';
 
-          echo '</div>';
+
 
           echo '<div class="product-remove">
 				<a href="' . esc_url(wc_get_cart_remove_url($producto_carrito)) . '" class="remove" aria-label="Borrar este artículo" data-product_id="' . $product_id . '" data-product_sku="">×</a>						</div>';
@@ -210,16 +213,10 @@
       ?>
       <div class="div_kep-chk">
         <p class="p-titulo_box">Total: <?php echo $total ?></p>
-        <tr>
-          <td colspan="6" class="actions">
 
-
-            <button type="submit" class="button wp-element-button" name="update_cart" value="Actualizar carrito" aria-disabled="false" style="display:none;">Actualizar carrito</button>
-            <input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
-            <input type="hidden" name="_wp_http_referer" value="/WORDPRESS/peruvian_furikake/carrito/">
-          </td>
-
-        </tr>
+        <button type="submit" class="btn-dark w-button" name="update_cart" value="Update Cart" aria-disabled="false" style="display:none;">Update Cart</button>
+        <input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
+        <input type="hidden" name="_wp_http_referer" value="<?php echo home_url(); ?>">
       </div>
     </form>
     <div class="div_kep-chk">
@@ -227,7 +224,8 @@
       <a class="btn-trans w-button btn-r" href="#" rel="modal:close" tabindex="0">Keep buying</a>
       <a class="btn-dark w-button" href="#" tabindex="0">CheckOut</a>
     </div>
+
     <p class="p-titulo_box">Products Recommended for you</p>
-    <div style="padding:0.5px; background:#000; margin-top:0px; margin-bottom:15px;"></div>
+    <div class="divider_m-cart_2"></div>
   </div>
 </div>
