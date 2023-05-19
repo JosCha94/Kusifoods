@@ -292,24 +292,51 @@ function EmailValido(email) {
 
 // MODAL CARRITO
 
-const btnCantidad = $('[name="btn_cantidad"]');
-const btnActualizar = $('[name="update_cart"]');
+$(document).ready(function() {
+  const btnCantidad = $('[name="btn_cantidad"]');
+  const btnActualizar = $('[name="update_cart"]');
 
-btnCantidad.each(function() {
-  $(this).on('click', function() {
-    btnActualizar.css('display', 'block');
+  btnCantidad.each(function() {
+    $(this).on('click', function() {
+      btnActualizar.css('display', 'block');
+    });
   });
-});
 
+  const cartForm = $('.cart-form');
+  const sub_t = $('.sub_t');
+  const total = $('.total');
+  const sub_c = $('.sub_c');
 
-const cartForm = $('#cart-form');
-let total = $('#total');
-const sub = $('.sub');
+  cartForm.on('submit', function(event) {
+    // event.preventDefault();
+    btnActualizar.css('display', 'none');
 
-cartForm.on('submit', function(event) {
-  event.preventDefault();
-  btnActualizar.css('display', 'none');
-  sub.css('display', 'none');
+    let totalValue = 0;
+    sub_c.each(function() {
+      totalValue += parseFloat($(this).text());
+    });
+    total.text('Total: ' + totalValue.toFixed(2));
 
-});
+    sub_t.each(function() {
+      $(this).css('display', 'none');
+    });
+  });
+ });
 
+// ----------------------------
+
+jQuery( ".changeRecipe" ).on( "change", function() {
+  let class_select_r= jQuery(this).val();
+  let clase_= '.'+class_select_r;
+  jQuery('.link-receta').css('display','none');
+  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
+  jQuery('.changeProduct option:first').prop('selected',true);
+} );
+
+jQuery( ".changeProduct" ).on( "change", function() {
+  let class_select_p= jQuery(this).val();
+  let clase_= '.'+class_select_p;
+  jQuery('.link-receta').css('display','none');
+  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
+  jQuery('.changeRecipe option:first').prop('selected',true);
+} );

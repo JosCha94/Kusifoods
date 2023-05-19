@@ -111,7 +111,7 @@
       </a>
     </div>
     <div class="divider"></div>
-    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-15" id="cart-form">
+    <form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-15 cart-form">
       <?php
       global $woocommerce;
 
@@ -138,7 +138,7 @@
 
           echo '<div class="w-100_mb-15 d-flex">';
           echo '<div class="cart_product">
-				<img src="' . $image_url . '" alt="' . get_the_title($product_id) . '">
+				<img src="' . $image_url . '" alt="' . get_the_title($product_id) . '" width="100px">
 				</div>';
           echo '<div class="cart_product">';
 
@@ -148,8 +148,8 @@
           echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
           echo '<p id="precio' . $product_id . '" class="d-none">' . $price . '</p>';
 
-          echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none sub">Subtotal: S/<span id="subtotal' . $product_id . '">' . $subtotal . '</span></p>';
- 
+          echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none sub_t">Subtotal: S/<span id="subtotal' . $product_id . '" class="sub_c">' . $subtotal . '</span></p>';
+
 
 
 
@@ -173,7 +173,6 @@
           </button>';
           echo '</div>';
           echo '</div>';
-
           echo '</div>';
 
 
@@ -216,7 +215,7 @@
       }
       ?>
       <div class="div_kep-chk">
-        <p class="p-titulo_box" id="total">Total: <?php echo $total ?></p>
+        <p class="p-titulo_box total">Total: <?php echo $total ?></p>
 
         <button type="submit" class="btn-dark w-button" name="update_cart" value="Update Cart" aria-disabled="false" style="display:none;">Update Cart</button>
         <input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
@@ -259,7 +258,7 @@
 
         echo '<div class="w-100_mb-15 d-flex">';
         echo '<div class="cart_product">
-				<img src="' . $imagen_url . '" alt="' . the_title() . '">
+				<img src="' . $imagen_url . '" alt="' . get_the_title($product) . '" width="100px">
 				</div>';
         echo '<div class="cart_product">';
 
@@ -280,4 +279,36 @@
 
     ?>
   </div>
+</div>
+<!-- <script>
+        const btnCantidad = document.querySelectorAll('[name="btn_cantidad"]');
+  const btnActualizar = document.querySelector('[name="update_cart"]');
+
+  btnCantidad.forEach(function(element) {
+    element.addEventListener('click', function() {
+      btnActualizar.style.display = 'block';
+    });
+  });
+
+  const cartForm = document.querySelector('#cart-form');
+  const sub_t = document.querySelectorAll('.sub_t');
+  const total = document.querySelector('#total');
+  const sub_c = document.querySelectorAll('.sub_c');
+
+  cartForm.addEventListener('submit', function(event) {
+    // event.preventDefault();
+    btnActualizar.style.display = 'none';
+
+    let totalValue = 0;
+      sub_c.forEach(function(element) {
+        totalValue += parseFloat(element.textContent);
+      });
+      total.textContent = 'Total: ' + totalValue.toFixed(2);
+
+      sub_t.forEach(function(element) {
+        element.style.display = 'none';
+      });
+  });
+</script> -->
+</div>
 </div>
