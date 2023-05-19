@@ -1,84 +1,75 @@
 @media (max-width: 768px) {
-    .intro-recipes{
-        padding-top: calc(100vw*(125/var(--width_base)));
+  .intro-recipes {
+    padding-top: calc(100vw * (125 / var(--width_base)));
+  }
+  .box-1-recipes {
+    width: 100%;
+  }
+  .box-2-recipes {
+    width: 100%;
+    height: calc(100vw * (350 / var(--width_base)));
+  }
+  .recipes-archive {
+    .box-1-recipes {
+      h1 {
+        font-size: calc(100vw * 45 / var(--width_base));
+        line-height: calc(100vw * 50 / var(--width_base));
+        margin-bottom: calc(100vw * (25 / var(--width_base))) !important;
+      }
+      .ptext-simple-2 {
+        margin-bottom: calc(100vw * (114 / var(--width_base))) !important;
+      }
     }
-    .box-1-recipes{
-        width: 100%;
+    .box-2-recipes {
+      border-radius: calc(100vw * 5 / var(--width_base));
     }
-    .box-2-recipes{
-        width: 100%;
-        height: calc(100vw*(350/var(--width_base)));
+  }
+  .chef-tips {
+    padding-bottom: calc(100vw * 40 / var(--width_base));
+    padding-top: calc(100vw * 73 / var(--width_base));
+    .row-caract{
+        grid-template-columns: 1fr;
+        margin-top: calc(100vw * 27 / var(--width_base));
+        .col-caract {
+          width: 100%;
+          margin-bottom: calc(100vw * 53 / var(--width_base));
+        }
     }
-}
-.box-1-recipes {
-    h1{
-        margin-bottom:  calc(100vw*(30/var(--width_base))) !important; 
-    }
-}
-.chef-tips{
-    .col-caract {
-        width: calc(100vw * 415 / var(--width_base));
-    }
-}
-.chef-tips{
-    padding-bottom: calc(100vw * 120 / var(--width_base));
-    padding-top: calc(100vw * 100 / var(--width_base));
-}
-.finder-recipes{
-    padding-bottom: calc(100vw * 131 / var(--width_base));
-    padding-top: calc(100vw * 91 / var(--width_base));
-}
-.input-b{
-    width: calc(100vw * 842 / var(--width_base));
-    height: calc(100vw * 50 / var(--width_base));
-    background: #FFFFFF;
-    border-radius: 10px;
-    border: 0px !important;
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 400;
-    font-size: calc(100vw * 18 / var(--width_base));
-    line-height: calc(100vw * 22 / var(--width_base));
-    color: var(--color-negro);
-    background: #fff url('https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png') no-repeat;
-    background-position: right calc(100vw*(15/var(--width_base))) top 50%;
-    position: relative;
-    -moz-appearance: none;
-    -webkit-appearance: none;
-    appearance: none;
-    padding: 0 calc(100vw*(15/var(--width_base))) !important;
-    background-size: calc(100vw*(21/var(--width_base)));
-}
-.d-flex-space-b{
-    display: flex;
-    justify-content: space-between;
-}
-.img-box-receta-2 {
-    width: calc(100vw * 550.74 / var(--width_base));
-    height: calc(100vw * 550.74 / var(--width_base));
+  }
+  .finder-recipes {
+    padding-bottom: calc(100vw * 50 / var(--width_base));
+    padding-top: calc(100vw * 40 / var(--width_base));
+  }
+  .input-b {
+    width: 100%;
+    height: calc(100vw * 40 / var(--width_base));
+    font-size: calc(100vw * 13 / var(--width_base));
+    line-height: calc(100vw * 20 / var(--width_base));
+    margin-bottom: calc(100vw * 20 / var(--width_base));
+  }
+  .img-box-receta-2 {
+    width: calc(100vw * 153 / var(--width_base));
+    height: calc(100vw * 153 / var(--width_base));
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
     border-radius: 10px;
-}
-.card-receta-2{
-    width: calc(100vw*(550.74/var(--width_base)));
-    height: calc(100vw*(679.74/var(--width_base)));
-    
-}
-.container-recetas-2{
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr);
-    padding-top: calc(100vw*(75/var(--width_base)));
-}
-.container-recetas-2 .link-receta{
-    align-self: center;
-    justify-self: center;
-    margin-bottom: calc(100vw*(33/var(--width_base)));
-}
-.recipes .column-recipes{
+  }
+  .card-receta-2 {
+    width: calc(100vw * (153 / var(--width_base)));
+    height: auto;
+  }
+  .container-recetas-2 {
+    padding-top: calc(100vw * (47 / var(--width_base)));
+    display: flex !important;
+    justify-content: space-between;
     flex-wrap: wrap;
-}
-.container-recetas{
-    width: 100%;
+  }
+  .container-recetas-2 .link-receta {
+    align-self: auto;
+    margin-bottom: calc(100vw * (56 / var(--width_base)));
+  }
+  .card-receta-2 .p-titulo_box{
+    height: calc(100vw * (100 / var(--width_base)));
+  }
 }

@@ -66,6 +66,9 @@
     .best-sellers-2{
         padding-top: calc(100vw * 58 / var(--width_base));
         padding-bottom: calc(100vw * 78 / var(--width_base));
+        .img-more-products {
+            width: calc(100vw * 66 / var(--width_base));
+        }
     }
     .best-sellers-2 .w-415{
         margin: 0;
@@ -76,8 +79,6 @@
         margin-bottom: calc(100vw * 39 / var(--width_base));
     }
 }
-
-
 
 
 
