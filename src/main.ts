@@ -288,6 +288,7 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+
 //@ts-ignore
 jQuery( ".changeRecipe" ).on( "change", function() {
   let class_select_r= jQuery(this).val();
@@ -295,7 +296,8 @@ jQuery( ".changeRecipe" ).on( "change", function() {
   jQuery('.link-receta').css('display','none');
   jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
   jQuery('.changeProduct option:first').prop('selected',true);
-} );
+});
+
 //@ts-ignore
 jQuery( ".changeProduct" ).on( "change", function() {
   let class_select_p= jQuery(this).val();
@@ -307,3 +309,4 @@ jQuery( ".changeProduct" ).on( "change", function() {
 jQuery('.open-cart').on("click", function(){
 jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
 });
+
