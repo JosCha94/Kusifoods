@@ -46,7 +46,7 @@
         </div>
 </section>
 <section class="finder-recipes bg-beige">
-    <div class="container-lg d-flex-space-b">
+    <div class="container-lg d-flex-space-b mov-flex-wrap">
         <select class="input-b changeRecipe" type="text">
                 <option selected="selected" value="all">All recipes</option>
             <?php
