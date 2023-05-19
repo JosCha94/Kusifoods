@@ -282,3 +282,19 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+
+jQuery( ".changeRecipe" ).on( "change", function() {
+  let class_select_r= jQuery(this).val();
+  let clase_= '.'+class_select_r;
+  jQuery('.link-receta').css('display','none');
+  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
+  jQuery('.changeProduct option:first').prop('selected',true);
+} );
+
+jQuery( ".changeProduct" ).on( "change", function() {
+  let class_select_p= jQuery(this).val();
+  let clase_= '.'+class_select_p;
+  jQuery('.link-receta').css('display','none');
+  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
+  jQuery('.changeRecipe option:first').prop('selected',true);
+} );

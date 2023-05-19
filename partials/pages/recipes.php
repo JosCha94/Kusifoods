@@ -47,17 +47,45 @@
 </section>
 <section class="finder-recipes bg-beige">
     <div class="container-lg d-flex-space-b">
-        <select class="input-b" type="text">
-            <option selected="selected" value="">All recipes</option>
-            <option value="">1</option>
-            <option value="">2</option>
-            <option value="">3</option>
+        <select class="input-b changeRecipe" type="text">
+                <option selected="selected" value="all">All recipes</option>
+            <?php
+                $args_posts = array(
+                    'post_type' => 'recipes',
+                    'posts_per_page' => -1,
+                    'post_status' => 'publish',
+                    'order' => 'desc',
+                );
+                $posts_recetas = get_posts($args_posts);
+            ?>
+            <?php foreach ($posts_recetas as $item) : ?>
+                <?php
+                $item_id = $item->ID;
+                $clase= 'id-'.$item_id;
+                $item_title = $item->post_title;
+            ?>
+                <option value="<?= $clase;?>"><?=$item_title; ?></option>
+            <?php endforeach; ?>
         </select>
-        <select class="input-b" type="text">
+        <select class="input-b changeProduct" type="text">
             <option selected="selected" value="">All products</option>
-            <option value="">1</option>
-            <option value="">2</option>
-            <option value="">3</option>
+            <?php
+                $args_posts = array(
+                    'post_type' => 'product',
+                    'posts_per_page' => -1,
+                    'post_status' => 'publish',
+                    'order' => 'desc',
+                );
+                $posts_productos = get_posts($args_posts);
+            ?>
+            <?php foreach ($posts_productos as $item) : ?>
+                <?php
+                $item_id = $item->ID;
+                $clase= 'filter-'.$item_id;
+                $item_title = $item->post_title;
+            ?>
+                <option value="<?= $clase;?>"><?=$item_title; ?></option>
+            <?php endforeach; ?>
         </select>
         
     </div>
