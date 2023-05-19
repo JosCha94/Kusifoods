@@ -224,7 +224,7 @@ jQuery( ".combo-products" ).on( "change", function() {
   $(location).attr('href',url_jump);
 } );
 
-
+//@ts-ignore
 jQuery(".btn_send").on("click", function () {
   let radioButtons = $('[name="rating"]');
   let comment = $('#comment');
@@ -289,50 +289,15 @@ function EmailValido(email) {
   return emailRegex.test(email);
 }
 
-
-// MODAL CARRITO
-
-$(document).ready(function() {
-  const btnCantidad = $('[name="btn_cantidad"]');
-  const btnActualizar = $('[name="update_cart"]');
-
-  btnCantidad.each(function() {
-    $(this).on('click', function() {
-      btnActualizar.css('display', 'block');
-    });
-  });
-
-  const cartForm = $('.cart-form');
-  const sub_t = $('.sub_t');
-  const total = $('.total');
-  const sub_c = $('.sub_c');
-
-  cartForm.on('submit', function(event) {
-    // event.preventDefault();
-    btnActualizar.css('display', 'none');
-
-    let totalValue = 0;
-    sub_c.each(function() {
-      totalValue += parseFloat($(this).text());
-    });
-    total.text('Total: ' + totalValue.toFixed(2));
-
-    sub_t.each(function() {
-      $(this).css('display', 'none');
-    });
-  });
- });
-
-// ----------------------------
-
 jQuery( ".changeRecipe" ).on( "change", function() {
   let class_select_r= jQuery(this).val();
   let clase_= '.'+class_select_r;
   jQuery('.link-receta').css('display','none');
   jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
   jQuery('.changeProduct option:first').prop('selected',true);
-} );
+});
 
+//@ts-ignore
 jQuery( ".changeProduct" ).on( "change", function() {
   let class_select_p= jQuery(this).val();
   let clase_= '.'+class_select_p;
