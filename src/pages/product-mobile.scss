@@ -1,34 +1,35 @@
 @media (max-width: 768px) {
-    .card-more-products{
-        width: 100% !important;
-        height: calc(100vw*(246/var(--width_base)));
-        margin-right: 0;
-        justify-content: space-between;
-    }
-    .img-more-products{
-        width: calc(100vw*(126/var(--width_base)));
-        height: auto; 
-    }
-    .part-desc{
-        width: calc(100vw*(163/var(--width_base)));
-    }
-    .title_more{
-        font-size: calc(100vw*(25/var(--width_base)));
-        line-height: calc(100vw*(30/var(--width_base)));
-        }
-    .price_more{
-        font-size: calc(100vw*(13/var(--width_base)));
-        line-height: calc(100vw*(20/var(--width_base)));
-    }
-    .part-desc .add_to_cart_button, .part-desc .added_to_cart.wc-forward{
-        visibility: visible;
-    }
-    .parent-tit {
-        margin-bottom: calc(100vw * (15 / var(--width_base)));
-    }
-    .parent-tit svg {
-          width: calc(100vw * (27 / var(--width_base))) !important;
-          height: calc(100vw * (38 / var(--width_base))) !important;
-        margin-right: calc(100vw * (12 / var(--width_base)));
-      }
+  .card-more-products {
+    width: 100% !important;
+    height: calc(100vw * (246 / var(--width_base)));
+    margin-right: 0;
+    justify-content: space-between;
+  }
+  .img-more-products {
+    width: calc(100vw * (126 / var(--width_base)));
+    height: auto;
+  }
+  .part-desc {
+    width: calc(100vw * (163 / var(--width_base)));
+  }
+  .title_more {
+    font-size: calc(100vw * (25 / var(--width_base)));
+    line-height: calc(100vw * (30 / var(--width_base)));
+  }
+  .price_more {
+    font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+  }
+  .part-desc .add_to_cart_button,
+  .part-desc .added_to_cart.wc-forward {
+    visibility: visible;
+  }
+  .parent-tit {
+    margin-bottom: calc(100vw * (15 / var(--width_base)));
+  }
+  .parent-tit svg {
+    width: calc(100vw * (27 / var(--width_base))) !important;
+    height: calc(100vw * (38 / var(--width_base))) !important;
+    margin-right: calc(100vw * (12 / var(--width_base)));
+  }
 }

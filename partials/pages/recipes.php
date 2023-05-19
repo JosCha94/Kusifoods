@@ -3,8 +3,8 @@
     $descripcion = get_field("descripcion");
     $imagen = get_field("imagen");
 ?>
-<section class="intro-recipes">
-    <div class="container-lg d-flex">
+<section class="intro-recipes recipes-archive">
+    <div class="container-lg d-flex mov-flex-wrap">
         <div class="box-1-recipes">
         <?php if ($titulo) : ?>
             <h1 class="color-negro"><?= $titulo; ?></h1>
@@ -46,7 +46,7 @@
         </div>
 </section>
 <section class="finder-recipes bg-beige">
-    <div class="container-lg d-flex-space-b">
+    <div class="container-lg d-flex-space-b mov-flex-wrap">
         <select class="input-b" type="text">
             <option selected="selected" value="">All recipes</option>
             <option value="">1</option>
