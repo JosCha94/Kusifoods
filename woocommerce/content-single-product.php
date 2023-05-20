@@ -233,7 +233,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 					?>
 
 					<h2 class="title-coments">All reviews</h2>
-					<a href="#" rel="modal:close" class="cerrar_modal">&times;</a>
+					<a href="#modal_review" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
 				<div class="header_modal">
 					<div class="caja_flex mrg-b-25">
