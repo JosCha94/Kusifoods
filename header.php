@@ -43,7 +43,7 @@
     <div class="mobile-navs">
 
       <div class="carro-icon">
-        <a href="#" class="open-cart">
+        <a href="<?php echo home_url(); ?>/cart/">
           <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
               <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
@@ -63,6 +63,7 @@
       </div>
     </div>
   </header>
+
   <div id="slideoutmenu">
     <nav class="navigation">
       <ul class="">
@@ -86,3 +87,4 @@
       </div>
     </div>
   </div>
+</body>
