@@ -1,0 +1,16 @@
+.div_checkout-dad{
+    width: 100%;
+    display: flex;
+    margin-top:  30px;
+    margin-bottom: 30px;
+}
+
+.div_checkout-child-1{
+    padding:30px 30px;
+    width: calc(100vw * (960 / var(--width_base))) !important;;
+}
+.div_checkout-child-2{
+    background:#FAF5E5;
+    padding:30px 30px;
+    width: calc(100vw * (960 / var(--width_base))) !important;;
+}

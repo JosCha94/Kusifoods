@@ -1,0 +1,13 @@
+.vi-wcaio-sidebar-cart-content-wrap {
+    position: absolute;
+    width: 440px;
+    max-width: calc(100vw - 40px);
+    max-height: 100vh;
+    background: var(--color-beige-web) !important;
+    margin: 0;
+    overflow: hidden;
+    height: auto;
+}
+.vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-header-wrap, .vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-products-wrap, .vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-footer-wrap{
+    background: var(--color-beige-web) !important;
+}
