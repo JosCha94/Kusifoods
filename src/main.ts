@@ -304,4 +304,9 @@ jQuery( ".changeProduct" ).on( "change", function() {
   jQuery('.link-receta').css('display','none');
   jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
   jQuery('.changeRecipe option:first').prop('selected',true);
-} );
+});
+
+//@ts-ignore
+jQuery( ".carro-icon" ).on( "click", function() {
+  jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
+});
