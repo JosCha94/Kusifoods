@@ -168,7 +168,7 @@ do_action('woocommerce_before_cart'); ?>
 
 <div class="div_inside-modalCar">
 
-	<div style="display: flex; justify-content:space-between;">
+	<div id="your_cart">
 		<h2>Your Cart</h2>
 		<a class="btn-yellow" href="#" target="_blank">
 			FREE SHIPPING on orders over $50!
@@ -289,25 +289,25 @@ do_action('woocommerce_before_cart'); ?>
 		?>
 		<div class="div_kep-chk">
 
-			<button type="submit" class="btn-dark w-button" name="update_cart" value="Update Cart" aria-disabled="false" style="display:none; text-align:center;">Update Cart</button>
+			<button type="submit" class="btn-dark w-button btn_update-cart" name="update_cart" value="Update Cart" aria-disabled="false">Update Cart</button>
 			<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
 			<input type="hidden" name="_wp_http_referer" value="">
 		</div>
 	</form>
-	<div class="div_kep-chk coupon" style="margin-bottom:60px;">
+	<div class="div_kep-chk coupon">
 
 		<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="Gift card or discount code">
 		<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply">Apply</button>
 
 	</div>
-	<div style="margin-bottom:60px;">
+	<div id="divTotal-Subt" class="mb-60">
 
-		<div style="display:flex; justify-content:space-between;">
+		<div>
 			<p>Subtotal</p>
 			<p><?php wc_cart_totals_subtotal_html(); ?></p>
 		</div>
 		<div class="divider_cart-2"></div>
-		<div style="display:flex; justify-content:space-between;">
+		<div>
 			<p>Total</p>
 			<p><?php wc_cart_totals_order_total_html(); ?></p>
 		</div>
