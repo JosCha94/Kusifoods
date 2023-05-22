@@ -5,9 +5,7 @@
     --color-beige-web: #FAF5E5;
     --color-yellow: #EDAB35;
 }
-*{
-   /*outline: 1px solid blueviolet;*/
-}
+
 html {
     scroll-behavior: smooth;
   }
@@ -250,6 +248,9 @@ input[type=submit]{
 }
 .vi-wcaio-sidebar-cart-icon-wrap{
     display: none;
+}
+.carro-icon{
+    cursor: pointer;
 }
 /*
 @media (min-width: 1920px) {

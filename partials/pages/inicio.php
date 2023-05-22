@@ -171,3 +171,4 @@ $slider_vertical = get_field('slider_vertical');
         </div>
     </div>
 </section>
+
