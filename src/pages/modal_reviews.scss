@@ -1,205 +1,205 @@
 // MODAL REVIEWS
 .floating-label {
-    position: relative;
-    margin-bottom: 20px;
-  }
-  
-  .floating-label input {
-    font-size: calc(100vw * (16/ var(--width_base)));
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #ccc;
-    transition: border-bottom-color 0.3s;
-  }
-  
-  .floating-label textarea {
-    font-size: calc(100vw * (16/ var(--width_base)));
-    padding: calc(100vw * (4/ var(--width_base)));
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #ccc;
-    transition: border-bottom-color 0.3s;
-  
-  }
-  
-  .floating-label label {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    transition: top 0.3s, font-size 0.3s;
-    margin-top: calc(100vw * (10/ var(--width_base)));
-  }
-  
-  .floating-label input:focus {
-    outline: none;
-    border-bottom-color: #ff049f;
-  }
-  
-  
-  //   border-bottom-color: #007bff;
-  
-  
-  // .floating-label input:valid,
-  // .floating-label input:focus:valid {
-  //   border-bottom-color: #28a745;
-  // }
-  
-  
-  .floating-label input:valid + label,
-  .floating-label input:focus:valid + label {
-    top: -30px;
-    font-size: calc(100vw * (12/ var(--width_base)));
-  }
-  
-  .floating-label textarea:valid + label,
-  .floating-label textarea:focus:valid + label {
-    top: -30px;
-    font-size: calc(100vw * (12/ var(--width_base))); 
-  }
-  
-  #author,
-  #email,
-  #comment {
-    border-radius: 10px;
-    background-color: #fff;
-    border: none;
-    padding-left: calc(100vw * (15/ var(--width_base)));
-  }
-  
-  #modal_review {
-    width: 100%;
-    max-width: calc(100vw * (1430 / var(--width_base))) !important;
-    margin-top: calc(100vw * (140/ var(--width_base)));
-    background: var(--color-beige-web);
-  }
-  
-  .modal a.close-modal {
-    display: none !important;
-  }
-  
-  .contenedor_insideModal {
-    width: 100%;
-    top: calc(100vw * (20/ var(--width_base)));
-    left: 0;
-    right: 0;
-  }
-  .form_modal_div{
-    width: 100%;
-    max-width: calc(100vw * (640 / var(--width_base))) !important;
-    padding: calc(100vw * (10/ var(--width_base)));
-  }
-  
-  .img_modal{
-    width: calc(100vw * (150 / var(--width_base))) !important;
-    margin-top: calc(100vw * (10/ var(--width_base)));
-  }
-  
-  .cerrar_modal{
-    text-decoration:none; color:#000;
-  }
-  .header_modal{
-    display:flex; justify-content: space-between;
-  }
-  .warp_modal{
-    display:flex; flex-wrap: wrap;
-  }
-  .warp_modal-2{
-    display: grid;
-    grid-column: wrap;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .divider{ 
-    opacity: 0.5; 
-    width: 100%;  
-    margin-bottom: 60px;
-    margin-top: 60px;
-    border: 1px solid #26232330;
-  }
-  
-  .comment_modal{
-    margin-bottom: calc(100vw * (30/ var(--width_base)));
-  }
-  
-  .div_btn_send{
-    display: flex;
-    justify-content: flex-end;
-  }
-  .div_btn_send .btn_send{
-    background:#262323; color:#EAD2AA;
-  }
-  .caja_flex{
-    display: flex;
-  }
-  
-  .red{
-    color:#A52312;
-    margin-left:10px
-  }
-  
-  .div_name{
-    padding:10px 10px 10px 0px
-  }
-  .div_email{
-    padding:10px 0px 10px 10px
-  }
-  .ml-5{
-    margin-left:5px;
-  }
-  
-  .mrg-t-20 {
-    margin-top: calc(100vw * (20 / var(--width_base)));
-  }
-  .mrg-b-25{
-    margin-bottom: calc(100vw * (25 / var(--width_base))) !important;
-  }
-  
-  // -----------------------------
-  
-  // STARS MODAL
-  
-  label {
-    color: grey;
-  }
-  
-  input[type="radio"] {
-    display: none;
-  }
-  
-  .star-rating label:hover {
-    color: #262323;
-  }
-  
-  .star-rating label:hover ~ label {
-    color: #262323;
-  }
-  
-  input[type="radio"]:checked ~ label {
-    color: #262323;
-  }
-  
-  .star-rating {
-    direction: rtl;
-    unicode-bidi: bidi-override;
-  }
-  
-  .star-rating label:hover,
-  .star-rating label:hover ~ label {
-    color: #262323;
-  }
-  
-  input[type="radio"]:checked ~ label {
-    color: #262323;
-  }
-  
-  .star-rating label {
-    font-size: calc(100vw*(24/var(--width_base)));
-    color: #cfc8c8;
-    margin-right: -5px;
-  }
-  #modal_review{
-    padding: calc(100vw*(44/var(--width_base)))  calc(100vw*(70/var(--width_base)));
-  }
-  // --------------------------------------
-  
-  // END MODAL REVIEWS
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.floating-label input {
+  font-size: calc(100vw * (16/ var(--width_base)));
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  transition: border-bottom-color 0.3s;
+}
+
+.floating-label textarea {
+  font-size: calc(100vw * (16/ var(--width_base)));
+  padding: calc(100vw * (4/ var(--width_base)));
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  transition: border-bottom-color 0.3s;
+
+}
+
+.floating-label label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: top 0.3s, font-size 0.3s;
+  margin-top: calc(100vw * (10/ var(--width_base)));
+}
+
+.floating-label input:focus {
+  outline: none;
+  border-bottom-color: #ff049f;
+}
+
+
+//   border-bottom-color: #007bff;
+
+
+// .floating-label input:valid,
+// .floating-label input:focus:valid {
+//   border-bottom-color: #28a745;
+// }
+
+
+.floating-label input:valid + label,
+.floating-label input:focus:valid + label {
+  top: -30px;
+  font-size: calc(100vw * (12/ var(--width_base)));
+}
+
+.floating-label textarea:valid + label,
+.floating-label textarea:focus:valid + label {
+  top: -30px;
+  font-size: calc(100vw * (12/ var(--width_base))); 
+}
+
+#author,
+#email,
+#comment {
+  border-radius: 10px;
+  background-color: #fff;
+  border: none;
+  padding-left: calc(100vw * (15/ var(--width_base)));
+}
+
+#modal_review {
+  width: 100%;
+  max-width: calc(100vw * (1430 / var(--width_base))) !important;
+  margin-top: calc(100vw * (140/ var(--width_base)));
+  background: var(--color-beige-web);
+}
+
+.modal a.close-modal {
+  display: none !important;
+}
+
+.contenedor_insideModal {
+  width: 100%;
+  top: calc(100vw * (20/ var(--width_base)));
+  left: 0;
+  right: 0;
+}
+.form_modal_div{
+  width: 100%;
+  max-width: calc(100vw * (640 / var(--width_base))) !important;
+  padding: calc(100vw * (10/ var(--width_base)));
+}
+
+.img_modal{
+  width: calc(100vw * (150 / var(--width_base))) !important;
+  margin-top: calc(100vw * (10/ var(--width_base)));
+}
+
+.cerrar_modal{
+  text-decoration:none; color:#000;
+}
+.header_modal{
+  display:flex; justify-content: space-between;
+}
+.warp_modal{
+  display:flex; flex-wrap: wrap;
+}
+.warp_modal-2{
+  display: grid;
+  grid-column: wrap;
+  grid-template-columns: repeat(3, 1fr);
+}
+.divider{ 
+  opacity: 0.5; 
+  width: 100%;  
+  margin-bottom: 60px;
+  margin-top: 60px;
+  border: 1px solid #26232330;
+}
+
+.comment_modal{
+  margin-bottom: calc(100vw * (30/ var(--width_base)));
+}
+
+.div_btn_send{
+  display: flex;
+  justify-content: flex-end;
+}
+.div_btn_send .btn_send{
+  background:#262323; color:#EAD2AA;
+}
+.caja_flex{
+  display: flex;
+}
+
+.red{
+  color:#A52312;
+  margin-left:10px
+}
+
+.div_name{
+  padding:10px 10px 10px 0px
+}
+.div_email{
+  padding:10px 0px 10px 10px
+}
+.ml-5{
+  margin-left:5px;
+}
+
+.mrg-t-20 {
+  margin-top: calc(100vw * (20 / var(--width_base)));
+}
+.mrg-b-25{
+  margin-bottom: calc(100vw * (25 / var(--width_base))) !important;
+}
+
+// -----------------------------
+
+// STARS MODAL
+
+label {
+  color: grey;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.star-rating label:hover {
+  color: #262323;
+}
+
+.star-rating label:hover ~ label {
+  color: #262323;
+}
+
+input[type="radio"]:checked ~ label {
+  color: #262323;
+}
+
+.star-rating {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #262323;
+}
+
+input[type="radio"]:checked ~ label {
+  color: #262323;
+}
+
+.star-rating label {
+  font-size: calc(100vw*(24/var(--width_base)));
+  color: #cfc8c8;
+  margin-right: -5px;
+}
+#modal_review{
+  padding: calc(100vw*(44/var(--width_base)))  calc(100vw*(70/var(--width_base)));
+}
+// --------------------------------------
+
+// END MODAL REVIEWS
