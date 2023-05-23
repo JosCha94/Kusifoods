@@ -7,12 +7,12 @@
 
 .div_checkout-child-1{
     background: var(--color-negro);
-    padding:30px 97.5px;
+    padding:30px 93.5px;
     width: calc(100vw * (825 / var(--width_base))) !important;;
 }
 .div_checkout-child-2{
     background:var(--color-beige-web);
-    padding:30px 119.5px;
+    padding:30px 119px;
     width: calc(100vw * (1095 / var(--width_base))) !important;;
 }
 
@@ -25,7 +25,7 @@
   }
 
   #form-checkout p{
-margin-top: 20px;
+margin-bottom: 20px !important;
   }
 
   #form-checkout label{
