@@ -1,0 +1,33 @@
+.div_checkout-dad{
+    width: 100%;
+    display: flex;
+    margin-top:  30px;
+    margin-bottom: 30px;
+}
+
+.div_checkout-child-1{
+    background: var(--color-negro);
+    padding:30px 40px;
+    width: calc(100vw * (960 / var(--width_base))) !important;;
+}
+.div_checkout-child-2{
+    background:var(--color-beige-web);
+    padding:30px 40px;
+    width: calc(100vw * (960 / var(--width_base))) !important;;
+}
+
+.divider-checkout{ 
+    opacity: 0.5; 
+    width: 100%;  
+    margin-bottom: 60px;
+    margin-top: 30px;
+    border: 1px solid #FAF5E5;
+  }
+
+  #form-checkout p{
+margin-top: 20px;
+  }
+
+  #form-checkout label{
+    display: none;
+      }
