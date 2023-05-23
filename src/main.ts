@@ -91,14 +91,6 @@ $(".slider-productos-2").slick({
   dots: false,
   fade: false,
   cssEase: "linear",
-  responsive: [
-    {
-      breakpoint: 480,
-      settings: {
-        dots: true,
-      },
-    },
-  ],
 });
 //galeria-de-img
 //@ts-ignore

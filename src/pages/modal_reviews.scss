@@ -151,7 +151,7 @@
     margin-top: calc(100vw * (20 / var(--width_base)));
   }
   .mrg-b-25{
-    margin-bottom: calc(100vw * (25 / var(--width_base)));
+    margin-bottom: calc(100vw * (25 / var(--width_base))) !important;
   }
   
   // -----------------------------
