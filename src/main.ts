@@ -281,7 +281,6 @@ function EmailValido(email) {
   return emailRegex.test(email);
 }
 
-//@ts-ignore
 jQuery( ".changeRecipe" ).on( "change", function() {
   let class_select_r= jQuery(this).val();
   let clase_= '.'+class_select_r;
@@ -297,8 +296,9 @@ jQuery( ".changeProduct" ).on( "change", function() {
   jQuery('.link-receta').css('display','none');
   jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
   jQuery('.changeRecipe option:first').prop('selected',true);
-} );
-jQuery('.open-cart').on("click", function(){
-jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
 });
 
+//@ts-ignore
+jQuery( ".carro-icon" ).on( "click", function() {
+  jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
+});
