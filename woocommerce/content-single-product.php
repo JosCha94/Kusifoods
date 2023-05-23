@@ -116,7 +116,7 @@ $titulo_presentaciones = get_field("titulo_presentaciones", $id);
 			<?php endif; ?>
 			<img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 		</div>
-		<p class="color-negro p-titulo_box"><?= $subtitulo_caracteristicas; ?></p>
+		<p class="color-negro p-titulo_box mov-hidden"><?= $subtitulo_caracteristicas; ?></p>
 		<div class="row-caract mrg-top-55">
 			<?php if ($ingredientes) : ?>
 				<div class="col-caract">
@@ -306,15 +306,16 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
 									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;Review</label>
-<p class="p-parraf red" style="display:none;" id="msj_comment"></p>
+									<p class="p-parraf red" style="display:none;" id="msj_comment"></p>
 								</div>
-								
+
 							</div>
 							<div class="caja_flex">
 								<div class="div_name">
 									<div class="floating-label">
 										<input id="author" name="author" type="text" value="" size="30" required="">
-										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label><p class="p-parraf red" style="display:none;" id="msj_author"></p>
+										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label>
+										<p class="p-parraf red" style="display:none;" id="msj_author"></p>
 									</div>
 								</div>
 								<div class="div_email">
@@ -377,7 +378,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						}
 					}
 					echo '</div>';
-					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro mrg-40 mov-mrg-b-30">' . get_comment_text($comment) . '</p>';
 					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
 					echo '</div>';
 				}
@@ -425,7 +426,7 @@ $imagen_ = get_field('imagen_happy');
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro"><?= $titulo_happy; ?></h2>
-			<a class="btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
+			<a class="mov-hidden btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 		</div>
 		<div class="column-review">
 			<?php
@@ -499,9 +500,12 @@ $imagen_ = get_field('imagen_happy');
 			?>
 
 			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
+			<img class="desk-hidden" src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
+			<a class="desk-hidden mov-d-flex btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
+
 		</div>
 		<div class="column-comments">
-			<img src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
+			<img class="mov-hidden" src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<div class="list-comments">
 				<?php
 				$comments3 = get_comments(array(
@@ -533,7 +537,7 @@ $imagen_ = get_field('imagen_happy');
 						}
 					}
 					echo '</div>';
-					echo '<p class="p-parraf color-negro mrg-40">' . get_comment_text($comment) . '</p>';
+					echo '<p class="p-parraf color-negro mrg-40 mov-mrg-b-30">' . get_comment_text($comment) . '</p>';
 					echo '<p class="p-parraf color-negro">' . get_comment_author($comment) . ' - ' . get_comment_date('', $comment->comment_ID) . '</p>';
 					echo '</div>';
 				}

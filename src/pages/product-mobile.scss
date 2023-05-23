@@ -32,10 +32,154 @@
     height: calc(100vw * (38 / var(--width_base))) !important;
     margin-right: calc(100vw * (12 / var(--width_base)));
   }
-  main{
-    &>.product{
-    
-  
+  main {
+    & > .product {
+      .parent-producto {
+        height: auto;
+      }
+      .slide-product {
+        height: calc(100vw * (500 / var(--width_base)));
+      }
+      .slider-productos-2 {
+        position: relative;
+        height: inherit;
+      }
+      .card-detail-product {
+        position: relative;
+        width: 100%;
+        border-radius: 0;
+        padding-top: calc(100vw * (28 / var(--width_base)));
+        padding-right: calc(100vw * (30 / var(--width_base)));
+        padding-left: calc(100vw * (30 / var(--width_base)));
+        padding-bottom: calc(100vw * (34 / var(--width_base)));
+        inset: 0;
+        .combo-products {
+          margin-top: calc(100vw * 52 / var(--width_base));
+          width: 100% !important;
+          height: calc(100vw * (40 / var(--width_base))) !important;
+          font-size: calc(100vw * 13 / var(--width_base));
+          line-height: calc(100vw * 20 / var(--width_base));
+        }
+        h1 {
+          font-size: calc(100vw * 45 / var(--width_base));
+          line-height: calc(100vw * 50 / var(--width_base));
+        }
+        .price {
+          font-size: calc(100vw * 20 / var(--width_base));
+          line-height: calc(100vw * 20 / var(--width_base));
+        }
+        .woocommerce-product-details__short-description p {
+          font-size: calc(100vw * 13 / var(--width_base));
+          line-height: calc(100vw * 20 / var(--width_base));
+        }
+        form {
+          margin-top: calc(100vw * 23 / var(--width_base));
+          gap: calc(100vw * 10 / var(--width_base));
+        }
+        .quantity {
+          input {
+            width: calc(100vw * 153 / var(--width_base));
+            height: calc(100vw * 40 / var(--width_base));
+            text-align: center;
+          }
+        }
+        .single_add_to_cart_button {
+        }
+      }
+      .enjoy-meals {
+        padding-top: calc(100vw * 58 / var(--width_base));
+        padding-bottom: calc(100vw * 35 / var(--width_base));
+        .row-caract {
+          grid-template-columns: 1fr;
+          .col-caract {
+            width: 100%;
+            margin-bottom: calc(100vw * 62 / var(--width_base));
+          }
+        }
+      }
+      .best-premium {
+        padding-top: 0;
+        padding-bottom: calc(100vw * 100 / var(--width_base));
+        .galeria-de-img {
+          margin-top: calc(100vw * 51 / var(--width_base));
+          margin-left: calc(100vw * 15 / var(--width_base));
+          .slick-list {
+            margin: 0;
+          }
+          .box-gallery {
+            width: calc(100vw * 316 / var(--width_base)) !important;
+            height: calc(100vw * 350 / var(--width_base)) !important;
+          }
+        }
+        h2 {
+          width: 100%;
+        }
+      }
+      .banner-logo{
+        padding-top: calc(100vw * 103 / var(--width_base));
+        padding-bottom: calc(100vw * 112 / var(--width_base));
+      }
+      #reviews{
+        h2{
+          margin-bottom: calc(100vw * 27 / var(--width_base));
+        }
+        .column-review{
+          flex-wrap: wrap;
+          margin-bottom: calc(100vw * 82 / var(--width_base));
+          img{
+            width: 100%;
+            margin-top: calc(100vw * 33 / var(--width_base));
+            margin-bottom: calc(100vw * 33 / var(--width_base));
+          }
+        }
+        .column-comments{
+          flex-wrap: wrap;
+          .list-comments{
+            width: 100%;
+            .card-comment{
+              width: 100%;
+              .list-starts{
+                margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
+
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  #modal_review{
+    padding: calc(100vw * 68 / var(--width_base)) calc(100vw * 22 / var(--width_base));
+    .header_modal{
+      flex-wrap: wrap;
+    }
+    .caja_flex{
+      flex-wrap: wrap;
+      &>div{
+        padding: 0;
+      }
+    }
+    .div_btn_send{
+      justify-content: flex-start;
+      input[type=submit]{
+        width: calc(100vw * 131 / var(--width_base)) !important;
+      }
+    }
+  }
+  .divider{
+    margin-top: calc(100vw * 43 / var(--width_base));
+    margin-bottom: calc(100vw * 43 / var(--width_base));
+  }
+  .warp_modal-2{
+    grid-template-columns: 1fr;
+  }
+  .card-comment{
+    width: 100%;
+    .list-starts{
+      margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
+
     }
   }
 }
+
+
