@@ -161,6 +161,7 @@ function scrollFunction(urlActual) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
+    $(".icon-cart path").css("fill", "#262323");
   } else {
     if (
       window.location.href.indexOf("/products/") > -1 ||
@@ -171,6 +172,7 @@ function scrollFunction(urlActual) {
       $(".navbar").removeClass("scrolled");
       $(".menu li a").removeClass("scrolled");
       $(".logo path").css("fill", "#EAD2AA");
+      $(".icon-cart path").css("fill", "#EAD2AA");
     }
   }
 }
