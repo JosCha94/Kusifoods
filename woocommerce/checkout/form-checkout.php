@@ -32,6 +32,24 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 <div class="div_checkout-dad">
 	<div class="div_checkout-child-1">
 		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
+			<div class="divider-checkout"></div>
+			<div style="display:grid; grid-gap: 20px;" class=" mb-60 ">
+				<p class="p-titulo_box color-beige">Contact Information</p>
+				<input type="text" placeholder="Email or mobile phone number" style="padding-left:15px;">
+				<div style="display:flex; grid-gap: 10px;">
+					<input type="checkbox" checked> <span style="color: #fff" class="p-parraf">Email me with news and offers</span>
+				</div>
+				<p class="p-parraf color-beige" style="margin-top:60px;">Express checkout</p>
+				<div style="display:flex; grid-gap: 20px; justify-content:center;">
+					<p class="ptext-simple color-beige-web">PayPal</p>
+					<p class="ptext-simple color-beige-web">AmazonPay</p>
+					<p class="ptext-simple color-beige-web">GPay</p>
+					<p class="ptext-simple color-beige-web">ApplePay</p>
+				</div>
+
+			</div>
+
 
 			<?php if ($checkout->get_checkout_fields()) : ?>
 
@@ -46,6 +64,11 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
 
 					<!-- </div> -->
+					<div style="display: grid;
+  grid-template-columns: repeat(2, 1fr); margin-top: 10px; grid-gap: 10px;">
+						<button class="btn-trans w-100" style="border-color:#EAD2AA; color:#EAD2AA;">Return to cart</button>
+						<button class="btn-beige w-100">Pay</button>
+					</div>
 				</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
