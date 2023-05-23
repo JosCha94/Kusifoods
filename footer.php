@@ -24,7 +24,7 @@ $telefonos = get_field("telefonos", 5);
                 <a class="p-redes" target="_blank" href="<?= $link_instagram; ?>">Instagram</a>
             <?php endif; ?>
             <?php if ($link_facebook) : ?>
-                <a class="p-redes" target="_blank" href="<?= $link_facebook; ?>">Facebook</a>
+                <a class="p-redes" target="_blank" href="<?= $link_facebook; ?>">TikTok</a>
             <?php endif; ?>
             <?php if ($link_whatsapp) : ?>
                 <a class="p-redes" target="_blank" href="<?= $link_whatsapp; ?>">Whatsapp</a>
