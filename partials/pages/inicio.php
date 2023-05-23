@@ -172,7 +172,7 @@ $slider_vertical = get_field('slider_vertical');
     </div>
 </section>
 <?php
-echo do_shortcode('[woocommerce_cart]');
-echo do_shortcode('[featured_products]');
+//echo do_shortcode('[woocommerce_cart]');
+//echo do_shortcode('[featured_products]');
 ?>
 
