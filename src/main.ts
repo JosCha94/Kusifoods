@@ -298,6 +298,36 @@ jQuery( ".changeProduct" ).on( "change", function() {
   jQuery('.changeRecipe option:first').prop('selected',true);
 });
 
+
+  const btnCantidad = $('[name="btn_cantidad"]');
+  const btnActualizar = $('[name="update_cart"]');
+
+  btnCantidad.each(function() {
+    $(this).click(function() {
+      btnActualizar.css('display', 'block');
+      btnActualizar.css('display', 'flex');
+    });
+  });
+
+  const cartForm = $('#cart-form');
+  const sub_t = $('.sub_t');
+  // const total = $('#total');
+  const sub_c = $('.sub_c');
+
+  cartForm.submit(function(event) {
+    event.preventDefault();
+    btnActualizar.css('display', 'none');
+
+    // let totalValue = 0;
+    // sub_c.each(function() {
+    //   totalValue += parseFloat($(this).text());
+    // });
+    // total.text('Total: ' + totalValue.toFixed(2));
+
+    sub_t.each(function() {
+      $(this).css('display', 'none');
+    });
+  });
 //@ts-ignore
 jQuery( ".carro-icon" ).on( "click", function() {
   jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
