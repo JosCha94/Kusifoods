@@ -37,7 +37,7 @@ defined('ABSPATH') || exit;
 	<?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>
 
 	<div class="woocommerce-billing-fields__field-wrapper">
-		<!-- <div id="form-checkout"> -->
+		<div id="form-checkout">
 		<p class="p-titulo_box color-beige">Shipping addres</p>
 		<?php
 		$fields = $checkout->get_checkout_fields('billing');
@@ -49,7 +49,7 @@ defined('ABSPATH') || exit;
 
 
 
-		<!-- </div> -->
+		</div>
 	</div>
 </div>
 
