@@ -24,6 +24,10 @@
     border: 1px solid #FAF5E5;
   }
 
-  #form-checkout div{
+  #form-checkout p{
 margin-top: 20px;
   }
+
+  #form-checkout label{
+    display: none;
+      }
