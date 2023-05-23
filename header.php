@@ -44,7 +44,7 @@
 
       <div class="carro-icon">
       
-          <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="icon-cart" width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
               <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
             </mask>
