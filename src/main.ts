@@ -6,7 +6,7 @@ import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
 //@ts-ignore
 
-$(".main-banner").not('.img-banner-other').slick({
+$(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
   autoplay: true,
@@ -147,30 +147,44 @@ $(".slider-steps").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#EAD2AA"/></svg></div>',
-    responsive: [
-      {
-        breakpoint: 767,
-        settings: "unslick",
-      },
-    ],
+  responsive: [
+    {
+      breakpoint: 767,
+      settings: "unslick",
+    },
+  ],
 });
 //@ts-ignore
+jQuery(document).ready(function () {
+  if ( window.location.href.indexOf("/checkout/") > -1 ||
+  window.location.href.indexOf("/contact") > -1 ) {
+    $(".navbar").addClass("scrolled");
+    $(".menu li a").addClass("scrolled");
+    $(".logo path").css("fill", "#262323");
+    $(".icon-cart path").css("fill", "#262323");
+  }
+});
+
 $(window).scroll(scrollFunction);
 function scrollFunction(urlActual) {
   if ($(document).scrollTop() > 80) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
+    $(".icon-cart path").css("fill", "#262323");
   } else {
     if (
       window.location.href.indexOf("/products/") > -1 ||
       window.location.href.indexOf("/recipes/") > -1 ||
-      window.location.href.indexOf("/legales/") > -1
+      window.location.href.indexOf("/legales/") > -1 ||
+      window.location.href.indexOf("/checkout/") > -1 ||
+      window.location.href.indexOf("/contact") > -1 
     ) {
     } else {
       $(".navbar").removeClass("scrolled");
       $(".menu li a").removeClass("scrolled");
       $(".logo path").css("fill", "#EAD2AA");
+      $(".icon-cart path").css("fill", "#EAD2AA");
     }
   }
 }
@@ -211,66 +225,70 @@ jQuery(".arrow-cat").on("click", function () {
   jQuery(this).css("display", "none");
 });
 //@ts-ignore
-jQuery( ".combo-products" ).on( "change", function() {
-  let url_jump= jQuery(".combo-products option:selected").attr('data-href');
-  $(location).attr('href',url_jump);
-} );
+jQuery(".combo-products").on("change", function () {
+  let url_jump = jQuery(".combo-products option:selected").attr("data-href");
+  $(location).attr("href", url_jump);
+});
 
 //@ts-ignore
 jQuery(".btn_send").on("click", function () {
   let radioButtons = $('[name="rating"]');
-  let comment = $('#comment');
-  let author = $('#author');
-  let email = $('#email');
+  let comment = $("#comment");
+  let author = $("#author");
+  let email = $("#email");
 
-  let msj_stars = $('#msj_stars');
-  let msj_comment = $('#msj_comment');
-  let msj_author = $('#msj_author');
-  let msj_email = $('#msj_email');
+  let msj_stars = $("#msj_stars");
+  let msj_comment = $("#msj_comment");
+  let msj_author = $("#msj_author");
+  let msj_email = $("#msj_email");
 
   let seleccionado = false;
-  radioButtons.each(function() {
-      if ($(this).is(':checked')) {
-          seleccionado = true;
-          return false;
-      }
+  radioButtons.each(function () {
+    if ($(this).is(":checked")) {
+      seleccionado = true;
+      return false;
+    }
   });
 
   if (!seleccionado) {
-
-      msj_stars.css('display', 'block').text('Por favor, seleccione una puntuación.');
-      return false;
+    msj_stars
+      .css("display", "block")
+      .text("Por favor, seleccione una puntuación.");
+    return false;
   } else {
-      radioButtons.eq(0).parent().css('border', 'none');
-      msj_stars.css('display', 'none');
-
+    radioButtons.eq(0).parent().css("border", "none");
+    msj_stars.css("display", "none");
   }
 
   if ($.trim(comment.val()).length === 0) {
-      comment.css('border', '1px solid #A52312');
-      msj_comment.css('display', 'block').text('Por favor, escriba un comentario.');
-      return false;
+    comment.css("border", "1px solid #A52312");
+    msj_comment
+      .css("display", "block")
+      .text("Por favor, escriba un comentario.");
+    return false;
   } else {
-      comment.css('border', 'none');
-      msj_comment.css('display', 'none');
+    comment.css("border", "none");
+    msj_comment.css("display", "none");
   }
 
   if ($.trim(author.val()).length === 0) {
-      author.css('border', '1px solid #A52312');
-      msj_author.css('display', 'block').text('Por favor, ingrese su nombre.');
-      return false;
+    author.css("border", "1px solid #A52312");
+    msj_author.css("display", "block").text("Por favor, ingrese su nombre.");
+    return false;
   } else {
-      author.css('border', 'none');
-      msj_author.css('display', 'none');
+    author.css("border", "none");
+    msj_author.css("display", "none");
   }
 
   if ($.trim(email.val()).length === 0 || !EmailValido(email.val())) {
-      email.css('border', '1px solid #A52312');
-      msj_email.css('display', 'block').text('Por favor, ingrese un correo electrónico válido.');
-      return false;
+    email.css("border", "1px solid #A52312");
+    msj_email
+      .css("display", "block")
+      .text("Por favor, ingrese un correo electrónico válido.");
+    return false;
   } else {
-      email.css('border', 'none');
-      msj_email.css('display', 'none');
+    email.css("border", "none");
+    msj_email.css("display", "none");
   }
 
   return true;
@@ -281,24 +299,53 @@ function EmailValido(email) {
   return emailRegex.test(email);
 }
 
-jQuery( ".changeRecipe" ).on( "change", function() {
-  let class_select_r= jQuery(this).val();
-  let clase_= '.'+class_select_r;
-  jQuery('.link-receta').css('display','none');
-  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
-  jQuery('.changeProduct option:first').prop('selected',true);
+jQuery(".changeRecipe").on("change", function () {
+  let class_select_r = jQuery(this).val();
+  let clase_ = "." + class_select_r;
+  jQuery(".link-receta").css("display", "none");
+  jQuery(".link-receta").filter(clase_).css("display", "flex");
+  jQuery(".changeProduct option:first").prop("selected", true);
 });
 
 //@ts-ignore
-jQuery( ".changeProduct" ).on( "change", function() {
-  let class_select_p= jQuery(this).val();
-  let clase_= '.'+class_select_p;
-  jQuery('.link-receta').css('display','none');
-  jQuery( ".link-receta" ).filter(clase_).css( "display", "flex" );
-  jQuery('.changeRecipe option:first').prop('selected',true);
+jQuery(".changeProduct").on("change", function () {
+  let class_select_p = jQuery(this).val();
+  let clase_ = "." + class_select_p;
+  jQuery(".link-receta").css("display", "none");
+  jQuery(".link-receta").filter(clase_).css("display", "flex");
+  jQuery(".changeRecipe option:first").prop("selected", true);
 });
 
+const btnCantidad = $('[name="btn_cantidad"]');
+const btnActualizar = $('[name="update_cart"]');
+
+btnCantidad.each(function () {
+  $(this).click(function () {
+    btnActualizar.css("display", "block");
+    btnActualizar.css("display", "flex");
+  });
+});
+
+const cartForm = $("#cart-form");
+const sub_t = $(".sub_t");
+// const total = $('#total');
+const sub_c = $(".sub_c");
+
+cartForm.submit(function (event) {
+  event.preventDefault();
+  btnActualizar.css("display", "none");
+
+  // let totalValue = 0;
+  // sub_c.each(function() {
+  //   totalValue += parseFloat($(this).text());
+  // });
+  // total.text('Total: ' + totalValue.toFixed(2));
+
+  sub_t.each(function () {
+    $(this).css("display", "none");
+  });
+});
 //@ts-ignore
-jQuery( ".carro-icon" ).on( "click", function() {
-  jQuery('.vi-wcaio-sidebar-cart-icon-wrap').click();
+jQuery(".carro-icon").on("click", function () {
+  jQuery(".vi-wcaio-sidebar-cart-icon-wrap").click();
 });
