@@ -34,14 +34,14 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
 			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
 			<div class="divider-checkout"></div>
-			<div style="display:grid; grid-gap: 20px;" class=" mb-60 ">
+			<div class="div-contact mb-60 ">
 				<p class="p-titulo_box color-beige">Contact Information</p>
-				<input type="text" placeholder="Email or mobile phone number" style="padding-left:15px;">
-				<div style="display:flex; grid-gap: 10px;">
-					<input type="checkbox" checked> <span style="color: #fff" class="p-parraf">Email me with news and offers</span>
+				<input type="text" placeholder="Email or mobile phone number">
+				<div class="div-checkbox">
+					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
-				<p class="p-parraf color-beige" style="margin-top:60px;">Express checkout</p>
-				<div style="display:flex; grid-gap: 20px; justify-content:center;">
+				<p class="p-parraf color-beige mt-60">Express checkout</p>
+				<div class="div-express">
 					<p class="ptext-simple color-beige-web">PayPal</p>
 					<p class="ptext-simple color-beige-web">AmazonPay</p>
 					<p class="ptext-simple color-beige-web">GPay</p>
@@ -64,9 +64,8 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
 
 					<!-- </div> -->
-					<div style="display: grid;
-  grid-template-columns: repeat(2, 1fr); margin-top: 10px; grid-gap: 10px;">
-						<button class="btn-trans w-100" style="border-color:#EAD2AA; color:#EAD2AA;">Return to cart</button>
+					<div class="div-btn-chk">
+						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
 						<button class="btn-beige w-100">Pay</button>
 					</div>
 				</div>

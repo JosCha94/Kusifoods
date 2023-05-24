@@ -36,3 +36,39 @@
   width: 100%;
 }
 
+.custom-form-wrapper .row{
+  margin-top: 20px;
+}
+
+.div-btn-chk{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); margin-top: 40px; grid-gap: 10px;
+}
+
+
+.btn-rtnCart-chk{
+  border-color:#EAD2AA; color:#EAD2AA;
+}
+
+.pl-15{
+  padding-left:15px;
+}
+.div-checkbox{
+  display:flex; grid-gap: 10px;
+}
+
+.mt-60{
+  margin-top:60px;
+}
+
+.div-contact{
+  display:grid; grid-gap: 20px;
+}
+
+.div-express{
+  display:flex; grid-gap: 20px; justify-content:center;
+}
+
+#billing_address_1{
+  margin-top: 20px;
+}

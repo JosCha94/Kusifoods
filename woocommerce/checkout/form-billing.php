@@ -69,24 +69,37 @@ echo '</div>';
 // Segunda fila
 echo '<div class="row">';
 echo '<div class="column">';
-woocommerce_form_field('billing_first_name', $fields['billing_first_name'], $checkout->get_value('billing_first_name'));
+$field = $fields['billing_first_name'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_first_name', $field, $checkout->get_value('billing_first_name'));
 echo '</div>';
 echo '<div class="column">';
-woocommerce_form_field('billing_last_name', $fields['billing_last_name'], $checkout->get_value('billing_last_name'));
+$field = $fields['billing_last_name'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_last_name', $field, $checkout->get_value('billing_last_name'));
 echo '</div>';
 echo '</div>';
+
 
 // Tercera fila
 echo '<div class="row">';
 echo '<div class="column">';
-woocommerce_form_field('billing_address_1', $fields['billing_address_1'], $checkout->get_value('billing_address_1'));
+$field = $fields['billing_address_1'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_address_1', $field, $checkout->get_value('billing_address_1'));
 echo '</div>';
 echo '</div>';
 
-// Cuarta fila (opcional)
+// Cuarta fila
 echo '<div class="row">';
 echo '<div class="column">';
-woocommerce_form_field('billing_address_2', $fields['billing_address_2'], $checkout->get_value('billing_address_2'));
+$field = $fields['billing_address_2'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_address_2', $fields, $checkout->get_value('billing_address_2'));
 echo '</div>';
 echo '</div>';
 
@@ -94,28 +107,33 @@ echo '</div>';
 echo '<div class="row" style="display: grid;
 grid-template-columns: repeat(3, 1fr);">';
 echo '<div class="column">';
-woocommerce_form_field('billing_city', $fields['billing_city'], $checkout->get_value('billing_city'));
+$field = $fields['billing_city'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_city', $fields, $checkout->get_value('billing_city'));
 echo '</div>';
 echo '<div class="column">';
-woocommerce_form_field('billing_state', $fields['billing_state'], $checkout->get_value('billing_state'));
+$field = $fields['billing_state'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_state', $fields, $checkout->get_value('billing_state'));
 echo '</div>';
 echo '<div class="column">';
-woocommerce_form_field('billing_postcode', $fields['billing_postcode'], $checkout->get_value('billing_postcode'));
+$field = $fields['billing_postcode'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_postcode', $fields, $checkout->get_value('billing_postcode'));
 echo '</div>';
 echo '</div>';
 
 
-// echo '<div class="row">';
-// echo '<div class="column">';
-// woocommerce_form_field('billing_phone', $fields['billing_phone'], $checkout->get_value('billing_phone'));
-// echo '</div>';
-// echo '</div>';
+// Sexta fila
 
 echo '<div class="row">';
 echo '<div class="column">';
 $field = $fields['billing_phone'];
-$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
-$field['label'] = false; // Eliminar el label
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
 woocommerce_form_field('billing_phone', $field, $checkout->get_value('billing_phone'));
 echo '</div>';
 echo '</div>';
