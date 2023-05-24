@@ -21,32 +21,108 @@ defined('ABSPATH') || exit;
 ?>
 <div class="woocommerce-billing-fields">
 
-		<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
+	<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
 
-			<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
+		<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
 
 
-		<?php else : ?>
+	<?php else : ?>
 
-			<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
-		<?php endif; ?>
+		<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
+	<?php endif; ?>
 
 
 	<?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>
 
-	<div class="woocommerce-billing-fields__field-wrapper">
+	<!-- <div class="woocommerce-billing-fields__field-wrapper">
 		<div id="form-checkout">
-		<p class="p-titulo_box color-beige">Shipping addres</p>
-		<?php
-		$fields = $checkout->get_checkout_fields('billing');
+			<p class="p-titulo_box color-beige">Shipping addres</p>
+			<?php
+			$fields = $checkout->get_checkout_fields('billing');
 
-		foreach ($fields as $key => $field) {
-			woocommerce_form_field($key, $field, $checkout->get_value($key));
-		}
-		?>
+			foreach ($fields as $key => $field) {
+				$field['placeholder'] = $field['label'];
+
+				woocommerce_form_field($key, $field, $checkout->get_value($key));
+			}
+			?>
 
 		</div>
-	</div>
+	</div> -->
+	<?php
+// $fields = $checkout->get_checkout_fields('billing');
+
+$fields = $checkout->get_checkout_fields('billing');
+
+echo '<div class="custom-form-wrapper">';
+echo'<p class="p-titulo_box color-beige">Shipping addres</p>';
+// Primera fila
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_country'];
+$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
+$field['label'] = false; // Eliminar el label
+woocommerce_form_field('billing_country', $field, $checkout->get_value('billing_country'));
+echo '</div>';
+echo '</div>';
+
+// Segunda fila
+echo '<div class="row">';
+echo '<div class="column">';
+woocommerce_form_field('billing_first_name', $fields['billing_first_name'], $checkout->get_value('billing_first_name'));
+echo '</div>';
+echo '<div class="column">';
+woocommerce_form_field('billing_last_name', $fields['billing_last_name'], $checkout->get_value('billing_last_name'));
+echo '</div>';
+echo '</div>';
+
+// Tercera fila
+echo '<div class="row">';
+echo '<div class="column">';
+woocommerce_form_field('billing_address_1', $fields['billing_address_1'], $checkout->get_value('billing_address_1'));
+echo '</div>';
+echo '</div>';
+
+// Cuarta fila (opcional)
+echo '<div class="row">';
+echo '<div class="column">';
+woocommerce_form_field('billing_address_2', $fields['billing_address_2'], $checkout->get_value('billing_address_2'));
+echo '</div>';
+echo '</div>';
+
+// Quinta fila
+echo '<div class="row" style="display: grid;
+grid-template-columns: repeat(3, 1fr);">';
+echo '<div class="column">';
+woocommerce_form_field('billing_city', $fields['billing_city'], $checkout->get_value('billing_city'));
+echo '</div>';
+echo '<div class="column">';
+woocommerce_form_field('billing_state', $fields['billing_state'], $checkout->get_value('billing_state'));
+echo '</div>';
+echo '<div class="column">';
+woocommerce_form_field('billing_postcode', $fields['billing_postcode'], $checkout->get_value('billing_postcode'));
+echo '</div>';
+echo '</div>';
+
+
+// echo '<div class="row">';
+// echo '<div class="column">';
+// woocommerce_form_field('billing_phone', $fields['billing_phone'], $checkout->get_value('billing_phone'));
+// echo '</div>';
+// echo '</div>';
+
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_phone'];
+$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
+$field['label'] = false; // Eliminar el label
+woocommerce_form_field('billing_phone', $field, $checkout->get_value('billing_phone'));
+echo '</div>';
+echo '</div>';
+
+echo '</div>';
+
+?>
 </div>
 
 
