@@ -158,11 +158,11 @@
 
 // STARS MODAL
 
-label {
+.star-rating label {
   color: grey;
 }
 
-input[type="radio"] {
+.star-rating input[type="radio"] {
   display: none;
 }
 
@@ -174,7 +174,7 @@ input[type="radio"] {
   color: #262323;
 }
 
-input[type="radio"]:checked ~ label {
+.star-rating input[type="radio"]:checked ~ label {
   color: #262323;
 }
 
@@ -183,14 +183,6 @@ input[type="radio"]:checked ~ label {
   unicode-bidi: bidi-override;
 }
 
-.star-rating label:hover,
-.star-rating label:hover ~ label {
-  color: #262323;
-}
-
-input[type="radio"]:checked ~ label {
-  color: #262323;
-}
 
 .star-rating label {
   font-size: calc(100vw*(24/var(--width_base)));

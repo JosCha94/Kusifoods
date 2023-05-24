@@ -24,9 +24,6 @@
   border: 1px solid #faf5e5;
 }
 
-//   #form-checkout p{
-// margin-bottom: 20px !important;
-//   }
 
 .form-row label {
   display: none;
@@ -37,7 +34,7 @@
 }
 
 .custom-form-wrapper .row{
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .div-btn-chk{
@@ -47,7 +44,13 @@
 
 
 .btn-rtnCart-chk{
-  border-color:#EAD2AA; color:#EAD2AA;
+  border-color: var(--color-beige-web);
+  color:var(--color-beige);
+  background:#262323;
+}
+
+.btn-pay-chk{
+  border-color: var(--color-beige-web);
 }
 
 .pl-15{
@@ -70,5 +73,76 @@
 }
 
 #billing_address_1{
-  margin-top: 20px;
+  margin-top: 10px;
+}
+
+.div-express input[type="radio"] {
+  display: none;
+}
+
+.pir {
+  color: var(--color-beige);
+  cursor: pointer;
+}
+
+.div-express label:hover {
+  color: var(--color-yellow);
+}
+
+.div-express input[type="radio"]:checked + label {
+  color: var(--color-yellow);
+}
+
+
+#name .column input{
+  width:calc(100vw*(310/var(--width_base)));
+  height: calc(100vw*(40/var(--width_base)));
+
+  font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+}
+
+.addressphone .column input{
+  width:calc(100vw*(630/var(--width_base)));
+  height: calc(100vw*(40/var(--width_base)));
+
+  font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+}
+
+.div-city{
+  display: grid;
+grid-template-columns: repeat(3, 1fr);
+}
+
+.div-city .column input{
+  width:calc(100vw*(222/var(--width_base)));
+  height: calc(100vw*(40/var(--width_base)));
+  
+  font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+}
+
+
+#ipt-mailphone{
+  height: calc(100vw*(40/var(--width_base)));
+}
+
+.select2-results__options li, .select2-selection{
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-size: calc(100vw*(15/var(--width_base)));
+  line-height: calc(100vw*(25/var(--width_base)));
+
+  text-align: center;
 }
