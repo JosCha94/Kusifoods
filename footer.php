@@ -37,12 +37,12 @@ $telefonos = get_field("telefonos", 5);
                     <p class="p-dir mrg-b-10 mov-mrg-b-0">To get in touch, visit our contact page or call</p>
                     <div class="mov-mrg-b-35">
                         <?php
-                        $counter = 1;
-                        if (have_rows('telefonos')) :
-                            while (have_rows('telefonos')) : the_row();
-                            var_dump(the_row());
-                                $sub_value = get_sub_field('telefono');
-                                if ($counter == 1) {
+                            $counter = 1;
+                            if (have_rows('telefonos')) :
+                                while (have_rows('telefonos')) : the_row();
+                                   // var_dump(the_row());
+                                    $sub_value = get_sub_field('telefono');
+                                    if ($counter == 1) {
                         ?>
                                     <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?> - </a>
                                 <?php
