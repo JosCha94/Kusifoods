@@ -133,6 +133,8 @@ grid-template-columns: repeat(3, 1fr);
 }
 
 
+
+
 #ipt-mailphone{
   height: calc(100vw*(40/var(--width_base)));
 }
@@ -145,4 +147,11 @@ grid-template-columns: repeat(3, 1fr);
   line-height: calc(100vw*(25/var(--width_base)));
 
   text-align: center;
+}
+
+.selection .select2-selection{
+  height: calc(100vw*(40/var(--width_base)));
+  display: flex;
+  justify-content:center;
+  align-items:center;
 }
