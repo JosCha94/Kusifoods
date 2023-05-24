@@ -118,6 +118,9 @@
 .card-step{
     display: flex !important;
 }
+.slider-steps .slick-arrow{
+    top: 100%;
+}
 .slider-steps .slick-arrow svg path {
     fill: var(--color-negro) !important;
 }
