@@ -92,9 +92,11 @@
     display: block;
     margin: auto !important;
     box-shadow: none;
+    margin-bottom: calc(100vw * (35 / var(--width_base))) !important;
 }
 
 .best-sellers .woocommerce ul li h2 {
+    padding: 0 !important;
     font-family: "Inter";
     font-style: normal;
     font-weight: 300;
@@ -511,6 +513,10 @@
     width: calc(100vw * (254 / var(--width_base))) !important;
 }
 
+.card-maket a{
+    text-align: center;
+}
+
 .center-title-price h2 {
     order: 1;
 }
@@ -560,4 +566,7 @@
     width: calc(100vw * (178 / var(--width_base)));
     height: calc(100vw * (40 / var(--width_base)));
     padding: 0px !important;
+}
+.slider-productos .slick-arrow{
+    top: 35% !important;
 }
