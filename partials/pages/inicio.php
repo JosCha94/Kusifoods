@@ -82,7 +82,7 @@ $slider_vertical = get_field('slider_vertical');
                 <h2 class="color-beige w-846 mrg-b-40 mov-w-100 mov-mrg-b-57"><?= $titulo_story; ?></h2>
             <?php endif; ?>
             <?php if ($descripcion_story) : ?>
-                <p class="p-parraf color-beige w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
+                <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
                 <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
@@ -171,8 +171,3 @@ $slider_vertical = get_field('slider_vertical');
         </div>
     </div>
 </section>
-<?php
-//echo do_shortcode('[woocommerce_cart]');
-//echo do_shortcode('[featured_products]');
-?>
-

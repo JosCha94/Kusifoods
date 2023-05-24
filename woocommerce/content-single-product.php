@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
 <?php
 
 /**
@@ -586,4 +585,3 @@ $color = get_field("color_principal", $id);
 	</div>
 </section>
 <?php do_action('woocommerce_after_single_product'); ?>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>

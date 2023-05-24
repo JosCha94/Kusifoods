@@ -4,6 +4,8 @@ import "slick-carousel";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./style.scss";
+import "jquery-modal/jquery.modal.min.css";
+import "jquery-modal/jquery.modal.min.js";
 //@ts-ignore
 
 $(".main-banner").not(".img-banner-other").slick({
@@ -298,7 +300,7 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
-
+//@ts-ignore
 jQuery(".changeRecipe").on("change", function () {
   let class_select_r = jQuery(this).val();
   let clase_ = "." + class_select_r;
