@@ -5,6 +5,7 @@ wp_footer();
 $link_instagram = get_field("link_instagram", 5);
 $link_facebook = get_field("link_facebook", 5);
 $link_whatsapp = get_field("link_whatsapp", 5);
+$link_direccion = get_field("link_direccion", 5);
 $direccion = get_field("direccion", 5);
 $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
@@ -24,7 +25,7 @@ $telefonos = get_field("telefonos", 5);
                 <a class="p-redes" target="_blank" href="<?= $link_instagram; ?>">Instagram</a>
             <?php endif; ?>
             <?php if ($link_facebook) : ?>
-                <a class="p-redes" target="_blank" href="<?= $link_facebook; ?>">Facebook</a>
+                <a class="p-redes" target="_blank" href="<?= $link_facebook; ?>">TikTok</a>
             <?php endif; ?>
             <?php if ($link_whatsapp) : ?>
                 <a class="p-redes" target="_blank" href="<?= $link_whatsapp; ?>">Whatsapp</a>
@@ -39,6 +40,7 @@ $telefonos = get_field("telefonos", 5);
                         $counter = 1;
                         if (have_rows('telefonos')) :
                             while (have_rows('telefonos')) : the_row();
+                            var_dump(the_row());
                                 $sub_value = get_sub_field('telefono');
                                 if ($counter == 1) {
                         ?>
@@ -57,8 +59,8 @@ $telefonos = get_field("telefonos", 5);
                 </div>
                 <div class="mov-mrg-b-40">
                     <?php if ($direccion) : ?>
-                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Adresse</p>
-                        <a class="p-dir p-dir-bold" href=""><?= $direccion; ?></a>
+                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Adress</p>
+                        <a target="_blank" class="p-dir p-dir-bold" href="<?= $link_direccion; ?>"><?= $direccion; ?></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -66,7 +68,7 @@ $telefonos = get_field("telefonos", 5);
                 <div class="mov-mrg-b-49">
                     <?php if ($email) : ?>
                         <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
-                        <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>">kusifoods@contact.com</a>
+                        <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
                     <?php endif; ?>
                 </div>
                 <p class="p-parraf color-beige-web">Copyright © 2023 - Kusi Foods. All rights reserved. </p>

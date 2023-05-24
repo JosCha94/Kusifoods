@@ -159,16 +159,17 @@ $slider_vertical = get_field('slider_vertical');
                 <?php
                 $item_image = $item["logo"];
                 $item_direccion = $item["direccion"];
-                $item_image_url = $item_image ? $item_image["url"] : null;
+                $item_image_url = $item_image ? $item["url"] : null;
                 ?>
                 <?php if ($item_image) : ?>
                 <div class="card-maket">
-                    <img src="<?php echo $item_image['url']?>" alt="">
-                    <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
+                    <a <?= $item_image_url? 'href="' . $item_image_url . '"' : '' ?>  target="_blank" rel="noopener noreferrer">
+                        <img src="<?php echo $item_image['url']?>" alt="">
+                        <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
+                    </a>
                 </div>
                 <?php endif; ?>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
-
