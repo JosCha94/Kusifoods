@@ -40,7 +40,7 @@
 }
 */
 .vi-wcaio-sidebar-cart-products .vi-wcaio-sidebar-cart-pd-img-wrap img {
-    width: calc(100vw*(90/var(--width_base)));
+    width: calc(100vw*(90/var(--width_base))) !important;
     height: auto;
     max-height: initial !important;
     max-width: 100%;
