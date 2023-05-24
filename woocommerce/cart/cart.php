@@ -293,13 +293,12 @@ do_action('woocommerce_before_cart'); ?>
 			<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
 			<input type="hidden" name="_wp_http_referer" value="">
 		</div>
+		<div class="div_kep-chk coupon">
+			<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="Gift card or discount code">
+			<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply">Apply</button>
+		</div>
 	</form>
-	<div class="div_kep-chk coupon">
 
-		<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="Gift card or discount code">
-		<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply">Apply</button>
-
-	</div>
 	<div id="divTotal-Subt" class="mb-60">
 
 		<div>

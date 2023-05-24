@@ -20,37 +20,127 @@
 defined('ABSPATH') || exit;
 ?>
 <div class="woocommerce-billing-fields">
-	<div style="display:flex; justify-content:center;">
-		<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
 
-			<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
+	<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
+
+		<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
 
 
-		<?php else : ?>
+	<?php else : ?>
 
-			<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
-			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
-		<?php endif; ?>
-	</div>
-	<div class="divider-checkout"></div>
+		<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
+	<?php endif; ?>
+
 
 	<?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>
 
-	<div class="woocommerce-billing-fields__field-wrapper">
+	<!-- <div class="woocommerce-billing-fields__field-wrapper">
 		<div id="form-checkout">
-		<p class="p-titulo_box color-beige">Shipping addres</p>
-		<?php
-		$fields = $checkout->get_checkout_fields('billing');
+			<p class="p-titulo_box color-beige">Shipping addres</p>
+			<?php
+			$fields = $checkout->get_checkout_fields('billing');
 
-		foreach ($fields as $key => $field) {
-			woocommerce_form_field($key, $field, $checkout->get_value($key));
-		}
-		?>
+			foreach ($fields as $key => $field) {
+				$field['placeholder'] = $field['label'];
 
-
+				woocommerce_form_field($key, $field, $checkout->get_value($key));
+			}
+			?>
 
 		</div>
-	</div>
+	</div> -->
+	<?php
+// $fields = $checkout->get_checkout_fields('billing');
+
+$fields = $checkout->get_checkout_fields('billing');
+
+echo '<div class="custom-form-wrapper">';
+echo'<p class="p-titulo_box color-beige">Shipping addres</p>';
+// Primera fila
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_country'];
+$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
+$field['label'] = false; // Eliminar el label
+woocommerce_form_field('billing_country', $field, $checkout->get_value('billing_country'));
+echo '</div>';
+echo '</div>';
+
+// Segunda fila
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_first_name'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_first_name', $field, $checkout->get_value('billing_first_name'));
+echo '</div>';
+echo '<div class="column">';
+$field = $fields['billing_last_name'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_last_name', $field, $checkout->get_value('billing_last_name'));
+echo '</div>';
+echo '</div>';
+
+
+// Tercera fila
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_address_1'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_address_1', $field, $checkout->get_value('billing_address_1'));
+echo '</div>';
+echo '</div>';
+
+// Cuarta fila
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_address_2'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_address_2', $fields, $checkout->get_value('billing_address_2'));
+echo '</div>';
+echo '</div>';
+
+// Quinta fila
+echo '<div class="row" style="display: grid;
+grid-template-columns: repeat(3, 1fr);">';
+echo '<div class="column">';
+$field = $fields['billing_city'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_city', $fields, $checkout->get_value('billing_city'));
+echo '</div>';
+echo '<div class="column">';
+$field = $fields['billing_state'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_state', $fields, $checkout->get_value('billing_state'));
+echo '</div>';
+echo '<div class="column">';
+$field = $fields['billing_postcode'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_postcode', $fields, $checkout->get_value('billing_postcode'));
+echo '</div>';
+echo '</div>';
+
+
+// Sexta fila
+
+echo '<div class="row">';
+echo '<div class="column">';
+$field = $fields['billing_phone'];
+$field['placeholder'] = $field['label']; 
+$field['label'] = false; 
+woocommerce_form_field('billing_phone', $field, $checkout->get_value('billing_phone'));
+echo '</div>';
+echo '</div>';
+
+echo '</div>';
+
+?>
 </div>
 
 
