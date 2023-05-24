@@ -300,7 +300,7 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
-
+//@ts-ignore
 jQuery(".changeRecipe").on("change", function () {
   let class_select_r = jQuery(this).val();
   let clase_ = "." + class_select_r;
