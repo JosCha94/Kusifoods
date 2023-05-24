@@ -21,7 +21,7 @@
   }
   
   .div_inside-modalCart {
-    width: 100%;
+    width: calc(100vw * (857 / var(--width_base))) !important;
     // padding:10px;
     display: flex;
     flex-direction: column;
@@ -94,15 +94,17 @@
   }
   
   .btn_cantidad {
-    background: transparent;
+    background: transparent !important;;
     border: none;
-    color: black;
   }
   
   .btn_cantidad:hover {
-    background: transparent;
+    background: transparent !important;;
   }
   
+  .btn_cantidad:active {
+    background: transparent !important;
+  }
   
   
   .ipt_cantidad {
@@ -113,7 +115,7 @@
   }
 
   .div_cantidad_dad {
-    width: calc(100vw * (380 / var(--width_base))) !important;
+    width: calc(100vw * (359 / var(--width_base))) !important;
     display: flex;
     // justify-content: space-between;
     margin-bottom: 15px;
@@ -124,7 +126,7 @@
   }
 
   .div_cantidad_child {
-    width: calc(100vw * (190 / var(--width_base))) !important;
+    width: calc(100vw * (179.5 / var(--width_base))) !important;
   
     display: flex;
             align-items: center;
@@ -133,7 +135,7 @@
   }
   
   .div_cantidad_child2 {
-    width: calc(100vw * (190 / var(--width_base))) !important;
+    width: calc(100vw * (179.5 / var(--width_base))) !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
