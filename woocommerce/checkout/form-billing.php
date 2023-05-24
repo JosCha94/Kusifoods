@@ -67,7 +67,7 @@ echo '</div>';
 echo '</div>';
 
 // Segunda fila
-echo '<div class="row">';
+echo '<div class="row" id="name">';
 echo '<div class="column">';
 $field = $fields['billing_first_name'];
 $field['placeholder'] = $field['label']; 
@@ -84,7 +84,7 @@ echo '</div>';
 
 
 // Tercera fila
-echo '<div class="row">';
+echo '<div class="row addressphone">';
 echo '<div class="column">';
 $field = $fields['billing_address_1'];
 $field['placeholder'] = $field['label']; 
@@ -94,7 +94,7 @@ echo '</div>';
 echo '</div>';
 
 // Cuarta fila
-echo '<div class="row">';
+echo '<div class="row addressphone">';
 echo '<div class="column">';
 $field = $fields['billing_address_2'];
 $field['placeholder'] = $field['label']; 
@@ -104,8 +104,7 @@ echo '</div>';
 echo '</div>';
 
 // Quinta fila
-echo '<div class="row" style="display: grid;
-grid-template-columns: repeat(3, 1fr);">';
+echo '<div class="row div-city">';
 echo '<div class="column">';
 $field = $fields['billing_city'];
 $field['placeholder'] = $field['label']; 
@@ -129,7 +128,7 @@ echo '</div>';
 
 // Sexta fila
 
-echo '<div class="row">';
+echo '<div class="row addressphone">';
 echo '<div class="column">';
 $field = $fields['billing_phone'];
 $field['placeholder'] = $field['label']; 

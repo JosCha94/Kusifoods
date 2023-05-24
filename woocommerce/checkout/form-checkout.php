@@ -36,16 +36,20 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 			<div class="divider-checkout"></div>
 			<div class="div-contact mb-60 ">
 				<p class="p-titulo_box color-beige">Contact Information</p>
-				<input type="text" placeholder="Email or mobile phone number">
+				<input type="text" id="ipt-mailphone" class="p-parraf" placeholder="Email or mobile phone number">
 				<div class="div-checkbox">
 					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
 				<p class="p-parraf color-beige mt-60">Express checkout</p>
 				<div class="div-express">
-					<p class="ptext-simple color-beige-web">PayPal</p>
+					<input type="radio" name="opcion" id="4" value="PayPal"><label for="4" class="ptext-simple color-beige-web pir">PayPal</label>
+					<input type="radio" name="opcion" id="3" value="AmazonPay"><label for="3" class="ptext-simple color-beige-web pir">AmazonPay</label>
+					<input type="radio" name="opcion" id="2" value="GPay"><label for="2" class="ptext-simple color-beige-web pir">GPay</label>
+					<input type="radio" name="opcion" id="1" value="ApplePay"><label for="1" class="ptext-simple color-beige-web pir">ApplePay</label>
+					<!-- <p class="ptext-simple color-beige-web">PayPal</p>
 					<p class="ptext-simple color-beige-web">AmazonPay</p>
 					<p class="ptext-simple color-beige-web">GPay</p>
-					<p class="ptext-simple color-beige-web">ApplePay</p>
+					<p class="ptext-simple color-beige-web">ApplePay</p> -->
 				</div>
 
 			</div>
@@ -66,7 +70,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<!-- </div> -->
 					<div class="div-btn-chk">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button class="btn-beige w-100">Pay</button>
+						<button class="btn-beige w-100 btn-pay-chk">Pay</button>
 					</div>
 				</div>
 
