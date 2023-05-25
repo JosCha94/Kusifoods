@@ -25,7 +25,7 @@ global $product;
  *
  * @hooked woocommerce_output_all_notices - 10
  */
-do_action('woocommerce_before_single_product');
+// do_action('woocommerce_before_single_product');  // MUESTRA ALERT Q SE AÑADIO PRODUCTO AL CARRITO
 
 if (post_password_required()) {
 	echo get_the_password_form(); // WPCS: XSS ok.
