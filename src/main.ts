@@ -158,8 +158,11 @@ $(".slider-steps").slick({
 });
 //@ts-ignore
 jQuery(document).ready(function () {
-  if ( window.location.href.indexOf("/checkout/") > -1 ||
-  window.location.href.indexOf("/contact") > -1 ) {
+  if ( window.location.href.indexOf("/products/") > -1 ||
+  window.location.href.indexOf("/recipes/") > -1 ||
+  window.location.href.indexOf("/legales/") > -1 ||
+  window.location.href.indexOf("/checkout/") > -1 
+  ) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
@@ -179,8 +182,7 @@ function scrollFunction(urlActual) {
       window.location.href.indexOf("/products/") > -1 ||
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1 ||
-      window.location.href.indexOf("/contact") > -1 
+      window.location.href.indexOf("/checkout/") > -1 
     ) {
     } else {
       $(".navbar").removeClass("scrolled");
