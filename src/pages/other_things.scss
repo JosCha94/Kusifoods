@@ -12,4 +12,9 @@
     height: calc(100vw * (48 / var(--width_base)));
 }
 
+// SIDEBAR Y SEARCH FORM
+.entry-content, .inside-right-sidebar{
+    display: none;
+}
+
 
