@@ -357,3 +357,109 @@ cartForm.submit(function (event) {
 jQuery(".carro-icon").on("click", function () {
   jQuery(".vi-wcaio-sidebar-cart-icon-wrap").click();
 });
+
+jQuery(document).ready(function () {
+  let city = $("#billing_city");
+  let address = $("#billing_address_1");
+  let zip = $("#billing_postcode");
+  city.attr("placeholder", "City");
+  address.attr("placeholder", "Address");
+  zip.attr("placeholder", "Zip code");
+});
+
+jQuery(".btn-pay-chk").on("click", function () {
+  let p_errores = $("#p_errores");
+  
+  let country = $("#billing_country");
+  let f_name = $("#billing_first_name");
+  let l_name = $("#billing_last_name");
+  let address = $("#billing_address_1");
+  let city = $("#billing_city");
+  let state = $("#billing_state");
+  let zip = $("#billing_postcode");
+  let phone = $("#billing_phone");
+
+  let errores = [];
+
+
+  if (country.val() === "") {
+    country.css("border", "1px solid #A52312");
+    errores.push("* Please, select a state.");
+
+  } else {
+    country.css("border", "none");
+
+  }
+
+  if ($.trim(f_name.val()).length === 0) {
+    f_name.css("border", "1px solid #A52312");
+    errores.push("* Please, write a name.");
+
+  } else {
+    f_name.css("border", "none");
+
+  }
+
+  if ($.trim(l_name.val()).length === 0) {
+    l_name.css("border", "1px solid #A52312");
+    errores.push("* Please, write a last name.");
+
+  } else {
+    l_name.css("border", "none");
+
+  }
+
+  if ($.trim(address.val()).length === 0) {
+    address.css("border", "1px solid #A52312");
+    errores.push("* Please, write an address.");
+
+  } else {
+    address.css("border", "none");
+
+  }
+
+  if ($.trim(city.val()).length === 0) {
+    city.css("border", "1px solid #A52312");
+    errores.push("* Please, write a city.");
+
+  } else {
+    city.css("border", "none");
+
+  }
+
+  if ($.trim(state.val()).length === 0 || state.val() === "") {
+    state.css("border", "1px solid #A52312");
+    errores.push("* Please, select a state.");
+
+  } else {
+    state.css("border", "none");
+
+  }
+
+  if ($.trim(zip.val()).length === 0) {
+    zip.css("border", "1px solid #A52312");
+    errores.push("* Please, write a Zip Code.");
+
+  } else {
+    zip.css("border", "none");
+
+  }
+
+  if ($.trim(phone.val()).length === 0) {
+    phone.css("border", "1px solid #A52312");
+    errores.push("* Please, write a phone number.");
+
+  } else {
+    phone.css("border", "none");
+
+  }
+
+if(errores != ''){
+  jQuery("#div_errores_chk").css("display", "block");
+  p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));
+  return false;
+}else{
+   return true;
+}
+ 
+});
