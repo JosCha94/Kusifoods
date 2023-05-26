@@ -126,12 +126,11 @@
   .toggle-menu {
     &.active-svg {
       svg {
-        width: calc(100vw * (29 / var(--width_base)));;
-        height: calc(100vw * (29 / var(--width_base)));;
+        width: calc(100vw * (29 / var(--width_base)));
+        height: calc(100vw * (29 / var(--width_base)));
         .top {
           transform: rotate(45deg) translate(25%, -15%);
-    transform-origin: center top;
-
+          transform-origin: center top;
         }
         .middle {
           width: 0;
@@ -139,18 +138,14 @@
         }
         .bottom {
           transform: rotate(-45deg) translate(-25%, -50%);
-    transform-origin: center top;
+          transform-origin: center top;
         }
       }
     }
   }
 }
-/* @media screen and (max-width: 768px) {
-    .menu {
-      display: none;
-      margin-top: 80px;
-    }
 
+/*
     .menu li {
       display: block;
       text-align: center;

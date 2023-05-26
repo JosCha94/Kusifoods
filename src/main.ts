@@ -158,12 +158,17 @@ $(".slider-steps").slick({
 });
 //@ts-ignore
 jQuery(document).ready(function () {
-  if ( window.location.href.indexOf("/checkout/") > -1 ||
-  window.location.href.indexOf("/contact") > -1 ) {
+  if ( window.location.href.indexOf("/products/") > -1 ||
+  window.location.href.indexOf("/recipes/") > -1 ||
+  window.location.href.indexOf("/legales/") > -1 ||
+  window.location.href.indexOf("/checkout/") > -1 
+  ) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
+    if ($(window).width() > 768) {
     $(".icon-cart path").css("fill", "#262323");
+    }
   }
 });
 
@@ -173,14 +178,15 @@ function scrollFunction(urlActual) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
+    if ($(window).width() >= 768) {
     $(".icon-cart path").css("fill", "#262323");
+    }
   } else {
     if (
       window.location.href.indexOf("/products/") > -1 ||
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1 ||
-      window.location.href.indexOf("/contact") > -1 
+      window.location.href.indexOf("/checkout/") > -1 
     ) {
     } else {
       $(".navbar").removeClass("scrolled");
@@ -190,21 +196,21 @@ function scrollFunction(urlActual) {
     }
   }
 }
-function cambiar_menu() {
-  if (
-    window.location.href.indexOf("/products/") > -1 ||
-    window.location.href.indexOf("/recipes/") > -1 ||
-    window.location.href.indexOf("/legales/") > -1
-  ) {
-    document.querySelector(".navbar").classList.add("scrolled");
-    document.querySelectorAll(".menu li a").forEach(function (element) {
-      element.classList.add("scrolled");
-    });
-    document.querySelectorAll(".logo path").forEach(function (element) {
-      element.style.fill = "#262323";
-    });
-  }
-}
+// function cambiar_menu() {
+//   if (
+//     window.location.href.indexOf("/products/") > -1 ||
+//     window.location.href.indexOf("/recipes/") > -1 ||
+//     window.location.href.indexOf("/legales/") > -1
+//   ) {
+//     document.querySelector(".navbar").classList.add("scrolled");
+//     document.querySelectorAll(".menu li a").forEach(function (element) {
+//       element.classList.add("scrolled");
+//     });
+//     document.querySelectorAll(".logo path").forEach(function (element) {
+//       element.style.fill = "#262323";
+//     });
+//   }
+// }
 //@ts-ignore
 jQuery(document).ready(function () {
   cambiar_menu();
