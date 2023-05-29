@@ -57,27 +57,9 @@
 .toggle-menu{
   display: none;
 }
-/* @media screen and (max-width: 768px) {
-    .menu {
-      display: none;
-      margin-top: 80px;
-    }
 
-    .menu li {
-      display: block;
-      text-align: center;
-      width: 100%;
-      background-color: #333;
-    }
-
-    .btn_menu {
-      display: block;
-      margin-right: 20px;
-    }
-
-    .logo {
-      margin-left: 245px;
-      
-    }
-
-  } */
+.div_menu_inside{
+  display: flex;
+  align-items: center;
+  column-gap: 80px;
+}

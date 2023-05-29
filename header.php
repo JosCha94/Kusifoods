@@ -30,7 +30,7 @@
       </svg>
 
     </a>
-
+<div class="div_menu_inside">
     <ul class="menu">
       <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
       <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
@@ -62,6 +62,7 @@
         </svg>
       </div>
     </div>
+    </div>  
   </header>
 
   <div id="slideoutmenu">
@@ -71,7 +72,6 @@
         <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
         <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
         <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-        <li><a href="<?php echo home_url(); ?>/cart/">Carrito</a></li>
       </ul>
     </nav>
     <div class="">

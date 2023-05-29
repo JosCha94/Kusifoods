@@ -158,16 +158,17 @@ $(".slider-steps").slick({
 });
 //@ts-ignore
 jQuery(document).ready(function () {
-  if ( window.location.href.indexOf("/products/") > -1 ||
-  window.location.href.indexOf("/recipes/") > -1 ||
-  window.location.href.indexOf("/legales/") > -1 ||
-  window.location.href.indexOf("/checkout/") > -1 
+  if (
+    window.location.href.indexOf("/products/") > -1 ||
+    window.location.href.indexOf("/recipes/") > -1 ||
+    window.location.href.indexOf("/legales/") > -1 ||
+    window.location.href.indexOf("/checkout/") > -1
   ) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
     if ($(window).width() > 768) {
-    $(".icon-cart path").css("fill", "#262323");
+      $(".icon-cart path").css("fill", "#262323");
     }
   }
 });
@@ -178,15 +179,15 @@ function scrollFunction(urlActual) {
     $(".navbar").addClass("scrolled");
     $(".menu li a").addClass("scrolled");
     $(".logo path").css("fill", "#262323");
-    if ($(window).width() >= 768) {
-    $(".icon-cart path").css("fill", "#262323");
+    if ($(window).width() > 768) {
+      $(".icon-cart path").css("fill", "#262323");
     }
   } else {
     if (
       window.location.href.indexOf("/products/") > -1 ||
       window.location.href.indexOf("/recipes/") > -1 ||
       window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1 
+      window.location.href.indexOf("/checkout/") > -1
     ) {
     } else {
       $(".navbar").removeClass("scrolled");
@@ -196,21 +197,18 @@ function scrollFunction(urlActual) {
     }
   }
 }
-// function cambiar_menu() {
-//   if (
-//     window.location.href.indexOf("/products/") > -1 ||
-//     window.location.href.indexOf("/recipes/") > -1 ||
-//     window.location.href.indexOf("/legales/") > -1
-//   ) {
-//     document.querySelector(".navbar").classList.add("scrolled");
-//     document.querySelectorAll(".menu li a").forEach(function (element) {
-//       element.classList.add("scrolled");
-//     });
-//     document.querySelectorAll(".logo path").forEach(function (element) {
-//       element.style.fill = "#262323";
-//     });
-//   }
-// }
+function cambiar_menu() {
+  if (
+    window.location.href.indexOf("/products/") > -1 ||
+    window.location.href.indexOf("/recipes/") > -1 ||
+    window.location.href.indexOf("/legales/") > -1
+  ) {
+    $(".navbar").addClass("scrolled");
+    $(".menu li a").addClass("scrolled");
+    $(".logo path").css("fill", "#262323");
+  }
+}
+
 //@ts-ignore
 jQuery(document).ready(function () {
   cambiar_menu();
@@ -356,4 +354,100 @@ cartForm.submit(function (event) {
 //@ts-ignore
 jQuery(".carro-icon").on("click", function () {
   jQuery(".vi-wcaio-sidebar-cart-icon-wrap").click();
+});
+
+jQuery(document).ready(function () {
+  let city = $("#billing_city");
+  let address = $("#billing_address_1");
+  let zip = $("#billing_postcode");
+  city.attr("placeholder", "City");
+  address.attr("placeholder", "Address");
+  zip.attr("placeholder", "Zip code");
+});
+
+jQuery(".btn-pay-chk").on("click", function () {
+  let p_errores = $("#p_errores");
+
+  let country = $("#billing_country");
+  let f_name = $("#billing_first_name");
+  let l_name = $("#billing_last_name");
+  let address = $("#billing_address_1");
+  let city = $("#billing_city");
+  let state = $("#billing_state");
+  let zip = $("#billing_postcode");
+  let phone = $("#billing_phone");
+
+  let fild_state = $('#billing_state_field');
+  let fild_zip = $('#billing_postcode_field');
+
+  let errores = [];
+
+  if (country.val() === "") {
+    country.css("border", "1px solid #A52312");
+    errores.push("* Please, select a state.");
+  } else {
+    country.css("border", "none");
+  }
+
+  if ($.trim(f_name.val()).length === 0) {
+    f_name.css("border", "1px solid #A52312");
+    errores.push("* Please, write a name.");
+  } else {
+    f_name.css("border", "none");
+  }
+
+  if ($.trim(l_name.val()).length === 0) {
+    l_name.css("border", "1px solid #A52312");
+    errores.push("* Please, write a last name.");
+  } else {
+    l_name.css("border", "none");
+  }
+
+  if ($.trim(address.val()).length === 0) {
+    address.css("border", "1px solid #A52312");
+    errores.push("* Please, write an address.");
+  } else {
+    address.css("border", "none");
+  }
+
+  if ($.trim(city.val()).length === 0) {
+    city.css("border", "1px solid #A52312");
+    errores.push("* Please, write a city.");
+  } else {
+    city.css("border", "none");
+  }
+
+  if (fild_state.css("display") != "none") {
+    if ($.trim(state.val()).length === 0 || state.val() === "") {
+      state.css("border", "1px solid #A52312");
+      errores.push("* Please, select a state.");
+    } else {
+      state.css("border", "none");
+    }
+  }
+
+  if (fild_zip.css("display") != "none") {
+    if ($.trim(zip.val()).length === 0) {
+      zip.css("border", "1px solid #A52312");
+      errores.push("* Please, write a Zip Code.");
+    } else {
+      zip.css("border", "none");
+    }
+  }
+
+  if ($.trim(phone.val()).length === 0) {
+    phone.css("border", "1px solid #A52312");
+    errores.push("* Please, write a phone number.");
+  } else {
+    phone.css("border", "none");
+  }
+
+  if (errores != "") {
+    jQuery("#div_errores_chk").css("display", "block");
+    p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));
+    return false;
+  } else {
+    jQuery("#div_errores_chk").css("display", "none");
+    return true;
+  }
 });
