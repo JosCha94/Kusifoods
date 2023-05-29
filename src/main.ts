@@ -450,6 +450,7 @@ jQuery(".btn-pay-chk").on("click", function () {
     p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));
     return false;
   } else {
+    jQuery("#div_errores_chk").css("display", "none");
     return true;
   }
 });
