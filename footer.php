@@ -9,6 +9,7 @@ $link_direccion = get_field("link_direccion", 5);
 $direccion = get_field("direccion", 5);
 $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
+$tamanio= count($telefonos);
 ?>
 <footer>
     <div class="container-lg">
@@ -42,7 +43,9 @@ $telefonos = get_field("telefonos", 5);
                                 while (have_rows('telefonos')) : the_row();
                                    // var_dump(the_row());
                                     $sub_value = get_sub_field('telefono');
-                                    if ($counter == 1) {
+                                    
+                                   
+                                    if ($tamanio > 1 && $counter!=$tamanio) {
                         ?>
                                     <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?> - </a>
                                 <?php
