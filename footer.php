@@ -11,6 +11,7 @@ $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
 $tamanio= count($telefonos);
 ?>
+
 <footer>
     <div class="container-lg">
         <div class="head-footer">
@@ -21,7 +22,7 @@ $tamanio= count($telefonos);
                 <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
             </div>
         </div>
-        <div class="body-redes">
+        <div class="body-redes" >
             <?php if ($link_instagram) : ?>
                 <a class="p-redes" target="_blank" href="<?= $link_instagram; ?>">Instagram</a>
             <?php endif; ?>
@@ -36,7 +37,7 @@ $tamanio= count($telefonos);
             <div class="box-a">
                 <div>
                     <p class="p-dir mrg-b-10 mov-mrg-b-0">To get in touch, visit our contact page or call</p>
-                    <div class="mov-mrg-b-35">
+                    <div class="mov-mrg-b-35" id="tel_footer">
                         <?php
                             $counter = 1;
                             if (have_rows('telefonos')) :
