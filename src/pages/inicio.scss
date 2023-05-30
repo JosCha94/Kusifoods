@@ -62,6 +62,7 @@
 .best-sellers {
     height: calc(100vw * (900 / var(--width_base)));
     background-color: var(--color-beige-web);
+    padding-top: calc(100vw * (50 / var(--width_base)));
 }
 
 .best-sellers {
@@ -84,6 +85,7 @@
     flex-direction: column;
     margin-left: calc(100vw * (10 / var(--width_base)));
     margin-right: calc(100vw * (10 / var(--width_base)));
+    margin-bottom: 0px !important;
 }
 
 .best-sellers .woocommerce ul.products li.product a img {

@@ -222,7 +222,14 @@ jQuery(document).ready(function () {
   });
 });
 //@ts-ignore
-jQuery(".arrow-cat").on("click", function () {
+jQuery(".arrow-cat").on("mouseover", function () {
+  jQuery(".col-links-prod").css("display", "none");
+  jQuery(".col-links-prod").css("visibility", "hidden");
+  jQuery(".op-text").css("opacity", "0.25");
+  jQuery(".op-text p").css("display", "-webkit-box");
+  jQuery(".op-text p").css("-webkit-line-clamp", "3");
+  jQuery(".arrow-cat").css("display", "flex");
+
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
   jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100");

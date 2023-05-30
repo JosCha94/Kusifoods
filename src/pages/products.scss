@@ -118,7 +118,7 @@ padding-top: calc(100vw*(64/var(--width_base)));
     overflow: hidden;
     margin: auto;
     line-height: 1.4;
-    transition: all ease-in 0.3s;
+    transition: all ease-in 0.6s;
 }
 .img-listcat-1{
     position: absolute;
@@ -145,4 +145,7 @@ padding-top: calc(100vw*(64/var(--width_base)));
 }
 .w-1720{
     width: calc(100vw*(1720/var(--width_base)));
+}
+.arrow-cat{
+    cursor: pointer !important; 
 }
