@@ -68,9 +68,14 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
 
 					<!-- </div> -->
+					<div id="div_errores_chk">
+						<p class="ptext-simple red">Mistakes</p>
+					<p id="p_errores" class="p-parraf red"></p>	
+					</div>
+					
 					<div class="div-btn-chk">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button class="btn-beige w-100 btn-pay-chk">Pay</button>
+						<button type="submit" class="btn-beige w-100 btn-pay-chk">Pay</button>
 					</div>
 				</div>
 
