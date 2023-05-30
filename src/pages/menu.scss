@@ -63,3 +63,19 @@
   align-items: center;
   column-gap: 80px;
 }
+
+.circulo{
+  width: 18px;
+  height: 18px;
+  background-color: #A52312;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+
+}
+
+.d-flex{
+  display: flex;
+}

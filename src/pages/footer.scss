@@ -55,6 +55,7 @@ footer form{
     font-size: calc(100vw*(14/var(--width_base))) !important;
 }
 .body-redes{
+    width: calc(100vw*(100/var(--width_base)));
     display: flex;
     flex-direction: column;
 }
