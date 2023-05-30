@@ -229,12 +229,12 @@ jQuery(".arrow-cat").on("mouseover", function () {
   jQuery(".op-text p").css("display", "-webkit-box");
   jQuery(".op-text p").css("-webkit-line-clamp", "3");
   jQuery(".arrow-cat").css("display", "flex");
-
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
   jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100");
   jQuery(this).parent().find(".op-text p").css("cursor", "pointer");
   jQuery(this).parent().find(".op-text").css("opacity", "1");
+  jQuery(this).parent().find(".op-text p").slideDown("slow");
   jQuery(this).css("display", "none");
 });
 //@ts-ignore
