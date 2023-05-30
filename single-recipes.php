@@ -98,6 +98,7 @@ $color = get_field("color_principal_receta");
 <?php
 $lista_de_pasos = get_field('lista_de_pasos');
 $color = get_field("color_principal_receta");
+$imagen_relacionada = get_field('imagen_relacionada');
 ?>
 
 
@@ -111,7 +112,7 @@ if ($featured_posts) : ?>
 	?>
 		<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
 			<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
-				<div class="img-presentation mov-hidden" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
+				<div class="img-presentation mov-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 
 				<div class="part-presentation mov-flex-wrap">
 					<div class="w-415 mov-w-100">
@@ -160,7 +161,7 @@ endif; ?>
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro">More recipes</h2>
-			<a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
+			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
 		</div>
 		<?php
 		$id = get_the_ID();

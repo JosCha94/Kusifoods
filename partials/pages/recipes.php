@@ -68,7 +68,7 @@
             <?php endforeach; ?>
         </select>
         <select class="input-b changeProduct" type="text">
-            <option selected="selected" value="">All products</option>
+            <option selected="selected" value="all">All products</option>
             <?php
                 $args_posts = array(
                     'post_type' => 'product',

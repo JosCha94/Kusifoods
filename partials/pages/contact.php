@@ -7,8 +7,8 @@ $correo_2 = get_field('correo_2');
 $telefono = get_field('telefono');
 $link_instagram = get_field('link_instagram');
 ?>
-<section id="contact-page">
-    <img src="<?= $imagen_fondo['url'] ?>" alt="">
+<section id="contact-page" style="background: linear-gradient(0deg, rgba(2, 2, 2, 0.6), rgba(2, 2, 2, 0.70)), url('<?= $imagen_fondo['url'] ?>')">
+   <!-- <img src="<?= $imagen_fondo['url'] ?>" alt=""">-->
     <div class="titulo">
         <h2 class="color-beige"><?= $titulo ?></h2>
         <a class="btn-beige" href="<?= $link_instagram ?>" target="_blank" rel="noopener noreferrer">

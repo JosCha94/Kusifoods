@@ -118,7 +118,7 @@ padding-top: calc(100vw*(64/var(--width_base)));
     overflow: hidden;
     margin: auto;
     line-height: 1.4;
-    transition: all ease-in 0.6s;
+    transition: opacity 0.5s ease-in;
 }
 .img-listcat-1{
     position: absolute;
