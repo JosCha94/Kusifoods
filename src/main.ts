@@ -384,8 +384,8 @@ jQuery(".btn-pay-chk").on("click", function () {
   let zip = $("#billing_postcode");
   let phone = $("#billing_phone");
 
-  let fild_state = $('#billing_state_field');
-  let fild_zip = $('#billing_postcode_field');
+  let fild_state = $("#billing_state_field");
+  let fild_zip = $("#billing_postcode_field");
 
   let errores = [];
 
@@ -456,5 +456,19 @@ jQuery(".btn-pay-chk").on("click", function () {
   } else {
     jQuery("#div_errores_chk").css("display", "none");
     return true;
+  }
+});
+
+jQuery(document).ready(function () {
+  if (
+    window.location.href.indexOf("/products/") > -1 ||
+    window.location.href.indexOf("/recipes/") > -1 ||
+    window.location.href.indexOf("/legales/") > -1 ||
+    window.location.href.indexOf("/checkout/") > -1 ||
+    window.location.href.indexOf("/story/") > -1 ||
+    window.location.href.indexOf("/contacto/") > -1 ||
+    window.location.href.indexOf("/product/") > -1
+  ) {
+    jQuery("#tel_footer").css("display", "none");
   }
 });
