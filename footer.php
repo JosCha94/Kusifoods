@@ -6,6 +6,7 @@ $link_instagram = get_field("link_instagram", 5);
 $link_facebook = get_field("link_facebook", 5);
 $link_whatsapp = get_field("link_whatsapp", 5);
 $link_direccion = get_field("link_direccion", 5);
+$text_suscribite = get_field("text_suscribite", 5);
 $direccion = get_field("direccion", 5);
 $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
@@ -18,7 +19,7 @@ $tamanio= count($telefonos);
             <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food">
             <div>
                 <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20">Stay Update</p>
-                <p class="p-parraf color-beige">Subscribe for recipes, updates, and more</p>
+                <p class="p-parraf color-beige"><?= $text_suscribite; ?></p>
                 <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
             </div>
         </div>
