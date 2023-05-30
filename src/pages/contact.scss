@@ -1,11 +1,8 @@
 #contact-page{
     height: calc(100vw*(858/var(--width_base)));
-    img{
-        object-fit: cover;
-        object-position: center;
-        width: 100%;
-        filter: brightness(0.5);
-    }
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
     .titulo{
         position: absolute;
         top: calc(100vw*(253/var(--width_base)));

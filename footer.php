@@ -42,7 +42,7 @@ $tamanio= count($telefonos);
                             if (have_rows('telefonos')) :
                                 while (have_rows('telefonos')) : the_row();
                                    // var_dump(the_row());
-                                    $sub_value = get_sub_field('telefono');
+                                    $sub_value = get_sub_field("telefono");
                                     
                                    
                                     if ($tamanio > 1 && $counter!=$tamanio) {
