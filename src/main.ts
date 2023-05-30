@@ -469,6 +469,6 @@ jQuery(document).ready(function () {
     window.location.href.indexOf("/contacto/") > -1 ||
     window.location.href.indexOf("/product/") > -1
   ) {
-    jQuery("#tel_footer").css("display", "none");
+    //jQuery("#tel_footer").css("display", "none");
   }
 });

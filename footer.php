@@ -41,24 +41,21 @@ $tamanio= count($telefonos);
                     <div class="mov-mrg-b-35" id="tel_footer">
                         <?php
                             $counter = 1;
-                            if (have_rows('telefonos')) :
-                                while (have_rows('telefonos')) : the_row();
-                                   // var_dump(the_row());
+                           
+                                foreach($telefonos as $key => $telefono):
                                     $sub_value = get_sub_field("telefono");
-                                    
-                                   
+                                
                                     if ($tamanio > 1 && $counter!=$tamanio) {
                         ?>
-                                    <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?> - </a>
+                                    <a class="p-dir p-dir-bold" href=""><?= $telefono['telefono']; ?> - </a>
                                 <?php
                                 } else {
                                 ?>
-                                    <a class="p-dir p-dir-bold" href=""><?= $sub_value; ?></a>
+                                    <a class="p-dir p-dir-bold" href=""><?= $telefono['telefono']; ?></a>
                         <?php
                                 }
                                 $counter = $counter + 1;
-                            endwhile;
-                        endif;
+                            endforeach;
                         ?>
                     </div>
                 </div>
