@@ -290,6 +290,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
+    border-radius: 14px !important;
 }
 
 .card-receta {
@@ -429,14 +430,6 @@
     width: 100%;
     height: calc(100vw * (740 / var(--width_base)));
     background-color: var(--color-beige-web);
-}
-
-.img-box-receta {
-    width: calc(100vw * (415 / var(--width_base)));
-    height: calc(100vw * (415 / var(--width_base)));
-    background-position: center !important;
-    background-size: cover !important;
-    background-repeat: no-repeat !important;
 }
 
 .card-receta {
