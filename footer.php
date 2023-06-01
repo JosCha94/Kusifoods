@@ -41,7 +41,6 @@ $tamanio= count($telefonos);
                     <div class="mov-mrg-b-35" id="tel_footer">
                         <?php
                             $counter = 1;
-                           
                                 foreach($telefonos as $key => $telefono):
                                     $sub_value = get_sub_field("telefono");
                                 
