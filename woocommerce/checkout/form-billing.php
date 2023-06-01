@@ -41,7 +41,8 @@ defined( 'ABSPATH' ) || exit;
 		?>
 	</div> -->
 
-	<?php
+	<!-- FORM -->
+	<!-- <?php
 $fields = $checkout->get_checkout_fields('billing');
 
 echo '<div class="custom-form-wrapper">';
@@ -140,7 +141,8 @@ echo '</div>';
 
 echo '</div>';
 
-?>
+?> -->
+<!-- END FORM -->
 
 
 	<?php do_action( 'woocommerce_after_checkout_billing_form', $checkout ); ?>

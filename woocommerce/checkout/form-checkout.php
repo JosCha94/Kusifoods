@@ -42,12 +42,13 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
 				<p class="p-parraf color-beige mt-60">Express checkout</p>
-				<div class="div-express">
+				<!-- BTNS PARA COMPRA RAPIDA -->
+				<!-- <div class="div-express">
 					<input type="radio" name="opcion" id="4" value="PayPal"><label for="4" class="ptext-simple color-beige-web pir">PayPal</label>
 					<input type="radio" name="opcion" id="3" value="AmazonPay"><label for="3" class="ptext-simple color-beige-web pir">AmazonPay</label>
 					<input type="radio" name="opcion" id="2" value="GPay"><label for="2" class="ptext-simple color-beige-web pir">GPay</label>
 					<input type="radio" name="opcion" id="1" value="ApplePay"><label for="1" class="ptext-simple color-beige-web pir">ApplePay</label>
-				</div>
+				</div> -->
 
 			</div>
 
@@ -66,15 +67,17 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<!-- </div> -->					
 				<!-- </div> -->
 
-				<div id="div_errores_chk">
+<!-- ERRORES DEL FORM -->
+				<!-- <div id="div_errores_chk">
 						<p class="ptext-simple red">Mistakes</p>
 					<p id="p_errores" class="p-parraf red"></p>	
-					</div>
+					</div> -->
 
-					<div class="div-btn-chk" style="margin-bottom:30px">
+<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
+					<!-- <div class="div-btn-chk" style="margin-bottom:30px">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
 						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
-					</div>
+					</div> -->
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
