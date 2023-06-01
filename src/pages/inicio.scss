@@ -293,6 +293,19 @@
     border-radius: 14px !important;
 }
 
+.img-box-happy_customers {
+    width: calc(100vw * (415 / var(--width_base)));
+    height: calc(100vw * (415 / var(--width_base)));
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+
+}
+
+.ico-instagram_inBox{
+    color: #fff; position: absolute; top:88%; left:4%;
+}
+
 .card-receta {
     width: calc(100vw * (415 / var(--width_base)));
     height: calc(100vw * (567 / var(--width_base)));
