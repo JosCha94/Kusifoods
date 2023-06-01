@@ -47,10 +47,6 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<input type="radio" name="opcion" id="3" value="AmazonPay"><label for="3" class="ptext-simple color-beige-web pir">AmazonPay</label>
 					<input type="radio" name="opcion" id="2" value="GPay"><label for="2" class="ptext-simple color-beige-web pir">GPay</label>
 					<input type="radio" name="opcion" id="1" value="ApplePay"><label for="1" class="ptext-simple color-beige-web pir">ApplePay</label>
-					<!-- <p class="ptext-simple color-beige-web">PayPal</p>
-					<p class="ptext-simple color-beige-web">AmazonPay</p>
-					<p class="ptext-simple color-beige-web">GPay</p>
-					<p class="ptext-simple color-beige-web">ApplePay</p> -->
 				</div>
 
 			</div>
