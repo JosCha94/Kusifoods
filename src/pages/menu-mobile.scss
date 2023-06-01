@@ -23,6 +23,7 @@
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    margin-left:20px;
     .carro-icon {
       margin-right: calc(100vw * (25 / var(--width_base)));
     }

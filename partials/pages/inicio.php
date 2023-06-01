@@ -27,7 +27,7 @@ $slider_banner = get_field("imagenes_slider");
 
 
                 <?php if ($item_button_text) : ?>
-                    <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank">
+                    <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank" id="btn-slide-home">
                         <?= $item_button_text; ?>
                         &nbsp;
                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
