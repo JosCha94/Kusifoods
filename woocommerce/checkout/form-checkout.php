@@ -32,7 +32,8 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 <div class="div_checkout-dad">
 	<div class="div_checkout-child-1">
 		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
-			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
+
+		<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
 			<div class="divider-checkout"></div>
 			<div class="div-contact mb-60 ">
 				<p class="p-titulo_box color-beige">Contact Information</p>
@@ -54,30 +55,30 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 			</div>
 
-
 			<?php if ($checkout->get_checkout_fields()) : ?>
 
 				<?php do_action('woocommerce_checkout_before_customer_details'); ?>
 
-				<div class="col2-set" id="customer_details">
+
+				<!-- <div class="col2-set" id="customer_details"> -->
 					<!-- <div class="col-1"> -->
-					<?php do_action('woocommerce_checkout_billing'); ?>
+						<?php do_action('woocommerce_checkout_billing'); ?>
 					<!-- </div> -->
 
-					<!-- <div class="col-2" style="padding:30px 30px; background:#FAF5E5;"> -->
-					<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
+					<!-- <div class="col-2"> -->
+						<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
+					<!-- </div> -->					
+				<!-- </div> -->
 
-					<!-- </div> -->
-					<div id="div_errores_chk">
+				<div id="div_errores_chk">
 						<p class="ptext-simple red">Mistakes</p>
 					<p id="p_errores" class="p-parraf red"></p>	
 					</div>
-					
-					<div class="div-btn-chk">
+
+					<div class="div-btn-chk" style="margin-bottom:30px">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button type="submit" class="btn-beige w-100 btn-pay-chk">Pay</button>
+						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
 					</div>
-				</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
@@ -90,7 +91,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 			<?php do_action('woocommerce_checkout_before_order_review'); ?>
 
 			<div id="order_review" class="woocommerce-checkout-review-order">
-				<!-- <?php do_action('woocommerce_checkout_order_review'); ?> -->
+				<?php do_action('woocommerce_checkout_order_review'); ?>
 			</div>
 
 			<?php do_action('woocommerce_checkout_after_order_review'); ?>
