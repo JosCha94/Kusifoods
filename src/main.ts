@@ -364,13 +364,20 @@ jQuery(".carro-icon").on("click", function () {
 });
 
 jQuery(document).ready(function () {
+  let shop_table = $(".shop_table");
   let city = $("#billing_city");
   let address = $("#billing_address_1");
   let zip = $("#billing_postcode");
+
   city.attr("placeholder", "City");
   address.attr("placeholder", "Address");
   zip.attr("placeholder", "Zip code");
+
+  if (window.location.pathname.indexOf("/order-received/") > -1) {
+    shop_table.css("display", "block");
+  }
 });
+
 
 jQuery(".btn-pay-chk").on("click", function () {
   let p_errores = $("#p_errores");
@@ -383,6 +390,7 @@ jQuery(".btn-pay-chk").on("click", function () {
   let state = $("#billing_state");
   let zip = $("#billing_postcode");
   let phone = $("#billing_phone");
+  let mail = $("#billing_email");
 
   let fild_state = $("#billing_state_field");
   let fild_zip = $("#billing_postcode_field");
@@ -449,26 +457,21 @@ jQuery(".btn-pay-chk").on("click", function () {
     phone.css("border", "none");
   }
 
+  if ($.trim(mail.val()).length === 0) {
+    mail.css("border", "1px solid #A52312");
+    errores.push("* Please, write an email.");
+  } else {
+    phone.css("border", "none");
+  }
+
   if (errores != "") {
     jQuery("#div_errores_chk").css("display", "block");
+    jQuery("#payment").css("display", "none");
     p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));
     return false;
   } else {
+    jQuery("#payment").css("display", "block");
     jQuery("#div_errores_chk").css("display", "none");
     return true;
-  }
-});
-
-jQuery(document).ready(function () {
-  if (
-    window.location.href.indexOf("/products/") > -1 ||
-    window.location.href.indexOf("/recipes/") > -1 ||
-    window.location.href.indexOf("/legales/") > -1 ||
-    window.location.href.indexOf("/checkout/") > -1 ||
-    window.location.href.indexOf("/story/") > -1 ||
-    window.location.href.indexOf("/contacto/") > -1 ||
-    window.location.href.indexOf("/product/") > -1
-  ) {
-    //jQuery("#tel_footer").css("display", "none");
   }
 });
