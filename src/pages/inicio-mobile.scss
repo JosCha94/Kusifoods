@@ -251,4 +251,23 @@
     // filter: blur(5px);
 
   }
+
+  .btn-beige, .btn-trans, .btn-dark{
+    width: calc(100vw*(153/var(--width_base)));
+  }
+
+  .img-box-happy_customers{
+    width: calc(100vw * 153.79 / var(--width_base));
+    height: calc(100vw * 153.79 / var(--width_base));
+margin-bottom: 15px;
+  }
+
+  .ico-instagram_inBox{
+    top: 84%;
+  }
+
+  .ico-instagram_inBox svg{
+    width:20px;
+    height: 20px;  
+  }
 }

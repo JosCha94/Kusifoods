@@ -316,6 +316,11 @@
     justify-content: space-between;
 }
 
+.container-happyCustomers {
+    display: flex;
+    justify-content: space-between;
+}
+
 .mrg-top-18 {
     margin-top: calc(100vw * (18 / var(--width_base)));
 }
