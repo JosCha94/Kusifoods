@@ -90,6 +90,7 @@ $texto_color_5 = get_field("texto_color_5");
         wp_reset_postdata();
         ?>
     </div>
+
     <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 </section>
 <?php
@@ -142,6 +143,6 @@ $texto_movil = get_field("texto_movil");
                 </a>
             <?php endforeach; ?>
         </div>
-        <a class="btn-dark pdt-btn desk-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
     </div>
 </section>
