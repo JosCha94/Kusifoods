@@ -42,7 +42,7 @@ defined( 'ABSPATH' ) || exit;
 	</div> -->
 
 	<!-- FORM -->
-	<!-- <?php
+	<?php
 $fields = $checkout->get_checkout_fields('billing');
 
 echo '<div class="custom-form-wrapper">';
@@ -141,7 +141,7 @@ echo '</div>';
 
 echo '</div>';
 
-?> -->
+?> 
 <!-- END FORM -->
 
 
