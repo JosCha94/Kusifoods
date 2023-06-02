@@ -9,7 +9,7 @@
     }
 
     .h1-other {
-        font-size: calc(100vw * 26 / var(--width_base));
+        font-size: calc(100vw * 29 / var(--width_base));
         line-height: calc(100vw * 36 / var(--width_base));
         letter-spacing: 7px;
         margin-bottom: 0;
@@ -154,6 +154,13 @@
         &:last-child{
             margin-right: 0;
         }
+    }
+
+    .card-more-products{
+        padding-top: 30px;
+    }
+    .card-more-products .img-more-products{
+        width: calc(100vw * 135 / var(--width_base));
     }
 }
 
