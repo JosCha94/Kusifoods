@@ -68,16 +68,16 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<!-- </div> -->
 
 <!-- ERRORES DEL FORM -->
-				<!-- <div id="div_errores_chk">
+				<div id="div_errores_chk">
 						<p class="ptext-simple red">Mistakes</p>
 					<p id="p_errores" class="p-parraf red"></p>	
-					</div> -->
+					</div>
 
 <!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
-					<!-- <div class="div-btn-chk" style="margin-bottom:30px">
+					<div class="div-btn-chk" style="margin-bottom:30px">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
-					</div> -->
+						<button type="submit" class="btn-beige w-100 btn-pay-chk">Pay</button>
+					</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
