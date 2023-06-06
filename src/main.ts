@@ -550,12 +550,12 @@ jQuery(".add_to_cart_button").on("click", function(){
 })
 
 jQuery(document).ready(function () {
-if((window.location.pathname.indexOf("/cart/") > -1)){
-  jQuery(".div_inside-modalCar").css("background", "#FAF5E5")
-  jQuery(".div_inside-modalCar").css("width", "calc(100vw * (857 / var(--width_base)))")
-  jQuery(".div_inside-modalCar").css("padding", "10px 20px")
-  jQuery(".div_inside-modalCar").css("margin-top", "40px")
-  jQuery(".div_inside-modalCar").css("margin-left", "auto")
-  jQuery(".div_inside-modalCar").css("margin-right", "auto")
-}
-});
+  if((window.location.pathname.indexOf("/cart/") > -1)){
+    jQuery(".div_inside-modalCar").css("background", "#FAF5E5")
+    jQuery(".div_inside-modalCar").css("width", "calc(100vw * (857 / var(--width_base)))")
+    jQuery(".div_inside-modalCar").css("padding", "10px 20px")
+    jQuery(".div_inside-modalCar").css("margin-top", "40px")
+    jQuery(".div_inside-modalCar").css("margin-left", "auto")
+    jQuery(".div_inside-modalCar").css("margin-right", "auto")
+  }
+  });
