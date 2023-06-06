@@ -543,3 +543,8 @@ jQuery(".btn-pay-chk").on("click", function () {
     return true;
   }
 });
+
+jQuery(".add_to_cart_button").on("click", function(){
+  jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart");
+
+})
