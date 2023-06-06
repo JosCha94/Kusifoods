@@ -92,6 +92,7 @@ $texto_color_5 = get_field("texto_color_5");
     </div>
 
     <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+
 </section>
 <?php
 $imagen_de_fondo = get_field("imagen_de_fondo");
