@@ -87,6 +87,11 @@
         height: calc(100vw * 153 / var(--width_base));
         margin-bottom: calc(100vw * 39 / var(--width_base));
     }
+
+    .img-receta-p svg{
+        width: calc(100vw * (70 / var(--width_base))) !important;
+        height: calc(100vw * (97 / var(--width_base))) !important;
+    }
 }
 
 
