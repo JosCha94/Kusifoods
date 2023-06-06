@@ -220,7 +220,7 @@ $slider_vertical = get_field('slider_vertical');
 
             <?php endforeach; ?>
         </div>
-        <div class="desk-hidden" style="display:flex;">
+        <div class="desk-hidden mov-d-flex">
                 <a class="btn-trans w-button btn-r">Leave a comment</a>
                 <a class="btn-dark w-button" style="display:flex; align-items:center; column-gap:10px;">
                     <svg width="20" height="20" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
