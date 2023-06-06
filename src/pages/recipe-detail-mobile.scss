@@ -20,6 +20,15 @@
     .message-text .ptext-simple-3{
         font-weight: 500;
     }
+
+    .message-text img{
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: calc(100vw * 204 / var(--width_base));
+        margin-top: calc(100vw*(220/var(--width_base)));
+    }
+
     .enjoy-meals-2{
         background: var(--color-beige-web);
         padding-top: calc(100vw*(105/var(--width_base)));
@@ -47,7 +56,7 @@
         padding-bottom:  calc(100vw * 77 / var(--width_base));
     }
     .img-step{
-        width: calc(100vw*(153/var(--width_base)));
+        width: calc(100vw*(163/var(--width_base)));
         height: calc(100vw*(153/var(--width_base)));
         margin-bottom: calc(100vw*(32/var(--width_base)));
     }
