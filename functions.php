@@ -9,3 +9,4 @@ require(__DIR__ . "/core/index.php");
 WpDevKit::load_env();
 
 new WpDevKit();
+

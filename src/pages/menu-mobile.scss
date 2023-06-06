@@ -11,14 +11,15 @@
   .navbar ul {
     display: none;
   }
-  .navbar.scrolled {
+  .navbar.scrolledMB {
     background-color: #3a3430;
   }
-  .scrolled {
-    .logo path {
-      fill: #ead2aa !important;
-    }
-  }
+  // .scrolled {
+  //   .logo path {
+  //     fill: #ead2aa !important;
+  //   }
+  // }
+
   .mobile-navs {
     display: flex;
     flex-direction: row;
