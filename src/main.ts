@@ -543,3 +543,19 @@ jQuery(".btn-pay-chk").on("click", function () {
     return true;
   }
 });
+
+jQuery(".add_to_cart_button").on("click", function(){
+  jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart");
+
+})
+
+jQuery(document).ready(function () {
+  if((window.location.pathname.indexOf("/cart/") > -1)){
+    jQuery(".div_inside-modalCar").css("background", "#FAF5E5")
+    jQuery(".div_inside-modalCar").css("width", "calc(100vw * (857 / var(--width_base)))")
+    jQuery(".div_inside-modalCar").css("padding", "10px 20px")
+    jQuery(".div_inside-modalCar").css("margin-top", "40px")
+    jQuery(".div_inside-modalCar").css("margin-left", "auto")
+    jQuery(".div_inside-modalCar").css("margin-right", "auto")
+  }
+  });

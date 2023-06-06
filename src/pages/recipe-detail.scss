@@ -45,11 +45,13 @@
 .message-text{
     position: relative;
 }
+
 .message-text img{
     position: absolute;
     right: 0;
     top: 0;
 }
+
 .enjoy-meals-2{
     background: var(--color-beige-web);
     padding-top: calc(100vw*(145/var(--width_base)));
