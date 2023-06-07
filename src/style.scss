@@ -1,4 +1,7 @@
 @import "common/common.scss";
+@import 'common/mixins';
+
+@import "./pages/index";
 @import "pages/inicio.scss";
 @import "pages/footer.scss";
 @import "pages/product.scss";

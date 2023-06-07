@@ -48,23 +48,45 @@ if (post_password_required()) {
 	$color = get_field("color_principal", $id);
 	?>
 	<div class="parent-producto">
-		<div class="slider-productos-2">
-			<?php
-			$product = new WC_product($id);
-			$attachment_ids = $product->get_gallery_image_ids();
+		<?php
+		$product = new WC_product($id);
+		$attachment_ids = $product->get_gallery_image_ids();
+		$images = single_product_gallery($attachment_ids);
+		?>
 
-			foreach ($attachment_ids as $attachment_id) {
-				// Display the image URL
-				$Original_image_url = wp_get_attachment_url($attachment_id);
-			?>
-				<div class="slide-product" style="background: url(<?php echo $Original_image_url ?>)">
+		<?php if (get_data('desktop_images', $images)) : ?>
+			<div class="slider-productos-2 slider-productos-2-desktop">
+				<?php
 
-				</div>
-			<?php
-			}
-			?>
+				foreach (get_data('desktop_images', $images, []) as $attachment_id) {
+					// Display the image URL
+					$Original_image_url = wp_get_attachment_url($attachment_id);
+				?>
+					<!-- <div class="slide-product" style="background: url(<?php echo $Original_image_url ?>)"> -->
+					<picture class="slide-product">
+						<?= wp_get_attachment_image($attachment_id, 'full') ?>
+					</picture>
+				<?php
+				}
+				?>
 
-		</div>
+			</div>
+		<?php endif ?>
+
+		<?php if (get_data('mobile_images', $images)) : ?>
+			<div class="slider-productos-2 slider-productos-2-mobile">
+				<?php
+				foreach (get_data('mobile_images', $images) as $attachment_id) {
+				?>
+					<picture class="slide-product">
+						<?= wp_get_attachment_image($attachment_id, 'full') ?>
+					</picture>
+				<?php
+				}
+				?>
+
+			</div>
+		<?php endif ?>
 		<div class="summary entry-summary card-detail-product" style="background-color:<?php echo $color; ?> ">
 			<?php
 			/**
