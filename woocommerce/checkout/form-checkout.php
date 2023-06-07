@@ -41,8 +41,9 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<div class="div-checkbox">
 					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
-				<p class="p-parraf color-beige mt-60">Express checkout</p>
-				<!-- BTNS PARA COMPRA RAPIDA -->
+				
+				<!-- BTNS PARA COMPRA RAPIDA 
+				<p class="p-parraf color-beige mt-60">Express checkout</p>-->
 				<!-- <div class="div-express">
 					<input type="radio" name="opcion" id="4" value="PayPal"><label for="4" class="ptext-simple color-beige-web pir">PayPal</label>
 					<input type="radio" name="opcion" id="3" value="AmazonPay"><label for="3" class="ptext-simple color-beige-web pir">AmazonPay</label>
@@ -76,7 +77,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 <!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 					<div class="div-btn-chk" style="margin-bottom:30px">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button type="submit" class="btn-beige w-100 btn-pay-chk">Pay</button>
+						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
 					</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
