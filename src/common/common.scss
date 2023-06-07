@@ -257,20 +257,12 @@ input[type=submit]{
 .carro-icon{
     cursor: pointer;
 }
-/*
-@media (min-width: 1920px) {
-    *{
-        outline: 1px solid red;
-    }
-    :root {
-        --width_base: 2500;
-    }
-    .container-lg {
-        width: calc(100vw*(1700/var(--width_base)))  !important;
-        margin: auto;
-    }
+
+.div-404{
+    width:100vw; height:100vh; display:flex; justify-content:center; align-items:center;
+    background-color: var( --color-beige-web);
 }
-*/
+
 .parent-producto .woocommerce-product-rating{
     display: none;
 }
