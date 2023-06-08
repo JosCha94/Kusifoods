@@ -36,12 +36,12 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
     </a>
     <div class="div_menu_inside">
-      <ul class="menu">
-        <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-        <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-        <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-        <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      </ul>
+
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+      ));
+      ?>
 
       <div class="d-flex" id="carPlusNum">
         <div class="carro-icon">
@@ -82,12 +82,11 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
   <div id="slideoutmenu">
     <nav class="navigation">
-      <ul class="">
-        <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-        <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-        <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-        <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      </ul>
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+      ));
+      ?>
     </nav>
     <div class="">
       <div class="redes">
