@@ -79,11 +79,15 @@
   .slider-chefs .slick-slide > div {
     width: calc(100vw * 316 / var(--width_base)) !important;
     height: calc(100vw * 350 / var(--width_base));
+
+
+
   }
 
   .slider-chefs img {
     object-fit: cover;
     object-position: center;
+    border-radius: 10px;
   }
 
   .recipes {
@@ -280,6 +284,10 @@
   .ico-instagram_inBox svg {
     width: 20px;
     height: 20px;
+  }
+
+  .slick-track .slick-slide div{
+    border-radius: 10px !important;
   }
 
 }
