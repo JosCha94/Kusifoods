@@ -15,6 +15,28 @@
   z-index: 9;
   border-bottom: calc(100vw * (0.6 / var(--width_base))) solid #ead2aa;
 
+  &.is-open,
+  &.scrolled.is-open {
+    background-color: #3A3430;
+
+    path {
+      fill: var(--color-beige-web);
+    }
+  }
+
+  &.scrolled,
+  &.is-not-transparent:not(.is-open) {
+    background-color: var(--color-beige-web);
+
+    path {
+      fill: var(--color-negro);
+    }
+
+    .menu li a {
+      color: var(--color-negro);
+    }
+  }
+
   .div_menu_inside {
     .carro-icon {
       .icon-cart {
@@ -23,10 +45,6 @@
       }
     }
   }
-}
-
-.navbar.scrolled {
-  background-color: var(--color-beige-web);
 }
 
 .menu li a.scrolled {

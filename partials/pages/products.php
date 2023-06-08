@@ -5,7 +5,7 @@ $texto_color_3 = get_field("texto_color_3");
 $texto_color_4 = get_field("texto_color_4");
 $texto_color_5 = get_field("texto_color_5");
 ?>
-<section class="intro-products">
+<section class="intro-products is-not-navbar-transparent">
     <p class="p-titulo_box color-negro">All products</p>
     <img class="img-intro-1 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63.png" alt="">
     <img class="img-intro-2 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-2.png" alt="">
@@ -19,7 +19,7 @@ $texto_color_5 = get_field("texto_color_5");
     <a class="scroll-down" href="#lista-categorias"">
         <img src=" <?php echo home_url(); ?>/wp-content/uploads/2023/05/SCROLL.png" alt="">
     </a>
-    <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 </section>
 
 <section class="list-cat" id="lista-categorias">
@@ -91,7 +91,7 @@ $texto_color_5 = get_field("texto_color_5");
         ?>
     </div>
 
-    <img class="desk-hidden" src="<?php echo home_url();?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
+    <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 
 </section>
 <?php

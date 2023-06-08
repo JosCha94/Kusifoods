@@ -20,7 +20,6 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
 <body>
 
-  <!-- <header class="bg-green-300 text-white font-bold navbar"> -->
   <header class="navbar">
     <a href="<?php echo home_url(); ?>" style="text-decoration: none;">
       <svg class="logo" width="80" height="42" viewBox="0 0 80 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -103,4 +102,3 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       </div>
     </div>
   </div>
-</body>

@@ -8,8 +8,8 @@ $titulo = get_field("titulo");
     <?php if ($titulo) : ?>
         <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
         <a class="mov-hidden mt-3em " href="#our-chef">
-                    <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
-                </a>
+            <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+        </a>
     <?php endif; ?>
 </section>
 
