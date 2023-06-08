@@ -51,25 +51,27 @@
   font-size: calc(100vw * (15 / var(--width_base)));
   line-height: calc(100vw * (16 / var(--width_base)));
 }
-#slideoutmenu{
-  display: none;
-}
-.toggle-menu{
+
+#slideoutmenu {
   display: none;
 }
 
-.div_menu_inside{
+.toggle-menu {
+  display: none;
+}
+
+.div_menu_inside {
   display: flex;
   align-items: center;
 }
 
-#carPlusNum{
+#carPlusNum {
   margin-left: 60px;
 }
 
 
 
-.circulo{
+.circulo {
   width: 18px;
   height: 18px;
   background-color: #A52312;
@@ -81,6 +83,6 @@
 
 }
 
-.d-flex{
+.d-flex {
   display: flex;
 }
