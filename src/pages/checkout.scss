@@ -185,3 +185,8 @@ grid-template-columns: repeat(3, 1fr);
   font-weight: 700;
   border: 0;
 }
+
+.woocommerce a.remove:hover{
+  color: #A52312 !important;
+  background-color: transparent;
+}
