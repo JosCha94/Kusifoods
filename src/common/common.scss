@@ -266,3 +266,6 @@ input[type=submit]{
 .parent-producto .woocommerce-product-rating{
     display: none;
 }
+.vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-img img {
+    max-width: calc(100vw*(50/var(--width_base))) !important;
+}

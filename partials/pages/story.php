@@ -1,9 +1,10 @@
 <?php
 $imagen_de_fondo = get_field("imagen_de_fondo");
+$imagen_de_fondo_movil = get_field("imagen_de_fondo_movil");
 $titulo = get_field("titulo");
 ?>
-<section class="story-banner" style="background-image: url(<?php echo $imagen_de_fondo['url']; ?>);">
 
+<section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?= wp_get_attachment_url($imagen_de_fondo_movil) ?>)">
     <?php if ($titulo) : ?>
         <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
         <a class="mov-hidden mt-3em " href="#our-chef">
@@ -66,7 +67,7 @@ $url_link_tree = get_field("url_link_tree");
                     <p class="color-negro"><?= $parrafo; ?></p>
                 <?php endif; ?>
                 <?php if ($imagen_2) : ?>
-                <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
+                    <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
                     <p class="color-negro"><?= $parrafo_2; ?></p>

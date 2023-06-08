@@ -41,8 +41,9 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<div class="div-checkbox">
 					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
-				<p class="p-parraf color-beige mt-60">Express checkout</p>
-				<!-- BTNS PARA COMPRA RAPIDA -->
+				
+				<!-- BTNS PARA COMPRA RAPIDA 
+				<p class="p-parraf color-beige mt-60">Express checkout</p>-->
 				<!-- <div class="div-express">
 					<input type="radio" name="opcion" id="4" value="PayPal"><label for="4" class="ptext-simple color-beige-web pir">PayPal</label>
 					<input type="radio" name="opcion" id="3" value="AmazonPay"><label for="3" class="ptext-simple color-beige-web pir">AmazonPay</label>
