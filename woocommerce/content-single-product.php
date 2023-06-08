@@ -306,7 +306,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							wp_reset_postdata();
 						}
 						?>
-						<div class="comment-form-rating mrg-t-20">
+						<!-- <div class="comment-form-rating mrg-t-20">
 							<p class="stars">
 								<label for="rating" class="p-parraf"><span class="required red">*</span>&nbsp;Score</label><br />
 								<span class="star-rating">
@@ -318,11 +318,27 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								</span>
 							</p>
 						</div>
-						<p class="p-parraf red" style="display:none;" id="msj_stars"></p>
+						<p class="p-parraf red" style="display:none;" id="msj_stars"></p> -->
 					</div>
 
 					<div class="form_modal_div">
 						<div>
+							<div class="mrg-b-25 div_stars">
+								<div class="comment-form-rating">
+									<p class="stars">
+										<label for="rating" class="p-parraf" style="margin-left:-6px"><span class="required red">*</span>&nbsp;Score</label><br />
+										<span class="star-rating">
+											<input type="radio" id="radio5" name="rating" value="5" /><label for="radio5">★</label>
+											<input type="radio" id="radio4" name="rating" value="4" /><label for="radio4">★</label>
+											<input type="radio" id="radio3" name="rating" value="3" /><label for="radio3">★</label>
+											<input type="radio" id="radio2" name="rating" value="2" /><label for="radio2">★</label>
+											<input type="radio" id="radio1" name="rating" value="1" /><label for="radio1">★</label>
+										</span>
+									</p>
+									<p class="p-parraf red" style="display:none;" id="msj_stars"></p>
+								</div>
+								
+							</div>
 							<div>
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>

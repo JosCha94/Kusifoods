@@ -5,11 +5,11 @@
 }
 
 .floating-label input {
-  font-size: calc(100vw * (16/ var(--width_base)));
-  width: 100%;
-  border: none;
-  border-bottom: 1px solid #ccc;
-  transition: border-bottom-color 0.3s;
+  font-size: calc(100vw * (16/ var(--width_base))) !important;
+  width: 100% !important;
+  border: none !important;
+  // border-bottom: 1px solid #ccc !important;
+  transition: border-bottom-color 0.3s !important;
 }
 
 .floating-label textarea {
@@ -147,8 +147,8 @@
   margin-left:5px;
 }
 
-.mrg-t-20 {
-  margin-top: calc(100vw * (20 / var(--width_base)));
+.mrg-t-25 {
+  margin-top: calc(100vw * (25 / var(--width_base)));
 }
 .mrg-b-25{
   margin-bottom: calc(100vw * (25 / var(--width_base))) !important;
@@ -157,6 +157,10 @@
 // -----------------------------
 
 // STARS MODAL
+
+.div_stars{
+  display:flex; justify-content:center; text-align: center; 
+}
 
 .star-rating label {
   color: grey;

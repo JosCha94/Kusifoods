@@ -147,23 +147,6 @@ $(".slider-steps").slick({
 })
 //@ts-ignore
 
-// if ($(window).width() <= 768) {
-//   if (window.location.href.indexOf("/products/") === -1) {
-//     $(".navbar").css("background", "#262323");
-//     $(".logo path").css("fill", "#FAF5E5");
-//   }
-// }
-
-// if ($(window).width() <= 768) {
-//   if (
-//     window.location.href.indexOf("/products/") > -1
-//   ){
-//     $(".navbar").css("background","#FAF5E5");
-//     $(".logo path").css("fill", "#262323");
-//     $(".icon-cart path").css("fill", "#262323");
-//     $(".toggle-menu svg path").css("fill", "#262323");
-// }}
-
 jQuery(document).ready(function () {
   if ($(window).width() > 768) {
     if (
@@ -340,7 +323,7 @@ jQuery(".btn_send").on("click", function () {
   if (!seleccionado) {
     msj_stars
       .css("display", "block")
-      .text("Por favor, seleccione una puntuación.")
+      .text("Please select a score.")
     return false
   } else {
     radioButtons.eq(0).parent().css("border", "none")
@@ -351,7 +334,7 @@ jQuery(".btn_send").on("click", function () {
     comment.css("border", "1px solid #A52312")
     msj_comment
       .css("display", "block")
-      .text("Por favor, escriba un comentario.")
+      .text("Please write a comment.")
     return false
   } else {
     comment.css("border", "none")
@@ -360,7 +343,9 @@ jQuery(".btn_send").on("click", function () {
 
   if ($.trim(author.val()).length === 0) {
     author.css("border", "1px solid #A52312")
-    msj_author.css("display", "block").text("Por favor, ingrese su nombre.")
+    msj_author
+    .css("display", "block")
+    .text("Please enter your name.")
     return false
   } else {
     author.css("border", "none")
@@ -371,7 +356,7 @@ jQuery(".btn_send").on("click", function () {
     email.css("border", "1px solid #A52312")
     msj_email
       .css("display", "block")
-      .text("Por favor, ingrese un correo electrónico válido.")
+      .text("Please enter a valid email.")
     return false
   } else {
     email.css("border", "none")
