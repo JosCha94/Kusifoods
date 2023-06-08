@@ -1,4 +1,5 @@
 <?php
+$subtitulo = get_field("subtitulo");
 $texto_color_1 = get_field("texto_color_1");
 $texto_color_2 = get_field("texto_color_2");
 $texto_color_3 = get_field("texto_color_3");
@@ -6,7 +7,7 @@ $texto_color_4 = get_field("texto_color_4");
 $texto_color_5 = get_field("texto_color_5");
 ?>
 <section class="intro-products">
-    <p class="p-titulo_box color-negro">All products</p>
+    <p class="p-titulo_box color-negro"><?= $subtitulo; ?></p>
     <img class="img-intro-1 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63.png" alt="">
     <img class="img-intro-2 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-2.png" alt="">
     <p class="text-color titulo-colors">
