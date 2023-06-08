@@ -1,0 +1,22 @@
+import $ from "jquery"
+
+export function initMenu() {
+
+  $(".toggle-menu").click(function () {
+    $("#slideoutmenu").toggleClass("active-menu")
+    $('.navbar').toggleClass('is-open')
+    $(this).toggleClass("active-svg")
+  })
+
+  const isNotNavbarTranparent = $(document).find('.is-not-navbar-transparent')
+  if (isNotNavbarTranparent.length > 0) $('.navbar').addClass('is-not-transparent')
+
+
+  $(window).on('scroll', _ => {
+    if ($(document).scrollTop() > 80) {
+      $('.navbar').addClass('scrolled')
+    } else {
+      $('.navbar').removeClass('scrolled')
+    }
+  })
+}
