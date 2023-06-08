@@ -5,7 +5,10 @@ $titulo = get_field("titulo");
 <section class="story-banner" style="background-image: url(<?php echo $imagen_de_fondo['url']; ?>);">
 
     <?php if ($titulo) : ?>
-        <h1 class="h1-other"><?= $titulo; ?></h1>
+        <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
+        <a class="mov-hidden mt-3em " href="#our-chef">
+                    <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                </a>
     <?php endif; ?>
 </section>
 
@@ -37,7 +40,7 @@ $url_link_correo = get_field("url_link_correo");
 $link_tree = get_field("link_tree");
 $url_link_tree = get_field("url_link_tree");
 ?>
-<section class="our-chef">
+<section class="our-chef" id="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
