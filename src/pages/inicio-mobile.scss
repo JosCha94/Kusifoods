@@ -2,7 +2,7 @@
 
   .main-banner .slick-arrow,
   .slider-market .slick-arrow {
-    display: none !important; 
+    display: none !important;
   }
 
   .container-lg {
@@ -14,6 +14,10 @@
     height: calc(100vw * (667 / var(--width_base)));
     padding-top: calc(100vw * (164 / var(--width_base)));
     padding-bottom: calc(100vw * (22 / var(--width_base)));
+
+    .btn-yellow {
+      bottom: calculate(20);
+    }
   }
 
   .title-banner {
@@ -236,54 +240,57 @@
     padding: 0 0px !important;
   }
 
-  #ntn-slide-home{
-    position:absolute; margin-top:17%
+  #ntn-slide-home {
+    position: absolute;
+    margin-top: 17%
   }
 
-  .supermarkets .container-lg .column-recipes{
-    margin-bottom:-25px;
+  .supermarkets .container-lg .column-recipes {
+    margin-bottom: -25px;
   }
 
-.slider-market .slick-list {
-  position: relative;
-}
+  .slider-market .slick-list {
+    position: relative;
+  }
 
-.slider-market .slick-list::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  box-shadow: inset 6em 0 4em -5em rgba(255, 255, 255, 0.6), inset -6em 0 4em -5em rgba(255, 255, 255, 0.6);
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
-  z-index: 1;
-}
+  .slider-market .slick-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 6em 0 4em -5em rgba(255, 255, 255, 0.6), inset -6em 0 4em -5em rgba(255, 255, 255, 0.6);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+    z-index: 1;
+  }
 
-  .btn-beige, .btn-trans, .btn-dark{
+  .btn-beige,
+  .btn-trans,
+  .btn-dark {
     width: calc(100vw*(153/var(--width_base)));
   }
 
-  .img-box-happy_customers{
+  .img-box-happy_customers {
     width: calc(100vw * 153.79 / var(--width_base));
     height: calc(100vw * 153.79 / var(--width_base));
-margin-bottom: 15px;
+    margin-bottom: 15px;
   }
 
-  .ico-instagram_inBox{
+  .ico-instagram_inBox {
     top: 84%;
   }
 
-  .ico-instagram_inBox svg{
-    width:20px;
-    height: 20px;  
+  .ico-instagram_inBox svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .center-title-price .star-rating{
+  .center-title-price .star-rating {
     display: none !important;
   }
 
-  .center-title-price h2{
+  .center-title-price h2 {
     margin-left: 40px !important;
   }
 
