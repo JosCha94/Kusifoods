@@ -180,9 +180,10 @@ $url_link_tree = get_field("url_link_tree2");
                         <div class="part-desc">
                             <p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
                             <p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-                            <?php //woocommerce_template_loop_add_to_cart($loop->post, $product); 
+                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product);
                             ?>
-                            <button class="add_to_cart_button btn-dark w-button" value="<?= $loop->post->ID ?>">Add to Cart</button>
+                            <!-- IMPORTANTE es para ajax -->
+                            <!-- <button class="add_to_cart_button btn-dark w-button" value="<?= $loop->post->ID ?>">Add to Cart</button> -->
                         </div>
                     </div>
             <?php
