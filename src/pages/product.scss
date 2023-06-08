@@ -374,6 +374,12 @@
   font-size: calc(100vw * (12/ var(--width_base)));
 }
 
+.part-desc {
+  small {
+    font-size: calculate(12);
+  }
+}
+
 .part-desc .add_to_cart_button,
 .part-desc .added_to_cart.wc-forward {
   visibility: hidden;
