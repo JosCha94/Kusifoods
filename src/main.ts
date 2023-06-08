@@ -10,6 +10,7 @@ import "jquery-modal/jquery.modal.min.js"
 
 //pages
 import './pages/product'
+import { initMenu } from './partials'
 
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
@@ -238,26 +239,14 @@ jQuery(document).ready(function () {
 })
 
 
-function cambiar_menu() {
-  if (
-    window.location.href.indexOf("/products/") > -1 ||
-    window.location.href.indexOf("/recipes/") > -1 ||
-    window.location.href.indexOf("/legales/") > -1
-  ) {
-    $(".navbar").addClass("scrolled")
-    $(".menu li a").addClass("scrolled")
-    $(".logo path").css("fill", "#262323")
-  }
-}
-
 //@ts-ignore
 jQuery(document).ready(function () {
-  cambiar_menu()
 
-  $(".toggle-menu").click(function () {
-    $("#slideoutmenu").toggleClass("active-menu")
-    $(this).toggleClass("active-svg")
-  })
+  /**
+   * Inicializamos el menu del header
+   */
+  initMenu()
+
   $(".close-btn").click(function () {
     $("#slideoutmenu").toggleClass("active-menu")
   })
