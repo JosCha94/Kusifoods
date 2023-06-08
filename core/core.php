@@ -57,24 +57,24 @@ class WpDevKit
       $this->assets = $this->get_assets();
       $js = $this->assets["js"];
 
-      // add_action('wp_enqueue_scripts', function () use ($json_data) {
-      //   $js = $this->assets["js"];
-      //   wp_register_script('wp-kit-scripts', get_theme_file_uri() . "/dist/assets/{$js}", [], false, true);
+      add_action('wp_enqueue_scripts', function () use ($json_data) {
+        $js = $this->assets["js"];
+        wp_register_script('wp-kit-scripts', get_theme_file_uri() . "/dist/assets/{$js}", [], false, true);
 
-      //   wp_localize_script('wp-kit-scripts', 'wpCredentials', $this->get_wp_credentails());
-      //   wp_enqueue_script('wp-kit-scripts');
-      // }, 30);
-
-      add_action("wp_footer", function () use ($json_data, $js) {
-        $public = get_theme_file_uri();
-        $script = "
-          <script>
-            var wpCredentials = $json_data
-          </script>
-          <script type='module' src='$public/dist/assets/{$js}'></script>
-        ";
-        echo $script;
+        wp_localize_script('wp-kit-scripts', 'wpCredentials', $this->get_wp_credentails());
+        wp_enqueue_script('wp-kit-scripts');
       }, 30);
+
+      // add_action("wp_footer", function () use ($json_data, $js) {
+      //   $public = get_theme_file_uri();
+      //   $script = "
+      //     <script>
+      //       var wpCredentials = $json_data
+      //     </script>
+      //     <script type='module' src='$public/dist/assets/{$js}'></script>
+      //   ";
+      //   echo $script;
+      // }, 30);
 
       add_action('wp_enqueue_scripts', function () {
         $css = $this->assets["css"];
@@ -176,6 +176,6 @@ class WpDevKit
 
   public function get_reusable_functions()
   {
-    include __DIR__ . '/functions.php';
+    include __DIR__ . '/utils.php';
   }
 }

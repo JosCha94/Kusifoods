@@ -5,7 +5,6 @@ if (!defined('ABSPATH')) {
 }
 
 require(__DIR__ . "/core/core.php");
-require(__DIR__ . "/core/utils.php");
 
 WpDevKit::load_env();
 
@@ -18,3 +17,18 @@ add_filter('woocommerce_get_image_size_gallery_thumbnail', function ($size) {
 		'crop'   => 0,
 	);
 });
+
+
+
+
+
+function disable_woocommerce_cart_page()
+{
+
+	// Verificar si la página actual es la página del carrito
+	if (is_cart()) {
+		wp_redirect(home_url()); // Redirigir a la página de inicio o a otra URL de tu elección
+		exit();
+	}
+}
+add_action('template_redirect', 'disable_woocommerce_cart_page');
