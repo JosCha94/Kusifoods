@@ -15,7 +15,7 @@ import { initMenu } from './partials'
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: false,
+  autoplay: true,
   autoplaySpeed: 2000,
   arrows: true,
   prevArrow:

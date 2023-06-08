@@ -48,6 +48,8 @@ $slider_banner = get_field("imagenes_slider");
     </section>
 <?php endif; ?>
 
+
+
 <?php
 $titulo_best = get_field("titulo_best");
 $descripcion_best = get_field("descripcion_best");
@@ -65,6 +67,8 @@ $descripcion_best = get_field("descripcion_best");
     echo do_shortcode('[products class="slider-productos"]');
     ?>
 </section>
+
+
 <?php
 $subtitulo_story = get_field("subtitulo_story");
 $titulo_story = get_field("titulo_story");
