@@ -1,0 +1,177 @@
+#your_cart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#your_cart h2 {
+  margin-bottom: 0;
+}
+
+.btn_update-cart {
+  display: none;
+  text-align: center;
+}
+
+.div_closeModal {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.div_closeModal a {
+  text-decoration: none !important;
+  color: #000;
+}
+
+.div_inside-modalCart {
+  width: calc(100vw * 857 / var(--width_base)) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.div_kep-chk {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 60px;
+}
+
+.divider-cart {
+  opacity: 0.5;
+  width: 100%;
+  margin-bottom: 60px;
+  margin-top: 30px;
+  border: 1px solid rgba(38, 35, 35, 0.1882352941);
+}
+
+#modal_cart {
+  width: 100%;
+  max-width: calc(100vw * 995 / var(--width_base)) !important;
+  margin-top: 80px;
+  background: var(--color-beige-web);
+}
+
+.modal a.close-modal {
+  display: none !important;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.mb-10 {
+  margin: bottom 10px;
+}
+
+.w-100_mb-50 {
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+.divider_cart-2 {
+  opacity: 0.5;
+  margin-top: 0px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(38, 35, 35, 0.1882352941);
+}
+
+.divider_cart-3 {
+  opacity: 0.5;
+  margin-top: 0px;
+  margin-bottom: 60px;
+  border: 1px solid rgba(38, 35, 35, 0.1882352941);
+}
+
+.d-none {
+  display: none;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.btn_cantidad {
+  background: transparent !important;
+  border: none;
+}
+
+.btn_cantidad:hover {
+  background: transparent !important;
+}
+
+.btn_cantidad:active {
+  background: transparent !important;
+}
+
+.ipt_cantidad {
+  padding-left: 15px !important;
+  width: 40px;
+  border: none !important;
+  background: transparent !important;
+}
+
+.div_cantidad_dad {
+  width: calc(100vw * 359 / var(--width_base)) !important;
+  display: flex;
+  margin-bottom: 15px;
+  background-color: #fff;
+  padding: 5px;
+  width: 100%;
+  height: 40px;
+}
+
+.div_cantidad_child {
+  width: calc(100vw * 179.5 / var(--width_base)) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.div_cantidad_child2 {
+  width: calc(100vw * 179.5 / var(--width_base)) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.cart_product {
+  width: 50%;
+  display: grid;
+  -moz-column-gap: 20px;
+       column-gap: 20px;
+}
+
+.center {
+  justify-content: center;
+}
+
+.divider_vertical {
+  opacity: 0.5;
+  margin-top: 0px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(38, 35, 35, 0.1882352941);
+  height: 100%;
+}
+
+#coupon_code {
+  height: calc(100vw * 40 / var(--width_base)) !important;
+  width: 100%;
+  margin-right: 10px;
+}
+
+.mb-60 {
+  margin-bottom: 60px;
+}
+
+#divTotal-Subt div {
+  display: flex;
+  justify-content: space-between;
+}/*# sourceMappingURL=cart.css.map */

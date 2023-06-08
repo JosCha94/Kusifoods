@@ -77,7 +77,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 <!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 					<div class="div-btn-chk" style="margin-bottom:30px">
 						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
+						<a href="#"class="btn-beige w-100 btn-pay-chk">Pay</a>
 					</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>

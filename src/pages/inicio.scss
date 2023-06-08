@@ -302,7 +302,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    border-radius: 14px !important;
+    border-radius: 10px !important;
 }
 
 .img-box-happy_customers {
@@ -311,7 +311,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-
+    border-radius: 10px !important;
 }
 
 .ico-instagram_inBox {
@@ -582,7 +582,7 @@
 }
 
 .img-banner-othe:after {
-    background: url('http://localhost:10043/wp-content/uploads/2023/05/Frame-1.png');
+    background: url("http://localhost:10043/wp-content/uploads/2023/05/Frame-1.png");
     position: absolute;
     width: calc(100vw * (225 / var(--width_base)));
     height: calc(100vw * (223 / var(--width_base)));
@@ -605,4 +605,12 @@
 
 #best-sellers {
     padding-top: 77px;
+}
+
+.center-title-price .star-rating {
+    display: none !important;
+}
+
+.center-title-price h2 {
+    margin-left: 40px !important;
 }

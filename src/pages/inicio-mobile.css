@@ -1,0 +1,230 @@
+@media (max-width: 768px) {
+  .main-banner .slick-arrow,
+  .slider-market .slick-arrow {
+    display: none !important;
+  }
+  .container-lg {
+    width: calc(100% - 100vw * 60 / var(--width_base));
+    margin: auto;
+  }
+  .bg-main-banner {
+    height: calc(100vw * 667 / var(--width_base));
+    padding-top: calc(100vw * 164 / var(--width_base));
+    padding-bottom: calc(100vw * 22 / var(--width_base));
+  }
+  .title-banner {
+    width: calc(100vw * 315 / var(--width_base));
+    margin-bottom: calc(100vw * 37 / var(--width_base));
+  }
+  .description-banner {
+    margin-bottom: calc(100vw * 116 / var(--width_base)) !important;
+    width: calc(100vw * 257 / var(--width_base));
+  }
+  .best-sellers {
+    height: auto;
+    padding-bottom: calc(100vw * 66 / var(--width_base));
+    padding-top: calc(100vw * 66 / var(--width_base));
+  }
+  .our-story {
+    height: auto;
+    padding-top: calc(100vw * 65 / var(--width_base));
+    padding-bottom: calc(100vw * 65 / var(--width_base));
+  }
+  .part-text {
+    width: 100%;
+  }
+  .part-slider {
+    width: 100%;
+  }
+  .tribal-recipes {
+    height: calc(100vw * 38.45 / var(--width_base));
+    width: calc(100vw * 153 / var(--width_base));
+  }
+  .size-svg svg,
+  .size-svg {
+    width: calc(100vw * 71 / var(--width_base));
+    height: calc(100vw * 14 / var(--width_base));
+  }
+  .container-recetas {
+    flex-wrap: wrap;
+  }
+  .inicio-our-story .container-lg {
+    margin: auto;
+    width: 100%;
+  }
+  .inicio-our-story .container-lg .part-text {
+    margin-inline: calc(100vw * 30 / var(--width_base));
+  }
+  .slider-chefs {
+    width: calc(36100vw / var(--width_base)) !important;
+    height: auto;
+    margin-left: calc(100vw * 14 / var(--width_base));
+  }
+  .slider-chefs img,
+  .slider-chefs .slick-slide > div {
+    width: calc(31600vw / var(--width_base)) !important;
+    height: calc(35000vw / var(--width_base));
+  }
+  .slider-chefs img {
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: center;
+       object-position: center;
+  }
+  .recipes {
+    height: auto;
+    padding-top: calc(6100vw / var(--width_base));
+    padding-bottom: calc(5500vw / var(--width_base));
+  }
+  .column-recipes {
+    flex-wrap: wrap;
+  }
+  .column-recipes h2 {
+    margin-bottom: calc(5600vw / var(--width_base));
+    width: 100%;
+  }
+  .link-receta {
+    width: calc(15379vw / var(--width_base));
+    margin-bottom: calc(5600vw / var(--width_base));
+  }
+  .card-receta {
+    width: auto;
+    height: auto;
+  }
+  .card-receta .p-titulo_box {
+    height: calc(10000vw / var(--width_base));
+  }
+  .img-box-receta {
+    width: calc(15379vw / var(--width_base));
+    height: calc(15379vw / var(--width_base));
+  }
+  .slider-productos {
+    width: 100%;
+  }
+  .slider-productos ul {
+    width: auto;
+  }
+  .slider-productos .slick-next {
+    right: calc(3000vw / var(--width_base));
+  }
+  .slider-productos .slick-prev {
+    left: calc(3000vw / var(--width_base));
+    z-index: 1000;
+  }
+  .best-sellers .woocommerce ul.products li.product,
+  .best-sellers .woocommerce-page ul.products li.product {
+    width: 100% !important;
+    display: inline-block !important;
+    margin: 0;
+    height: auto;
+    margin-top: calc(3800vw / var(--width_base)) !important;
+  }
+  .img-ornament {
+    width: calc(10100vw / var(--width_base)) !important;
+    height: calc(10100vw / var(--width_base));
+  }
+  .slider-chefs .slick-list .slick-slide {
+    margin-top: calc(6600vw / var(--width_base)) !important;
+    margin-inline: calc(700vw / var(--width_base));
+    width: calc(31600vw / var(--width_base)) !important;
+  }
+  .supermarkets {
+    height: auto;
+    padding-top: calc(6000vw / var(--width_base));
+    padding-bottom: calc(4100vw / var(--width_base));
+  }
+  .supermarkets .container-lg {
+    width: 100%;
+    padding-left: calc(3000vw / var(--width_base));
+  }
+  .supermarkets .column-recipes h2 {
+    font-family: "Inter";
+    font-weight: 500;
+    margin-bottom: calc(2000vw / var(--width_base));
+  }
+  .slider-market {
+    margin-top: 0;
+  }
+  .slider-market .slick-slide {
+    margin-inline: calc(2000vw / var(--width_base));
+  }
+  .slider-market .slick-slide p {
+    display: none;
+  }
+  .supermarkets .column-recipes img {
+    display: none;
+  }
+  .card-maket {
+    width: auto !important;
+  }
+  .card-maket img {
+    width: calc(17000vw / var(--width_base)) !important;
+  }
+  .best-sellers .woocommerce ul li h2 {
+    opacity: 1;
+    font-weight: 500;
+  }
+  .best-sellers .woocommerce ul.products li.product .price {
+    opacity: 1;
+    font-weight: 500;
+  }
+  .product.type-product .star-rating span {
+    color: var(--color-negro) !important;
+    opacity: 1 !important;
+  }
+  .product.type-product .star-rating span::before {
+    color: var(--color-negro) !important;
+    opacity: 1 !important;
+  }
+  .col-links-prod {
+    visibility: visible;
+  }
+  .w-button {
+    width: calc(15300vw / var(--width_base));
+  }
+  .slider-productos .slick-slide {
+    margin-inline: calc(3000vw / var(--width_base));
+  }
+  .slider-chefs .slick-list {
+    height: auto !important;
+    padding: 0 0px !important;
+  }
+  #ntn-slide-home {
+    position: absolute;
+    margin-top: 17%;
+  }
+  .supermarkets .container-lg .column-recipes {
+    margin-bottom: -25px;
+  }
+  .slider-market .slick-list {
+    position: relative;
+  }
+  .slider-market .slick-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 6em 0 4em -5em rgba(255, 255, 255, 0.6), inset -6em 0 4em -5em rgba(255, 255, 255, 0.6);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+    z-index: 1;
+  }
+  .btn-beige,
+  .btn-trans,
+  .btn-dark {
+    width: calc(100vw * 153 / var(--width_base));
+  }
+  .img-box-happy_customers {
+    width: calc(15379vw / var(--width_base));
+    height: calc(15379vw / var(--width_base));
+    margin-bottom: 15px;
+  }
+  .ico-instagram_inBox {
+    top: 84%;
+  }
+  .ico-instagram_inBox svg {
+    width: 20px;
+    height: 20px;
+  }
+}/*# sourceMappingURL=inicio-mobile.css.map */

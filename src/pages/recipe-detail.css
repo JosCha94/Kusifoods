@@ -1,0 +1,192 @@
+.box-text-851 {
+  width: calc(100vw * 851 / var(--width_base));
+}
+
+.img-receta-p {
+  width: calc(100vw * 704 / var(--width_base));
+  height: calc(100vw * 844 / var(--width_base));
+  background-position: center !important;
+  background-size: cover !important;
+  position: relative;
+}
+
+.w-561 {
+  width: calc(100vw * 561 / var(--width_base));
+}
+
+.position-b-down {
+  position: absolute;
+  bottom: calc(100vw * -75 / var(--width_base));
+  right: calc(100vw * -65 / var(--width_base));
+  width: calc(100vw * 136 / var(--width_base));
+  height: calc(100vw * 210 / var(--width_base));
+  z-index: 1;
+}
+
+.position-b-down-1 {
+  position: absolute;
+  bottom: calc(100vw * 70 / var(--width_base));
+  left: calc(100vw * -65 / var(--width_base));
+  width: calc(100vw * 136 / var(--width_base));
+  height: calc(100vw * 210 / var(--width_base));
+  z-index: 1;
+}
+
+.message-text {
+  background: var(--color-beige-web);
+  padding-top: calc(100vw * 145 / var(--width_base));
+  padding-bottom: calc(100vw * 145 / var(--width_base));
+}
+
+.ptext-simple-3 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(100vw * 45 / var(--width_base));
+  line-height: calc(100vw * 55 / var(--width_base));
+}
+
+.w-1140 {
+  width: calc(100vw * 1140 / var(--width_base));
+}
+
+.message-text {
+  position: relative;
+}
+
+.message-text img {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.enjoy-meals-2 {
+  background: var(--color-beige-web);
+  padding-top: calc(100vw * 145 / var(--width_base));
+  padding-bottom: calc(100vw * 82 / var(--width_base));
+}
+
+.ptext-simple-4 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(100vw * 22 / var(--width_base));
+  line-height: calc(100vw * 33 / var(--width_base));
+  margin-bottom: calc(100vw * 56 / var(--width_base)) !important;
+}
+
+.ptitle-simple-4 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(100vw * 30 / var(--width_base));
+  line-height: calc(100vw * 33 / var(--width_base));
+  margin-bottom: calc(100vw * 17 / var(--width_base)) !important;
+}
+
+.ptitle-simple-5 p {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(100vw * 18 / var(--width_base));
+  line-height: calc(100vw * 30 / var(--width_base));
+}
+
+.w-645 {
+  width: calc(100vw * 645 / var(--width_base));
+}
+
+.img-enjoy-meals {
+  width: calc(100vw * 705 / var(--width_base));
+  height: calc(100vw * 900 / var(--width_base));
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+}
+
+.card-step {
+  width: calc(100vw * 916 / var(--width_base)) !important;
+  margin-right: calc(100vw * 99 / var(--width_base));
+}
+
+.img-step {
+  width: calc(100vw * 415 / var(--width_base));
+  height: calc(100vw * 415 / var(--width_base));
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+.text-step {
+  width: calc(100vw * 415 / var(--width_base));
+}
+
+.p-parraf-2 {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-size: calc(1800vw / var(--width_base));
+  line-height: calc(3000vw / var(--width_base));
+  text-align: justify;
+}
+
+.steps {
+  background: var(--color-beige-web);
+  padding-bottom: calc(12700vw / var(--width_base));
+}
+
+.card-step {
+  display: flex !important;
+}
+
+.slider-steps .slick-arrow {
+  top: 100%;
+}
+
+.slider-steps .slick-arrow svg path {
+  fill: var(--color-negro) !important;
+}
+
+.best-sellers-2 {
+  background: var(--color-beige-web);
+  padding-top: calc(9700vw / var(--width_base));
+  padding-bottom: calc(9700vw / var(--width_base));
+}
+
+.img-presentation {
+  width: calc(70500vw / var(--width_base));
+  height: calc(70500vw / var(--width_base));
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.part-presentation {
+  display: flex;
+  align-items: center;
+}
+
+.w-415 {
+  width: calc(41500vw / var(--width_base));
+  margin-right: calc(11300vw / var(--width_base));
+}
+
+.w-322 {
+  width: calc(32200vw / var(--width_base));
+}
+
+.mrg-b-203 {
+  margin-bottom: calc(20300vw / var(--width_base));
+}
+
+.mrg-b-21 {
+  margin-bottom: calc(2100vw / var(--width_base)) !important;
+}
+
+.mrg-b-37 {
+  margin-bottom: calc(3700vw / var(--width_base)) !important;
+}
+
+.mrg-b-35 {
+  margin-bottom: calc(3500vw / var(--width_base)) !important;
+}/*# sourceMappingURL=recipe-detail.css.map */
