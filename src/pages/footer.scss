@@ -49,7 +49,7 @@ input[type="submit"]{
 footer form{
     margin-top: calc(100vw*(39/var(--width_base)));
 }
-.wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.unaccepted .wpcf7-response-output, .wpcf7 form.payment-required .wpcf7-response-output {
+.wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.unaccepted .wpcf7-response-output, .wpcf7 form.payment-required .wpcf7-response-output, .wpcf7 form.sent .wpcf7-response-output {
     border-color: var(--color-beige) !important;
     color: var(--color-beige) !important;
     font-size: calc(100vw*(14/var(--width_base))) !important;
