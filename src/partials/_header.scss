@@ -14,6 +14,15 @@
   padding: 0px calc(100vw * (245 / var(--width_base)));
   z-index: 9;
   border-bottom: calc(100vw * (0.6 / var(--width_base))) solid #ead2aa;
+
+  .div_menu_inside {
+    .carro-icon {
+      .icon-cart {
+        width: calculate(28);
+        height: calculate(28);
+      }
+    }
+  }
 }
 
 .navbar.scrolled {
