@@ -87,7 +87,7 @@ if (post_password_required()) {
 
 			</div>
 		<?php endif ?>
-		<div class="summary entry-summary " style="background-color:<?php echo $color; ?> ">
+		<div class="summary entry-summary card-detail-product" style="background-color:<?php echo $color; ?> ">
 			<?php
 			/**
 			 * Hook: woocommerce_single_product_summary.
