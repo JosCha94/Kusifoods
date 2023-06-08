@@ -295,6 +295,22 @@ jQuery(".arrow-cat").on("mouseover", function () {
   jQuery(this).parent().find(".op-text p").slideDown("slow")
   jQuery(this).css("display", "none")
 })
+
+jQuery(".pdt").on("mouseover", function () {
+  jQuery(".col-links-prod").css("display", "none")
+  jQuery(".col-links-prod").css("visibility", "hidden")
+  jQuery(".op-text").css("opacity", "0.25")
+  jQuery(".op-text p").css("display", "-webkit-box")
+  jQuery(".op-text p").css("-webkit-line-clamp", "3")
+  jQuery(".pdt").css("display", "flex")
+  jQuery(this).parent().find(".col-links-prod").css("display", "flex")
+  jQuery(this).parent().find(".col-links-prod").css("visibility", "visible")
+  jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100")
+  jQuery(this).parent().find(".op-text p").css("cursor", "pointer")
+  jQuery(this).parent().find(".op-text").css("opacity", "1")
+  jQuery(this).parent().find(".op-text p").slideDown("slow")
+
+})
 //@ts-ignore
 jQuery(".combo-products").on("change", function () {
   let url_jump = jQuery(".combo-products option:selected").attr("data-href")
