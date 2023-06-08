@@ -19,7 +19,7 @@ $descripcion_story = get_field("descripcion_story");
 <section class="our-story-2">
     <img class="img-der" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-left.png" alt="Logo banner">
     <img class="img-izq mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-right.png" alt="Logo banner">
-    <p class="mov-p-titulo_producto color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
+    <p class="p-titulo_box color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
     <?php if ($titulo_story) : ?>
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
