@@ -57,13 +57,14 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
         </div>
         <?php
-        $carrito = WC()->cart->get_cart();
-        $num = 0;
+        // $carrito = WC()->cart->get_cart();
+        // $num = 0;
+        $cart_counter = WC()->cart->get_cart_contents_count();
 
-        foreach ($carrito as $producto_carrito => $cart_item) {
-          $num++;
-        }
-        echo '<div class="circulo p-parraf">' . $num . '</div>';
+        // foreach ($carrito as $producto_carrito => $cart_item) {
+        //   $num++;
+        // }
+        echo '<div class="circulo p-parraf cart-counter">' . $cart_counter . '</div>';
         ?>
 
       </div>

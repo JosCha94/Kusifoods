@@ -171,13 +171,19 @@ $url_link_tree = get_field("url_link_tree2");
             ?>
                     <div class="card-more-products">
 
-                        <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($product->ID), 'single-post-thumbnail', false, [
+                            'class' => 'img-more-products',
+                            'data-id' => $loop->post->ID
+                        ]);
+                        ?>
 
-                        <img class="img-more-products" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                         <div class="part-desc">
                             <p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
                             <p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
+                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product);
+                            ?>
+                            <!-- IMPORTANTE es para ajax -->
+                            <!-- <button class="add_to_cart_button btn-dark w-button" value="<?= $loop->post->ID ?>">Add to Cart</button> -->
                         </div>
                     </div>
             <?php

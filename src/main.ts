@@ -8,14 +8,18 @@ import "jquery-modal/jquery.modal.min.css"
 import "jquery-modal/jquery.modal.min.js"
 //@ts-ignore
 
+//utils
+import { handleButtonAddToCart } from './utils/addToCart'
+
 //pages
 import './pages/product'
 import { initMenu } from './partials'
 
+
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: false,
+  autoplay: true,
   autoplaySpeed: 2000,
   arrows: true,
   prevArrow:
@@ -156,6 +160,12 @@ jQuery(document).ready(function () {
    * Inicializamos el menu del header
    */
   initMenu()
+
+  /**
+   * Inicializamos esuchas de los botones
+   * para añadir al carrito por FETCH
+   */
+  handleButtonAddToCart()
 
   $(".close-btn").click(function () {
     $("#slideoutmenu").toggleClass("active-menu")
