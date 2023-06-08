@@ -251,7 +251,7 @@ do_action('woocommerce_before_cart'); ?>
 
 
 				echo '<div class="product-remove">
-				<a href="' . esc_url(wc_get_cart_remove_url($producto_carrito)) . '" class="remove" aria-label="Borrar este artículo" data-product_id="' . $product_id . '" data-product_sku="">×</a>						</div>';
+				<a href="' . esc_url(wc_get_cart_remove_url($producto_carrito)) . '" class="remove x-btn" aria-label="Borrar este artículo" data-product_id="' . $product_id . '" data-product_sku="">×</a>						</div>';
 
 				echo '</div>';
 
