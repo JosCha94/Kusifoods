@@ -32,3 +32,13 @@ function disable_woocommerce_cart_page()
 	}
 }
 add_action('template_redirect', 'disable_woocommerce_cart_page');
+
+
+/**
+ * Change Add to Cart text from 'añadir carrito' to 'Add to Cart'
+ */
+function cambiar_texto_boton_add_to_cart()
+{
+	return 'Add to Cart';
+}
+add_filter('woocommerce_product_add_to_cart_text', 'cambiar_texto_boton_add_to_cart');

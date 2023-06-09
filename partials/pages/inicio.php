@@ -2,7 +2,7 @@
 $slider_banner = get_field("imagenes_slider");
 ?>
 <?php if ($slider_banner) : ?>
-    <section class="main-banner img-banner-othe">
+    <section class="main-banner img-banner-othe" style="--bg-image: url(<?= get_public_asset('/img/home/slider-decoration.svg') ?>);--bg-mobile-image: url(<?= get_public_asset('/img/home/slider-decoration-mobile.svg') ?>)">
 
         <?php foreach ($slider_banner as $item) : ?>
             <?php
@@ -45,6 +45,7 @@ $slider_banner = get_field("imagenes_slider");
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
+
     </section>
 <?php endif; ?>
 

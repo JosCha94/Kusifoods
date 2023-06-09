@@ -1,4 +1,11 @@
 @media (max-width: 768px) {
+  .main-banner {
+    &::after {
+      background-image: var(--bg-mobile-image);
+      width: calculate(100);
+      height: calculate(200);
+    }
+  }
 
   .main-banner .slick-arrow,
   .slider-market .slick-arrow {

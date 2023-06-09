@@ -20,7 +20,7 @@
     "vite": "^4.0.0"
   },
   "dependencies": {
-    "dotenv": "^16.0.3",
+    "cogo-toast": "^4.2.3",
     "jquery": "^3.6.4",
     "jquery-modal": "^0.9.2",
     "sass": "^1.57.1",
@@ -28,6 +28,7 @@
   },
   "files": [
     "core/**/*",
+    "api/**/*",
     "dist/**/*",
     "partials/**/*",
     "templates/**/*",
