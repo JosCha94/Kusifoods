@@ -10,6 +10,8 @@ import "jquery-modal/jquery.modal.min.js"
 
 //utils
 import { handleButtonAddToCart } from './utils/addToCart'
+import { handleAjaxAddtoCartButton } from './utils/getCartProductCounter'
+import { handleDeleteProductInCart } from './utils/deleteProductInCart'
 
 //pages
 import './pages/product'
@@ -166,6 +168,22 @@ jQuery(document).ready(function () {
    * para añadir al carrito por FETCH
    */
   handleButtonAddToCart()
+
+
+  /**
+   * Inicializamos los eventos click de los botones ajax_add_to_cart
+   * para luego actular el carrito
+   */
+  handleAjaxAddtoCartButton()
+
+  /**
+   * Inicializamos los eventos click de los botones
+   * de eliminacion de pructos en carrito
+   * para luego actualizar el carrito
+   */
+  handleDeleteProductInCart()
+
+
 
   $(".close-btn").click(function () {
     $("#slideoutmenu").toggleClass("active-menu")
@@ -443,10 +461,10 @@ jQuery(".btn-pay-chk").on("click", function () {
   }
 })
 
-jQuery(".add_to_cart_button").on("click", function () {
-  jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
+// jQuery(".add_to_cart_button").on("click", function () {
+//   jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
 
-})
+// })
 
 jQuery(document).ready(function () {
   if ((window.location.pathname.indexOf("/cart/") > -1)) {
