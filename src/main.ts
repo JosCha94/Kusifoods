@@ -49,8 +49,11 @@ $(".slider-productos ul").slick({
 $(".slider-chefs").slick({
   slidesToShow: 3,
   slidesToScroll: 1,
-  autoplay: false,
-  autoplaySpeed: 2000,
+  autoplay: true,
+  autoplaySpeed: 200,  
+  speed: 4000, 
+  pauseOnHover: false, 
+  pauseOnFocus: false, 
   arrows: false,
   dots: false,
   variableWidth: false,
@@ -533,10 +536,10 @@ jQuery(".btn-pay-chk").on("click", function () {
   }
 })
 
-jQuery(".add_to_cart_button").on("click", function () {
-  jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
+// jQuery(".add_to_cart_button").on("click", function () {
+//   jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
 
-})
+// })
 
 jQuery(document).ready(function () {
   if ((window.location.pathname.indexOf("/cart/") > -1)) {

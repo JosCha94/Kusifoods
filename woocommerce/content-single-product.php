@@ -102,10 +102,117 @@ if (post_password_required()) {
 			 * @hooked WC_Structured_Data::generate_product_data() - 60
 			 */
 			// do_action('woocommerce_single_product_summary');
+
+			// echo $product_id;
 			$product_id = get_the_ID();
-echo $product_id;
+			$args = array(
+				'post_type'      => 'product',
+				'posts_per_page' => 1,
+				'post_status'    => 'publish',
+				'p'              => $product_id
+			);
+
+			$query = new WP_Query($args);
+
+			if ($query->have_posts()) {
+				while ($query->have_posts()) {
+					$query->the_post();
+
+
+					$product = wc_get_product(get_the_ID());
+
+					// Acceder a los detalles del producto
+					$product_name  = $product->get_name();
+					$product_price = $product->get_price();
+					$product_desrip  = $product->get_short_description();
+					$product_link  = get_permalink();
+					$product_categories = wp_get_post_terms(get_the_ID(), 'product_cat');
+
+
+					echo '<h1 class=" p-titulo_producto color-beige-web product_title entry-title mrg-b-29">' . $product_name . '</h1>';
+					echo '<p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>' . $product_price . '</bdi></span></p>';
+
+					echo '<div class="woocommerce-product-details__short-description">
+					<p>' . $product_desrip . '</p></div>';
+
+					echo '<select class="combo-products">
+					<option data-href="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/">Yellow Chili Hot Sauce</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/limo-chili-hot-sauce/">Limo Chili Hot Sauce</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-marinade/">Peruvian Marinade</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-bbq-rub/">Peruvian BBQ Rub</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-furikake/">Peruvian Furikake</option>
+				</select>';
+
+					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">
+
+					<div class="quantity">
+						<label class="screen-reader-text" for="quantity_64828fc54a924">' . $product_name . '</label>
+						<input type="number" id="quantity_64828fc54a924" class="input-text qty text" name="quantity" value="1" title="Qty" size="4" min="1" max="" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+					</div>
+
+					<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button">Add to cart</button>
+
+				</form>';
+
+					echo '<div class="product_meta">';
+
+					if (!empty($product_categories)) {
+						foreach ($product_categories as $category) {
+							$Categoria = $category->name . ', ';
+							$category_url = get_term_link($category);
+							echo '<span class="posted_in">Category: <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
+							echo '<br>';
+						}
+						echo '<br>';
+					}
+					echo '</div>';
+				}
+			}
+
+			// Restablecer la consulta original
+			wp_reset_postdata();
+
 			?>
-			
+			<!-- <div class="summary entry-summary card-detail-product" style="background-color:#edab35 "> -->
+			<!-- <h1 class=" p-titulo_producto color-beige-web product_title entry-title mrg-b-29"><?php $product_name ?></h1> -->
+			<!-- <div class="woocommerce-product-rating">
+				<div class="star-rating" role="img" aria-label="Rated 3.00 out of 5"><span style="width:60%">Rated <strong class="rating">3.00</strong> out of 5 based on <span class="rating">4</span> customer ratings</span></div> <a href="#reviews" class="woocommerce-review-link" rel="nofollow">(<span class="count">4</span> customer reviews)</a>
+			</div> -->
+
+			<!-- <p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span><?php $product_price ?></bdi></span></p> -->
+			<!-- <div class="woocommerce-product-details__short-description">
+					<p>Like magic powders just drop it in your pokes, rice dishes, mashed potatoes, cooked vegetables, salads, any meat, and the list goes on. You will get an amazing flavor boost.</p>
+				</div> -->
+
+			<!-- <select class="combo-products">
+					<option data-href="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/">Yellow Chili Hot Sauce</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/limo-chili-hot-sauce/">Limo Chili Hot Sauce</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-marinade/">Peruvian Marinade</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-bbq-rub/">Peruvian BBQ Rub</option>
+					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-furikake/">Peruvian Furikake</option>
+				</select> -->
+			<!-- <form class="cart" action="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/" method="post" enctype="multipart/form-data">
+
+					<div class="quantity">
+						<label class="screen-reader-text" for="quantity_64828fc54a924">Yellow Chili Hot Sauce quantity</label>
+						<input type="number" id="quantity_64828fc54a924" class="input-text qty text" name="quantity" value="1" title="Qty" size="4" min="1" max="" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+					</div>
+
+					<button type="submit" name="add-to-cart" value="173" class="single_add_to_cart_button button alt wp-element-button">Add to cart</button>
+
+				</form> -->
+
+
+			<!-- <div class="product_meta">
+
+
+
+					<span class="posted_in">Category: <a href="http://localhost/WORDPRESS/apros/product-category/sauces/" rel="tag">Sauces</a></span>
+
+
+				</div> -->
+
+			<!-- </div> -->
 		</div>
 	</div>
 	<?php
@@ -340,7 +447,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 									</p>
 									<p class="p-parraf red" style="display:none;" id="msj_stars"></p>
 								</div>
-								
+
 							</div>
 							<div>
 								<div class="floating-label">
