@@ -1,4 +1,5 @@
 <?php
+
 function get_image($id, $size = 'full', $attr = [])
 {
   if (is_array($id)) {
@@ -44,4 +45,10 @@ function get_data(string $key, array $data, $default = null)
   if (array_key_exists($key, $data)) return $data[$key];
   if ($default) return $default;
   return null;
+}
+
+
+function get_public_asset(string $path = '')
+{
+  return get_stylesheet_directory_uri() . '/public' . $path;
 }

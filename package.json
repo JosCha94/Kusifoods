@@ -28,6 +28,7 @@
   },
   "files": [
     "core/**/*",
+    "api/**/*",
     "dist/**/*",
     "partials/**/*",
     "templates/**/*",
