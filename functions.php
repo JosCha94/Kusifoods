@@ -31,4 +31,4 @@ function disable_woocommerce_cart_page()
 		exit();
 	}
 }
-add_action('template_redirect', 'disable_woocommerce_cart_page');
+// add_action('template_redirect', 'disable_woocommerce_cart_page');
