@@ -108,7 +108,7 @@ $texto_movil = get_field("texto_movil");
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro">Recipes</h2>
-            <a class="btn-dark pdt-btn mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
+            <a class="btn-dark pdt-btn mov-hidden w-button" href="<?php echo home_url(); ?>/recipes">Read more</a>
         </div>
         <?php
         $args_posts = array(
@@ -145,6 +145,6 @@ $texto_movil = get_field("texto_movil");
                 </a>
             <?php endforeach; ?>
         </div>
-        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex w-button" href="<?php echo home_url(); ?>/recipes">Read more</a>
     </div>
 </section>
