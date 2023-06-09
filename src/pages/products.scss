@@ -157,3 +157,7 @@
   background-color: #262323;
   color: #fff;
 }
+
+.col-links-prod .btn-trans:hover + .add_to_cart_button {
+  text-decoration: line-through !important;
+  }
