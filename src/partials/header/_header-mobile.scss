@@ -11,27 +11,31 @@
   .navbar ul {
     display: none;
   }
+
   .navbar.scrolledMB {
     background-color: #3a3430;
   }
-  // .scrolled {
-  //   .logo path {
-  //     fill: #ead2aa !important;
-  //   }
-  // }
 
   .mobile-navs {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    margin-left:20px;
+    margin-left: 20px;
+
     .carro-icon {
       margin-right: calc(100vw * (25 / var(--width_base)));
     }
   }
+
   .toggle-menu {
     display: block;
+
+    svg {
+      width: calculate(22);
+      height: auto;
+    }
   }
+
   #slideoutmenu {
     background-color: #262323;
     position: fixed;
@@ -50,20 +54,25 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
     &.active-menu {
       transform: translateX(0%);
       right: 0;
     }
+
     nav {
       margin-bottom: calc(100vw * (52 / var(--width_base)));
+
       ul {
         margin: 0;
         list-style: none;
+
         li {
           padding-right: 0;
           padding-left: 0;
           padding-top: 0;
           padding-bottom: 0;
+
           a {
             position: relative;
             font-size: calc(100vw * (45 / var(--width_base)));
@@ -76,19 +85,18 @@
             font-style: normal;
             font-weight: 900;
             font-family: "Larken";
+
             &.active {
               background-color: initial;
-            }
-
-            &:hover {
-              // @apply font-bold;
             }
           }
         }
       }
     }
+
     .redes {
       margin-bottom: 35px;
+
       a {
         font-family: "Inter";
         font-style: normal;
@@ -99,6 +107,7 @@
         display: block;
       }
     }
+
     .copyright {
       p {
         font-family: "Inter";
@@ -112,32 +121,38 @@
       }
     }
   }
+
   .toggle-menu {
     svg {
       .top {
         transition: all 0.2s;
       }
+
       .middle {
         transition: all 0.2s;
       }
+
       .bottom {
         transition: all 0.2s;
       }
     }
   }
+
   .toggle-menu {
     &.active-svg {
       svg {
-        width: calc(100vw * (29 / var(--width_base)));
-        height: calc(100vw * (29 / var(--width_base)));
+        width: calculate(22);
+
         .top {
           transform: rotate(45deg) translate(25%, -15%);
           transform-origin: center top;
         }
+
         .middle {
           width: 0;
           opacity: 0;
         }
+
         .bottom {
           transform: rotate(-45deg) translate(-25%, -50%);
           transform-origin: center top;

@@ -39,6 +39,7 @@
     "page-templates/**/*",
     "partials/**/*",
     "woocommerce/**/*",
-    "single-recipes.php"
+    "single-recipes.php",
+    "screenshot.png"
   ]
 }
