@@ -18,12 +18,13 @@ export function updateCartQtyIcon(qty = 0) {
   qtyContainer.innerHTML = qty
 }
 
-export function getAjaxTotalProductInCart(timer = 1000) {
+export function getAjaxTotalProductInCart(timer = 1000, callback) {
   setTimeout(() => {
     getCartProductCounter(
       ({ success, data }) => {
         if (!success) return
         updateCartQtyIcon(data.total)
+        callback && callback()
       },
       error => {
         console.error(error)
