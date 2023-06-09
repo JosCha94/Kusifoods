@@ -418,3 +418,7 @@
   height: calc(100vw * (24.17 / var(--width_base)));
   opacity: 0.25;
 }
+
+.div-after_BP{
+  display: flex; justify-content:space-between; padding:1% 5%;
+}
