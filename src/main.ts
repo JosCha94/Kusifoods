@@ -12,6 +12,7 @@ import "jquery-modal/jquery.modal.min.js"
 import { handleButtonAddToCart } from './utils/addToCart'
 import { handleAjaxAddtoCartButton } from './utils/getCartProductCounter'
 import { handleDeleteProductInCart } from './utils/deleteProductInCart'
+import { handleUpdateCart } from './utils/updateCart'
 
 //pages
 import './pages/product'
@@ -21,7 +22,7 @@ import { initMenu } from './partials'
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: true,
+  autoplay: false,
   autoplaySpeed: 2000,
   arrows: true,
   prevArrow:
@@ -52,10 +53,10 @@ $(".slider-chefs").slick({
   slidesToShow: 3,
   slidesToScroll: 1,
   autoplay: true,
-  autoplaySpeed: 200,  
-  speed: 4000, 
-  pauseOnHover: false, 
-  pauseOnFocus: false, 
+  autoplaySpeed: 200,
+  speed: 4000,
+  pauseOnHover: false,
+  pauseOnFocus: false,
   arrows: false,
   dots: false,
   variableWidth: false,
@@ -271,7 +272,7 @@ jQuery(document).ready(function () {
    * Inicializamos esuchas de los botones
    * para añadir al carrito por FETCH
    */
-  handleButtonAddToCart()
+  //handleButtonAddToCart()
 
 
   /**
@@ -286,6 +287,11 @@ jQuery(document).ready(function () {
    * para luego actualizar el carrito
    */
   handleDeleteProductInCart()
+
+  /**
+   * 
+   */
+  handleUpdateCart()
 
 
 

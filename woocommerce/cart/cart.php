@@ -185,7 +185,8 @@ do_action('woocommerce_before_cart'); ?>
 		</a>
 	</div>
 	<div class="divider-cart"></div>
-	<form action="<?php esc_url(wc_get_cart_url()) ?>" method="post" class="w-100_mb-50 cart-form">
+	<!-- <form action="<?php echo esc_url(wc_get_checkout_url()) ?>" method="post" class="w-100_mb-50 cart-form"> -->
+	<form action="<?php echo esc_url(home_url('checkout')) ?>" method="post" class="w-100_mb-50 cart-form">
 		<?php
 		global $woocommerce;
 
