@@ -183,7 +183,7 @@ if (post_password_required()) {
    							const masBtn" . $product_id . " = document.querySelector('#mas" . $product_id . "');
 
     						menosBtn" . $product_id . ".addEventListener('click', () => {
-    						    if (iptCantidad" . $product_id . ".value > 0) {
+    						    if (iptCantidad" . $product_id . ".value > 1) {
     						        iptCantidad" . $product_id . ".value--;
 									}
     						});
