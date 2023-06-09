@@ -1,14 +1,14 @@
-@import "common/common.scss";
 @import 'common/mixins';
+@import "common/common.scss";
+
+@import "./partials/index";
 
 @import "./pages/index";
 @import "pages/inicio.scss";
 @import "pages/footer.scss";
 @import "pages/product.scss";
 @import "pages/legal.scss";
-@import "pages/story.scss";
 @import "pages/products.scss";
-@import "pages/menu.scss";
 @import "pages/recipes.scss";
 @import "pages/recipe-detail.scss";
 @import "pages/cart.scss";
@@ -21,8 +21,6 @@
 @import "common/common-mobile.scss";
 @import "pages/inicio-mobile.scss";
 @import "pages/footer-mobile.scss";
-@import "pages/menu-mobile.scss";
-@import "pages/story-mobile.scss";
 @import "pages/product-mobile.scss";
 @import "pages/legal-mobile.scss";
 @import "pages/products-mobile.scss";

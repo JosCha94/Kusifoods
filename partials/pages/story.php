@@ -6,7 +6,10 @@ $titulo = get_field("titulo");
 
 <section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?= wp_get_attachment_url($imagen_de_fondo_movil) ?>)">
     <?php if ($titulo) : ?>
-        <h1 class="h1-other"><?= $titulo; ?></h1>
+        <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
+        <a class="mov-hidden mt-3em " href="#our-chef">
+            <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+        </a>
     <?php endif; ?>
 </section>
 
@@ -17,12 +20,12 @@ $descripcion_story = get_field("descripcion_story");
 <section class="our-story-2">
     <img class="img-der" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-left.png" alt="Logo banner">
     <img class="img-izq mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-right.png" alt="Logo banner">
-    <p class="mov-p-titulo_producto color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
+    <p class="p-titulo_box color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
     <?php if ($titulo_story) : ?>
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
     <?php if ($descripcion_story) : ?>
-        <p class="color-negro p-parraf p-w-705 mov-w-100"><?= $descripcion_story; ?></p>
+        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400"><?= $descripcion_story; ?></p>
     <?php endif; ?>
     <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 </section>
@@ -38,7 +41,7 @@ $url_link_correo = get_field("url_link_correo");
 $link_tree = get_field("link_tree");
 $url_link_tree = get_field("url_link_tree");
 ?>
-<section class="our-chef">
+<section class="our-chef" id="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
@@ -168,13 +171,19 @@ $url_link_tree = get_field("url_link_tree2");
             ?>
                     <div class="card-more-products">
 
-                        <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($product->ID), 'single-post-thumbnail', false, [
+                            'class' => 'img-more-products',
+                            'data-id' => $loop->post->ID
+                        ]);
+                        ?>
 
-                        <img class="img-more-products" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                         <div class="part-desc">
                             <p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
                             <p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
+                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product);
+                            ?>
+                            <!-- IMPORTANTE es para ajax -->
+                            <!-- <button class="add_to_cart_button btn-dark w-button" value="<?= $loop->post->ID ?>">Add to Cart</button> -->
                         </div>
                     </div>
             <?php

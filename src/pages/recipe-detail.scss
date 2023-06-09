@@ -7,6 +7,7 @@
     background-position: center !important;
     background-size: cover !important;
     position: relative;
+    border-radius: 10px;
 }
 .w-561{
     width: calc(100vw*(561/var(--width_base)));
@@ -90,6 +91,7 @@
     background-size: cover !important;
     background-position: center !important;
     position: relative;
+    border-radius: 10px;
 }
 .card-step{
     width: calc(100vw*(916/var(--width_base))) !important;
@@ -101,6 +103,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
+    border-radius: 10px;
 }
 .text-step{
     width: calc(100vw*(415/var(--width_base)));

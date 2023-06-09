@@ -20,7 +20,6 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
 <body>
 
-  <!-- <header class="bg-green-300 text-white font-bold navbar"> -->
   <header class="navbar">
     <a href="<?php echo home_url(); ?>" style="text-decoration: none;">
       <svg class="logo" width="80" height="42" viewBox="0 0 80 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,39 +36,40 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
     </a>
     <div class="div_menu_inside">
-      <ul class="menu">
-        <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-        <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-        <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-        <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      </ul>
 
-        <div class="d-flex" id="carPlusNum">
-          <div class="carro-icon">
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+      ));
+      ?>
 
-            <svg class="icon-cart" width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
-                <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
-              </mask>
-              <g mask="url(#mask0_340_3476)">
-                <path d="M6.60427 21.3961C6.08535 21.3961 5.64113 21.2113 5.2716 20.8418C4.90206 20.4722 4.7173 20.028 4.7173 19.5091C4.7173 18.9902 4.90206 18.5459 5.2716 18.1764C5.64113 17.8069 6.08535 17.6221 6.60427 17.6221C7.12318 17.6221 7.56741 17.8069 7.93694 18.1764C8.30647 18.5459 8.49124 18.9902 8.49124 19.5091C8.49124 20.028 8.30647 20.4722 7.93694 20.8418C7.56741 21.2113 7.12318 21.3961 6.60427 21.3961ZM16.0391 21.3961C15.5202 21.3961 15.076 21.2113 14.7064 20.8418C14.3369 20.4722 14.1521 20.028 14.1521 19.5091C14.1521 18.9902 14.3369 18.5459 14.7064 18.1764C15.076 17.8069 15.5202 17.6221 16.0391 17.6221C16.558 17.6221 17.0023 17.8069 17.3718 18.1764C17.7413 18.5459 17.9261 18.9902 17.9261 19.5091C17.9261 20.028 17.7413 20.4722 17.3718 20.8418C17.0023 21.2113 16.558 21.3961 16.0391 21.3961ZM5.80231 6.30031L8.06667 11.0177H14.6711L17.2656 6.30031H5.80231ZM4.906 4.41334H18.8224C19.1841 4.41334 19.4592 4.57452 19.6479 4.89687C19.8366 5.21923 19.8445 5.54552 19.6715 5.87574L16.3222 11.914C16.1492 12.2285 15.9172 12.4723 15.6263 12.6452C15.3354 12.8182 15.017 12.9047 14.6711 12.9047H7.6421L6.60427 14.7917H17.9261V16.6786H6.60427C5.89665 16.6786 5.36201 16.3681 5.00034 15.7469C4.63867 15.1258 4.62295 14.5086 4.95317 13.8954L6.22687 11.5838L2.83033 4.41334H0.943359V2.52637H4.00968L4.906 4.41334Z" fill="#EAD2AA" />
-              </g>
-            </svg>
+      <div class="d-flex" id="carPlusNum">
+        <div class="carro-icon">
 
-          </div>
-          <?php
-          $carrito = WC()->cart->get_cart();
-          $num = 0;
-
-          foreach ($carrito as $producto_carrito => $cart_item) {
-            $num++;
-          }
-          echo '<div class="circulo p-parraf">' . $num . '</div>';
-          ?>
+          <svg class="icon-cart" width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
+              <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
+            </mask>
+            <g mask="url(#mask0_340_3476)">
+              <path d="M6.60427 21.3961C6.08535 21.3961 5.64113 21.2113 5.2716 20.8418C4.90206 20.4722 4.7173 20.028 4.7173 19.5091C4.7173 18.9902 4.90206 18.5459 5.2716 18.1764C5.64113 17.8069 6.08535 17.6221 6.60427 17.6221C7.12318 17.6221 7.56741 17.8069 7.93694 18.1764C8.30647 18.5459 8.49124 18.9902 8.49124 19.5091C8.49124 20.028 8.30647 20.4722 7.93694 20.8418C7.56741 21.2113 7.12318 21.3961 6.60427 21.3961ZM16.0391 21.3961C15.5202 21.3961 15.076 21.2113 14.7064 20.8418C14.3369 20.4722 14.1521 20.028 14.1521 19.5091C14.1521 18.9902 14.3369 18.5459 14.7064 18.1764C15.076 17.8069 15.5202 17.6221 16.0391 17.6221C16.558 17.6221 17.0023 17.8069 17.3718 18.1764C17.7413 18.5459 17.9261 18.9902 17.9261 19.5091C17.9261 20.028 17.7413 20.4722 17.3718 20.8418C17.0023 21.2113 16.558 21.3961 16.0391 21.3961ZM5.80231 6.30031L8.06667 11.0177H14.6711L17.2656 6.30031H5.80231ZM4.906 4.41334H18.8224C19.1841 4.41334 19.4592 4.57452 19.6479 4.89687C19.8366 5.21923 19.8445 5.54552 19.6715 5.87574L16.3222 11.914C16.1492 12.2285 15.9172 12.4723 15.6263 12.6452C15.3354 12.8182 15.017 12.9047 14.6711 12.9047H7.6421L6.60427 14.7917H17.9261V16.6786H6.60427C5.89665 16.6786 5.36201 16.3681 5.00034 15.7469C4.63867 15.1258 4.62295 14.5086 4.95317 13.8954L6.22687 11.5838L2.83033 4.41334H0.943359V2.52637H4.00968L4.906 4.41334Z" fill="#EAD2AA" />
+            </g>
+          </svg>
 
         </div>
-      <div class="mobile-navs">
+        <?php
+        // $carrito = WC()->cart->get_cart();
+        // $num = 0;
+        $cart_counter = WC()->cart->get_cart_contents_count();
 
+        // foreach ($carrito as $producto_carrito => $cart_item) {
+        //   $num++;
+        // }
+        echo '<div class="circulo p-parraf cart-counter">' . $cart_counter . '</div>';
+        ?>
+
+      </div>
+
+      <div class="mobile-navs">
         <div class="toggle-menu  block md:hidden">
           <svg width="29" height="21" viewBox="0 0 29 21" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path class="top" d="M26.7588 8.75H2.25879C1.2923 8.75 0.508789 9.53351 0.508789 10.5C0.508789 11.4665 1.2923 12.25 2.25879 12.25H26.7588C27.7253 12.25 28.5088 11.4665 28.5088 10.5C28.5088 9.53351 27.7253 8.75 26.7588 8.75Z" fill="#EAD2AA" />
@@ -83,12 +83,11 @@ $link_whatsapp = get_field("link_whatsapp", 5);
 
   <div id="slideoutmenu">
     <nav class="navigation">
-      <ul class="">
-        <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-        <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-        <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-        <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-      </ul>
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+      ));
+      ?>
     </nav>
     <div class="">
       <div class="redes">
@@ -103,4 +102,3 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       </div>
     </div>
   </div>
-</body>

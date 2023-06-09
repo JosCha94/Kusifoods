@@ -1,20 +1,44 @@
 <?php
 
 if (!defined('ABSPATH')) {
-  exit; // Exit if accessed directly.
+	exit; // Exit if accessed directly.
 }
 
 require(__DIR__ . "/core/core.php");
-require(__DIR__ . "/core/utils.php");
 
 WpDevKit::load_env();
 
 new WpDevKit();
 
-add_filter( 'woocommerce_get_image_size_gallery_thumbnail', function( $size ) {
+add_filter('woocommerce_get_image_size_gallery_thumbnail', function ($size) {
 	return array(
 		'width'  => 400,
 		'height' => 400,
 		'crop'   => 0,
 	);
-} );
+});
+
+
+
+
+
+function disable_woocommerce_cart_page()
+{
+
+	// Verificar si la página actual es la página del carrito
+	if (is_cart()) {
+		wp_redirect(home_url()); // Redirigir a la página de inicio o a otra URL de tu elección
+		exit();
+	}
+}
+add_action('template_redirect', 'disable_woocommerce_cart_page');
+
+
+/**
+ * Change Add to Cart text from 'añadir carrito' to 'Add to Cart'
+ */
+function cambiar_texto_boton_add_to_cart()
+{
+	return 'Add to Cart';
+}
+add_filter('woocommerce_product_add_to_cart_text', 'cambiar_texto_boton_add_to_cart');

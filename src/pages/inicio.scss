@@ -1,3 +1,17 @@
+.main-banner {
+    &::after {
+        position: absolute;
+        width: calc(100vw * (225 / var(--width_base)));
+        height: calc(100vw * (223 / var(--width_base)));
+        bottom: 0;
+        left: 0;
+        display: block;
+        content: "";
+        background-size: cover;
+        background-image: var(--bg-image);
+    }
+}
+
 .bg-main-banner {
     width: 100% !important;
     height: calc(100vw * (900 / var(--width_base)));
@@ -5,10 +19,22 @@
     background-size: cover;
     background-position: center;
     display: flex !important;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    &-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: calculate(40);
+    }
+
+    .btn-yellow {
+        position: absolute;
+        bottom: calculate(60);
+    }
 }
 
 .title-banner {
@@ -290,7 +316,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    border-radius: 14px !important;
+    border-radius: 10px !important;
 }
 
 .img-box-happy_customers {
@@ -299,11 +325,14 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-
+    border-radius: 10px !important;
 }
 
-.ico-instagram_inBox{
-    color: #fff; position: absolute; top:88%; left:4%;
+.ico-instagram_inBox {
+    color: #fff;
+    position: absolute;
+    top: 88%;
+    left: 4%;
 }
 
 .card-receta {
@@ -526,7 +555,7 @@
     width: calc(100vw * (254 / var(--width_base))) !important;
 }
 
-.card-maket a{
+.card-maket a {
     text-align: center;
 }
 
@@ -557,32 +586,34 @@
     margin: 0 0 0px !important;
     float: none;
 }
-.add-image{
+
+.add-image {
     position: absolute;
     width: calc(100vw * (225 / var(--width_base)));
     height: calc(100vw * (223 / var(--width_base)));
     bottom: 0;
     left: 0;
 }
-.img-banner-othe:after {
-    background: url('http://localhost:10043/wp-content/uploads/2023/05/Frame-1.png');
-    position: absolute;
-    width: calc(100vw * (225 / var(--width_base)));
-    height: calc(100vw * (223 / var(--width_base)));
-    bottom: 0;
-    left: 0;
-    display: block;
-    content: "";
-    background-size: cover;
-}
-.large-bottom-dark{
+
+
+.large-bottom-dark {
     width: calc(100vw * (178 / var(--width_base)));
     height: calc(100vw * (40 / var(--width_base)));
     padding: 0px !important;
 }
-.slider-productos .slick-arrow{
+
+.slider-productos .slick-arrow {
     top: 35% !important;
 }
+
 #best-sellers {
     padding-top: 77px;
-  }
+}
+
+.center-title-price .star-rating {
+    display: none !important;
+}
+
+.center-title-price h2 {
+    margin-left: 40px !important;
+}

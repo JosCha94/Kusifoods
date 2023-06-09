@@ -29,11 +29,11 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 }
 
 ?>
-<div class="div_checkout-dad">
+<div class="div_checkout-dad is-not-navbar-transparent">
 	<div class="div_checkout-child-1">
 		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
 
-		<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
+			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
 			<div class="divider-checkout"></div>
 			<div class="div-contact mb-60 ">
 				<p class="p-titulo_box color-beige">Contact Information</p>
@@ -41,7 +41,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<div class="div-checkbox">
 					<input type="checkbox" checked> <span class="p-parraf color-beige">Email me with news and offers</span>
 				</div>
-				
+
 				<!-- BTNS PARA COMPRA RAPIDA 
 				<p class="p-parraf color-beige mt-60">Express checkout</p>-->
 				<!-- <div class="div-express">
@@ -59,26 +59,26 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 
 				<!-- <div class="col2-set" id="customer_details"> -->
-					<!-- <div class="col-1"> -->
-						<?php do_action('woocommerce_checkout_billing'); ?>
-					<!-- </div> -->
-
-					<!-- <div class="col-2"> -->
-						<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
-					<!-- </div> -->					
+				<!-- <div class="col-1"> -->
+				<?php do_action('woocommerce_checkout_billing'); ?>
 				<!-- </div> -->
 
-<!-- ERRORES DEL FORM -->
-				<div id="div_errores_chk">
-						<p class="ptext-simple red">Mistakes</p>
-					<p id="p_errores" class="p-parraf red"></p>	
-					</div>
+				<!-- <div class="col-2"> -->
+				<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
+				<!-- </div> -->
+				<!-- </div> -->
 
-<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
-					<div class="div-btn-chk" style="margin-bottom:30px">
-						<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-						<button type="button" class="btn-beige w-100 btn-pay-chk">Pay</button>
-					</div>
+				<!-- ERRORES DEL FORM -->
+				<div id="div_errores_chk">
+					<p class="ptext-simple red">Mistakes</p>
+					<p id="p_errores" class="p-parraf red"></p>
+				</div>
+
+				<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
+				<div class="div-btn-chk" style="margin-bottom:30px">
+					<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
+					<a href="#" class="btn-beige w-100 btn-pay-chk">Pay</a>
+				</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 

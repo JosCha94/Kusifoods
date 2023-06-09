@@ -245,6 +245,7 @@
   background-position: center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
+  border-radius: 10px;
 }
 
 .galeria-de-img .slick-slide {
@@ -371,6 +372,12 @@
   text-decoration: underline !important;
   margin-top: calc(100vw * (8 / var(--width_base)));
   font-size: calc(100vw * (12/ var(--width_base)));
+}
+
+.part-desc {
+  small {
+    font-size: calculate(12);
+  }
 }
 
 .part-desc .add_to_cart_button,

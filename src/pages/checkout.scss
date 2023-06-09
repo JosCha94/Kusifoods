@@ -1,7 +1,7 @@
 .div_checkout-dad {
   width: 100%;
   display: flex;
-  margin-top: 0px;
+  margin-top: 30px;
   margin-bottom: 0px;
 }
 
@@ -132,9 +132,6 @@ grid-template-columns: repeat(3, 1fr);
     line-height: calc(100vw*(25/var(--width_base)));
 }
 
-
-
-
 #ipt-mailphone{
   height: calc(100vw*(40/var(--width_base)));
 }
@@ -172,4 +169,24 @@ grid-template-columns: repeat(3, 1fr);
 
 #payment{
   display: none;
+}
+
+
+.woocommerce a.remove{
+  display: block;
+  font-size: 1.5em;
+  height: 1em;
+  width: 1em;
+  text-align: center;
+  line-height: 1;
+  border-radius: 100%;
+  color: #A52312 !important;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+}
+
+.woocommerce a.remove:hover{
+  color: #A52312 !important;
+  background-color: transparent;
 }

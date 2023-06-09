@@ -8,13 +8,21 @@ import "jquery-modal/jquery.modal.min.css"
 import "jquery-modal/jquery.modal.min.js"
 //@ts-ignore
 
+//utils
+import { handleButtonAddToCart } from './utils/addToCart'
+import { handleAjaxAddtoCartButton } from './utils/getCartProductCounter'
+import { handleDeleteProductInCart } from './utils/deleteProductInCart'
+import { handleUpdateCart } from './utils/updateCart'
+
 //pages
 import './pages/product'
+import { initMenu } from './partials'
+
 
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: true,
+  autoplay: false,
   autoplaySpeed: 2000,
   arrows: true,
   prevArrow:
@@ -44,14 +52,21 @@ $(".slider-productos ul").slick({
 $(".slider-chefs").slick({
   slidesToShow: 3,
   slidesToScroll: 1,
-  autoplay: false,
-  autoplaySpeed: 2000,
+  autoplay: true,
+  autoplaySpeed: 200,
+  speed: 4000,
+  pauseOnHover: false,
+  pauseOnFocus: false,
   arrows: false,
   dots: false,
   variableWidth: false,
   centerMode: true,
   vertical: true,
   verticalSwiping: true,
+  afterChange: function (slick, currentSlide) {
+    if (currentSlide.currentSlide === currentSlide.slideCount - 1) {
+      $(".slider-market").slick("slickGoTo", 0);
+    }},
   responsive: [
     {
       breakpoint: 767,
@@ -71,8 +86,11 @@ $(".slider-chefs").slick({
 $(".slider-market").slick({
   slidesToShow: 4,
   slidesToScroll: 1,
-  autoplay: false,
-  autoplaySpeed: 2000,
+  autoplay: true,
+  autoplaySpeed: 200,  
+  speed: 4000, 
+  pauseOnHover: false, 
+  pauseOnFocus: false, 
   arrows: true,
   dots: false,
   variableWidth: true,
@@ -81,6 +99,10 @@ $(".slider-market").slick({
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
+    afterChange: function (slick, currentSlide) {
+      if (currentSlide.currentSlide === currentSlide.slideCount - 1) {
+        $(".slider-market").slick("slickGoTo", 0);
+      }}
 })
 
 //galeria-de-img
@@ -147,134 +169,132 @@ $(".slider-steps").slick({
 })
 //@ts-ignore
 
-// if ($(window).width() <= 768) {
-//   if (window.location.href.indexOf("/products/") === -1) {
-//     $(".navbar").css("background", "#262323");
-//     $(".logo path").css("fill", "#FAF5E5");
+// jQuery(document).ready(function () {
+//   if ($(window).width() > 768) {
+//     if (
+//       window.location.href.indexOf("/products/") > -1 ||
+//       window.location.href.indexOf("/recipes/") > -1 ||
+//       window.location.href.indexOf("/legales/") > -1 ||
+//       window.location.href.indexOf("/checkout/") > -1
+//     ) {
+//       $(".navbar").addClass("scrolled")
+//       $(".menu li a").addClass("scrolled")
+//       $(".logo path").css("fill", "#262323")
+//       $(".icon-cart path").css("fill", "#262323")
+//     }
+
+//     $(window).scroll(scrollFunction)
+//     function scrollFunction(urlActual) {
+//       if ($(document).scrollTop() > 80) {
+//         $(".navbar").addClass("scrolled")
+//         $(".menu li a").addClass("scrolled")
+//         $(".logo path").css("fill", "#262323")
+
+//         $(".icon-cart path").css("fill", "#262323")
+//       } else {
+//         if (
+//           window.location.href.indexOf("/products/") > -1 ||
+//           window.location.href.indexOf("/recipes/") > -1 ||
+//           window.location.href.indexOf("/legales/") > -1 ||
+//           window.location.href.indexOf("/checkout/") > -1
+//         ) {
+//         } else {
+//           $(".navbar").removeClass("scrolled")
+//           $(".menu li a").removeClass("scrolled")
+//           $(".logo path").css("fill", "#EAD2AA")
+//           $(".icon-cart path").css("fill", "#EAD2AA")
+//         }
+//       }
+//     }
 //   }
-// }
 
-// if ($(window).width() <= 768) {
-//   if (
-//     window.location.href.indexOf("/products/") > -1
-//   ){
-//     $(".navbar").css("background","#FAF5E5");
-//     $(".logo path").css("fill", "#262323");
-//     $(".icon-cart path").css("fill", "#262323");
-//     $(".toggle-menu svg path").css("fill", "#262323");
-// }}
+//   if ($(window).width() <= 768) {
+//     if (
+//       window.location.href.indexOf("/products/") > -1 ||
+//       window.location.href.indexOf("/recipes/") > -1 ||
+//       window.location.href.indexOf("/legales/") > -1 ||
+//       window.location.href.indexOf("/checkout/") > -1
+//     ) {
+//       $(".navbar").css("background", "#FAF5E5")
+//       $(".logo path").css("fill", "#262323")
+//       $(".icon-cart path").css("fill", "#262323")
+//       $(".toggle-menu svg path").css("fill", "#262323")
+//     }
 
-jQuery(document).ready(function () {
-  if ($(window).width() > 768) {
-    if (
-      window.location.href.indexOf("/products/") > -1 ||
-      window.location.href.indexOf("/recipes/") > -1 ||
-      window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1
-    ) {
-      $(".navbar").addClass("scrolled")
-      $(".menu li a").addClass("scrolled")
-      $(".logo path").css("fill", "#262323")
-      $(".icon-cart path").css("fill", "#262323")
-    }
+//     $(window).scroll(scrollFunction)
+//     function scrollFunction(urlActual) {
+//       if ($(document).scrollTop() > 80) {
+//         if (
+//           window.location.href.indexOf("/products/") > -1 ||
+//           window.location.href.indexOf("/recipes/") > -1 ||
+//           window.location.href.indexOf("/legales/") > -1 ||
+//           window.location.href.indexOf("/checkout/") > -1
+//         ) {
+//           $(".navbar").addClass("scrolledMB")
+//           $(".logo path").css("fill", "#262323")
+//           $(".icon-cart path").css("fill", "#262323")
+//           $(".toggle-menu svg path").css("fill", "#262323")
+//         } else {
+//           $(".navbar").addClass("scrolledMB")
+//           $(".logo path").css("fill", "#EAD2AA")
+//           $(".icon-cart path").css("fill", "#EAD2AA")
+//           $(".toggle-menu svg path").css("fill", "#EAD2AA")
+//         }
+//       }
+//       else {
+//         if (
+//           window.location.href.indexOf("/products/") > -1 ||
+//           window.location.href.indexOf("/recipes/") > -1 ||
+//           window.location.href.indexOf("/legales/") > -1 ||
+//           window.location.href.indexOf("/checkout/") > -1
+//         ) {
+//         } else {
+//           $(".navbar").removeClass("scrolledMB")
+//           $(".logo path").css("fill", "#EAD2AA")
+//           $(".icon-cart path").css("fill", "#EAD2AA")
+//           $(".toggle-menu svg path").css("fill", "#EAD2AA")
+//         }
+//       }
+//     }
+//   }
+// })
 
-    $(window).scroll(scrollFunction)
-    function scrollFunction(urlActual) {
-      if ($(document).scrollTop() > 80) {
-        $(".navbar").addClass("scrolled")
-        $(".menu li a").addClass("scrolled")
-        $(".logo path").css("fill", "#262323")
-
-        $(".icon-cart path").css("fill", "#262323")
-      } else {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-        } else {
-          $(".navbar").removeClass("scrolled")
-          $(".menu li a").removeClass("scrolled")
-          $(".logo path").css("fill", "#EAD2AA")
-          $(".icon-cart path").css("fill", "#EAD2AA")
-        }
-      }
-    }
-  }
-
-  if ($(window).width() <= 768) {
-    if (
-      window.location.href.indexOf("/products/") > -1 ||
-      window.location.href.indexOf("/recipes/") > -1 ||
-      window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1
-    ) {
-      $(".navbar").css("background", "#FAF5E5")
-      $(".logo path").css("fill", "#262323")
-      $(".icon-cart path").css("fill", "#262323")
-      $(".toggle-menu svg path").css("fill", "#262323")
-    }
-
-    $(window).scroll(scrollFunction)
-    function scrollFunction(urlActual) {
-      if ($(document).scrollTop() > 80) {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-          $(".navbar").addClass("scrolledMB")
-          $(".logo path").css("fill", "#262323")
-          $(".icon-cart path").css("fill", "#262323")
-          $(".toggle-menu svg path").css("fill", "#262323")
-        } else {
-          $(".navbar").addClass("scrolledMB")
-          $(".logo path").css("fill", "#EAD2AA")
-          $(".icon-cart path").css("fill", "#EAD2AA")
-          $(".toggle-menu svg path").css("fill", "#EAD2AA")
-        }
-      }
-      else {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-        } else {
-          $(".navbar").removeClass("scrolledMB")
-          $(".logo path").css("fill", "#EAD2AA")
-          $(".icon-cart path").css("fill", "#EAD2AA")
-          $(".toggle-menu svg path").css("fill", "#EAD2AA")
-        }
-      }
-    }
-  }
-})
-
-
-function cambiar_menu() {
-  if (
-    window.location.href.indexOf("/products/") > -1 ||
-    window.location.href.indexOf("/recipes/") > -1 ||
-    window.location.href.indexOf("/legales/") > -1
-  ) {
-    $(".navbar").addClass("scrolled")
-    $(".menu li a").addClass("scrolled")
-    $(".logo path").css("fill", "#262323")
-  }
-}
 
 //@ts-ignore
 jQuery(document).ready(function () {
-  cambiar_menu()
 
-  $(".toggle-menu").click(function () {
-    $("#slideoutmenu").toggleClass("active-menu")
-    $(this).toggleClass("active-svg")
-  })
+  /**
+   * Inicializamos el menu del header
+   */
+  initMenu()
+
+  /**
+   * Inicializamos esuchas de los botones
+   * para añadir al carrito por FETCH
+   */
+  //handleButtonAddToCart()
+
+
+  /**
+   * Inicializamos los eventos click de los botones ajax_add_to_cart
+   * para luego actular el carrito
+   */
+  handleAjaxAddtoCartButton()
+
+  /**
+   * Inicializamos los eventos click de los botones
+   * de eliminacion de pructos en carrito
+   * para luego actualizar el carrito
+   */
+  handleDeleteProductInCart()
+
+  /**
+   * 
+   */
+  handleUpdateCart()
+
+
+
   $(".close-btn").click(function () {
     $("#slideoutmenu").toggleClass("active-menu")
   })
@@ -294,6 +314,22 @@ jQuery(".arrow-cat").on("mouseover", function () {
   jQuery(this).parent().find(".op-text").css("opacity", "1")
   jQuery(this).parent().find(".op-text p").slideDown("slow")
   jQuery(this).css("display", "none")
+})
+
+jQuery(".pdt").on("mouseover", function () {
+  jQuery(".col-links-prod").css("display", "none")
+  jQuery(".col-links-prod").css("visibility", "hidden")
+  jQuery(".op-text").css("opacity", "0.25")
+  jQuery(".op-text p").css("display", "-webkit-box")
+  jQuery(".op-text p").css("-webkit-line-clamp", "3")
+  jQuery(".pdt").css("display", "flex")
+  jQuery(this).parent().find(".col-links-prod").css("display", "flex")
+  jQuery(this).parent().find(".col-links-prod").css("visibility", "visible")
+  jQuery(this).parent().find(".op-text p").css("-webkit-line-clamp", "100")
+  jQuery(this).parent().find(".op-text p").css("cursor", "pointer")
+  jQuery(this).parent().find(".op-text").css("opacity", "1")
+  jQuery(this).parent().find(".op-text p").slideDown("slow")
+
 })
 //@ts-ignore
 jQuery(".combo-products").on("change", function () {
@@ -324,7 +360,7 @@ jQuery(".btn_send").on("click", function () {
   if (!seleccionado) {
     msj_stars
       .css("display", "block")
-      .text("Por favor, seleccione una puntuación.")
+      .text("Please select a score.")
     return false
   } else {
     radioButtons.eq(0).parent().css("border", "none")
@@ -335,7 +371,7 @@ jQuery(".btn_send").on("click", function () {
     comment.css("border", "1px solid #A52312")
     msj_comment
       .css("display", "block")
-      .text("Por favor, escriba un comentario.")
+      .text("Please write a comment.")
     return false
   } else {
     comment.css("border", "none")
@@ -344,7 +380,9 @@ jQuery(".btn_send").on("click", function () {
 
   if ($.trim(author.val()).length === 0) {
     author.css("border", "1px solid #A52312")
-    msj_author.css("display", "block").text("Por favor, ingrese su nombre.")
+    msj_author
+      .css("display", "block")
+      .text("Please enter your name.")
     return false
   } else {
     author.css("border", "none")
@@ -355,7 +393,7 @@ jQuery(".btn_send").on("click", function () {
     email.css("border", "1px solid #A52312")
     msj_email
       .css("display", "block")
-      .text("Por favor, ingrese un correo electrónico válido.")
+      .text("Please enter a valid email.")
     return false
   } else {
     email.css("border", "none")
@@ -533,10 +571,10 @@ jQuery(".btn-pay-chk").on("click", function () {
   }
 })
 
-jQuery(".add_to_cart_button").on("click", function () {
-  jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
+// jQuery(".add_to_cart_button").on("click", function () {
+//   jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
 
-})
+// })
 
 jQuery(document).ready(function () {
   if ((window.location.pathname.indexOf("/cart/") > -1)) {
