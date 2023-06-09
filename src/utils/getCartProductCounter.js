@@ -1,4 +1,4 @@
-import { getCartProductCounter, updateCartQtyIcon, getAjaxTotalProductInCart } from './getCartTotalCounter'
+import { getAjaxTotalProductInCart } from './getCartTotalCounter'
 
 export function handleAjaxAddtoCartButton() {
   const buttons = document.querySelectorAll('.ajax_add_to_cart')
