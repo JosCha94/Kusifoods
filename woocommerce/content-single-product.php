@@ -103,7 +103,10 @@ if (post_password_required()) {
 			 */
 			// do_action('woocommerce_single_product_summary');
 
-			// echo $product_id;
+			$pdts = wc_get_products(array(
+				'limit' => -1,
+			));
+
 			$product_id = get_the_ID();
 			$args = array(
 				'post_type'      => 'product',
@@ -130,32 +133,68 @@ if (post_password_required()) {
 
 
 					echo '<h1 class=" p-titulo_producto color-beige-web product_title entry-title mrg-b-29">' . $product_name . '</h1>';
-					echo '<p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>' . $product_price . '</bdi></span></p>';
-
 					echo '<div class="woocommerce-product-details__short-description">
 					<p>' . $product_desrip . '</p></div>';
 
-					echo '<select class="combo-products">
-					<option data-href="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/">Yellow Chili Hot Sauce</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/limo-chili-hot-sauce/">Limo Chili Hot Sauce</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-marinade/">Peruvian Marinade</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-bbq-rub/">Peruvian BBQ Rub</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-furikake/">Peruvian Furikake</option>
-				</select>';
+					echo '<p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>' . $product_price . '</bdi></span></p>';
 
-					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">
+					echo '<select class="combo-products">';
+					foreach ($pdts as $producto) {
+						$producto_name = $producto->get_name();
+						$producto_url = $producto->get_permalink();
+				
+						echo '<option data-href="' . $producto_url . '"' . ($producto_name == $product_name ? ' selected' : '') . '>' . $producto_name . '</option>';
 
-					<div class="quantity">
-						<label class="screen-reader-text" for="quantity_64828fc54a924">' . $product_name . '</label>
-						<input type="number" id="quantity_64828fc54a924" class="input-text qty text" name="quantity" value="1" title="Qty" size="4" min="1" max="" step="1" placeholder="" inputmode="numeric" autocomplete="off">
-					</div>
+					}
+				echo'</select>';
 
-					<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button">Add to cart</button>
+					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">';
 
-				</form>';
+					// ------------------IPT NUMBER
+					echo '<div class="div_cantidad_dad quantity" >';
 
+					echo '<div class="div_cantidad_child">';
+					echo '	<span class="p-parraf">Quantity</span>';
+					echo '</div>';
+					echo '<div class="divider_vertical"></div>';
+
+					echo '<div class="div_cantidad_child2">';
+					echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad"><svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"/>
+  </svg>
+  </button>';
+
+					echo '<input type="number" id="quantity_' . $product_id . '" class="input-text qty text ipt_cantidad" name="quantity"  value="1" min="1" max="" step="1">';
+
+					echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
+  </svg>
+  </button>';
+					echo '</div>';
+					echo '</div>';
+
+					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart">Add to cart</button>';
+
+					echo '</form>';
+
+					echo "<script>
+   							const iptCantidad" . $product_id . " = document.querySelector('#quantity_" . $product_id . "');
+   							const menosBtn" . $product_id . " = document.querySelector('#menos" . $product_id . "');
+   							const masBtn" . $product_id . " = document.querySelector('#mas" . $product_id . "');
+
+    						menosBtn" . $product_id . ".addEventListener('click', () => {
+    						    if (iptCantidad" . $product_id . ".value > 0) {
+    						        iptCantidad" . $product_id . ".value--;
+									}
+    						});
+
+						    masBtn" . $product_id . ".addEventListener('click', () => {
+						        iptCantidad" . $product_id . ".value++;
+							
+						    });
+						</script>";
+					// ------------------
 					echo '<div class="product_meta">';
-
 					if (!empty($product_categories)) {
 						foreach ($product_categories as $category) {
 							$Categoria = $category->name . ', ';
@@ -173,46 +212,6 @@ if (post_password_required()) {
 			wp_reset_postdata();
 
 			?>
-			<!-- <div class="summary entry-summary card-detail-product" style="background-color:#edab35 "> -->
-			<!-- <h1 class=" p-titulo_producto color-beige-web product_title entry-title mrg-b-29"><?php $product_name ?></h1> -->
-			<!-- <div class="woocommerce-product-rating">
-				<div class="star-rating" role="img" aria-label="Rated 3.00 out of 5"><span style="width:60%">Rated <strong class="rating">3.00</strong> out of 5 based on <span class="rating">4</span> customer ratings</span></div> <a href="#reviews" class="woocommerce-review-link" rel="nofollow">(<span class="count">4</span> customer reviews)</a>
-			</div> -->
-
-			<!-- <p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span><?php $product_price ?></bdi></span></p> -->
-			<!-- <div class="woocommerce-product-details__short-description">
-					<p>Like magic powders just drop it in your pokes, rice dishes, mashed potatoes, cooked vegetables, salads, any meat, and the list goes on. You will get an amazing flavor boost.</p>
-				</div> -->
-
-			<!-- <select class="combo-products">
-					<option data-href="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/">Yellow Chili Hot Sauce</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/limo-chili-hot-sauce/">Limo Chili Hot Sauce</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-marinade/">Peruvian Marinade</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-bbq-rub/">Peruvian BBQ Rub</option>
-					<option data-href="http://localhost/WORDPRESS/apros/product/peruvian-furikake/">Peruvian Furikake</option>
-				</select> -->
-			<!-- <form class="cart" action="http://localhost/WORDPRESS/apros/product/yellow-chili-hot-sauce/" method="post" enctype="multipart/form-data">
-
-					<div class="quantity">
-						<label class="screen-reader-text" for="quantity_64828fc54a924">Yellow Chili Hot Sauce quantity</label>
-						<input type="number" id="quantity_64828fc54a924" class="input-text qty text" name="quantity" value="1" title="Qty" size="4" min="1" max="" step="1" placeholder="" inputmode="numeric" autocomplete="off">
-					</div>
-
-					<button type="submit" name="add-to-cart" value="173" class="single_add_to_cart_button button alt wp-element-button">Add to cart</button>
-
-				</form> -->
-
-
-			<!-- <div class="product_meta">
-
-
-
-					<span class="posted_in">Category: <a href="http://localhost/WORDPRESS/apros/product-category/sauces/" rel="tag">Sauces</a></span>
-
-
-				</div> -->
-
-			<!-- </div> -->
 		</div>
 	</div>
 	<?php
