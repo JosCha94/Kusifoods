@@ -437,7 +437,8 @@
   background-color: #fff;
   padding: 5px;
   width: calc(100vw * 359 / var(--width_base)) !important;
-  margin-right: calc(100vw * (30 / var(--width_base))) !important;
+  margin-right: calc(100vw * (20 / var(--width_base))) !important;
+  border-radius: 4px;
 }
 
 .div_cantidad_child3 {
@@ -451,6 +452,7 @@
 
 .div_cantidad_child4 {
   display: flex;
+  align-items: center;
   justify-content: center;
   width: 49%;
   height: 100%;
