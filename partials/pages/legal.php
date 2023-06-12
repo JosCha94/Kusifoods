@@ -1,4 +1,4 @@
-<div class="bg-beige contenedor_legales_principal">
+<div class="bg-beige contenedor_legales_principal is-not-navbar-transparent">
 <?php
             $titulo = get_field("titulo_legal");
 
