@@ -100,3 +100,8 @@ footer form{
 .mrg-b-10{
     margin-bottom: calc(100vw*(10/var(--width_base))) !important;
 }
+
+.wpcf7-response-output{
+    position: absolute;
+    width: 42%;
+}
