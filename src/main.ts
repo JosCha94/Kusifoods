@@ -33,6 +33,7 @@ $(".main-banner").not(".img-banner-other").slick({
   fade: false,
   cssEase: "linear",
 });
+
 //@ts-ignore
 $(".slider-productos ul").slick({
   slidesToShow: 3,
