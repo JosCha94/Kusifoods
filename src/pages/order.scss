@@ -1,0 +1,32 @@
+.woocommerce-order{
+    margin-top: calc(100vw*(150/var(--width_base)));
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Larken';
+}
+.woocommerce-thankyou-order-received{
+    font-family: 'Larken';
+    font-size: calc(100vw*(24/var(--width_base)));
+    padding-bottom:  calc(100vw*(45/var(--width_base)));
+    font-weight: 700;
+}
+.woocommerce-order-details__title{
+    font-style: normal;
+    font-weight: 700;
+    font-size: calc(100vw * 24 / var(--width_base)) !important;
+    line-height: calc(100vw * 25 / var(--width_base)) !important;
+    font-family: 'Larken';
+}
+.woocommerce ul.order_details, .shop_table{
+    font-family: 'Inter';
+    color: var(--color-negro);
+}
+#post-11{
+    background-color: var(--color-beige-web);
+}
+.woocommerce-order-details{
+    margin-bottom: calc(100vw*(150/var(--width_base)));
+}
