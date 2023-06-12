@@ -115,19 +115,18 @@
   }
 
   .div_cantidad_dad {
-    width: calc(100vw * (359 / var(--width_base))) !important;
+    // width: calc(100vw * (359 / var(--width_base))) !important;
     display: flex;
-    // justify-content: space-between;
+    border-radius: 4px;
     margin-bottom: 15px;
     background-color: #fff;
     padding: 5px;
     width: 100%;
-    height: 40px;
+    height: calc(100vw * (40 / var(--width_base))) !important;
   }
 
   .div_cantidad_child {
-    width: calc(100vw * (179.5 / var(--width_base))) !important;
-  
+    width: 50% !important;  
     display: flex;
             align-items: center;
             justify-content: center;
@@ -135,7 +134,7 @@
   }
   
   .div_cantidad_child2 {
-    width: calc(100vw * (179.5 / var(--width_base))) !important;
+    width: 49% !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
