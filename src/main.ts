@@ -317,6 +317,7 @@ jQuery(".pdt").on("mouseover", function () {
   jQuery(".op-text").css("opacity", "0.25");
   jQuery(".op-text p").css("display", "-webkit-box");
   jQuery(".op-text p").css("-webkit-line-clamp", "3");
+  jQuery(".arrow-cat").css("display", "block");
   jQuery(".pdt").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
