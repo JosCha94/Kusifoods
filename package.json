@@ -38,7 +38,7 @@
     "page.php",
     "style.css",
     "page-templates/**/*",
-    "partials/**/*",
+    "public/**/*",
     "woocommerce/**/*",
     "single-recipes.php",
     "screenshot.png"
