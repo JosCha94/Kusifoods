@@ -31,7 +31,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 ?>
 <div class="div_checkout-dad is-not-navbar-transparent">
 	<div class="div_checkout-child-1">
-		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data" onsubmit="cleanFormChk()">
 
 			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
 			<div class="divider-checkout"></div>

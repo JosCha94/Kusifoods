@@ -460,18 +460,19 @@ jQuery(document).ready(function () {
   }
 });
 
+// Validation of form checkout errors
+let country = $("#billing_country");
+let f_name = $("#billing_first_name");
+let l_name = $("#billing_last_name");
+let address = $("#billing_address_1");
+let city = $("#billing_city");
+let state = $("#billing_state");
+let zip = $("#billing_postcode");
+let phone = $("#billing_phone");
+let mail = $("#billing_email");
+
 jQuery(".btn-pay-chk").on("click", function () {
   let p_errores = $("#p_errores");
-
-  let country = $("#billing_country");
-  let f_name = $("#billing_first_name");
-  let l_name = $("#billing_last_name");
-  let address = $("#billing_address_1");
-  let city = $("#billing_city");
-  let state = $("#billing_state");
-  let zip = $("#billing_postcode");
-  let phone = $("#billing_phone");
-  let mail = $("#billing_email");
 
   let fild_state = $("#billing_state_field");
   let fild_zip = $("#billing_postcode_field");
@@ -557,11 +558,12 @@ jQuery(".btn-pay-chk").on("click", function () {
   }
 });
 
-// jQuery(".add_to_cart_button").on("click", function () {
-//   jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
+// Clean form checkout
+function cleanFormChk() {
+  f_name.val("");
+}
 
-// })
-
+// style for cart view
 jQuery(document).ready(function () {
   if (window.location.pathname.indexOf("/cart/") > -1) {
     jQuery(".div_inside-modalCar").css("background", "#FAF5E5");
@@ -576,6 +578,7 @@ jQuery(document).ready(function () {
   }
 });
 
+// diplay checkout button in cart modal
 jQuery(".icon-cart").on("click", function () {
   if (jQuery(".cart-counter").text() == "0") {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "none ");
@@ -583,4 +586,3 @@ jQuery(".icon-cart").on("click", function () {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "block ");
   }
 });
-
