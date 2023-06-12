@@ -92,7 +92,9 @@
 
 .combo-products {
   margin-top: calc(100vw * (28 / var(--width_base)));
-  background: #fff url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png") no-repeat;
+  background: #fff
+    url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png")
+    no-repeat;
   background-position: right calc(100vw * (15 / var(--width_base))) top 50%;
   width: calc(100vw * (583 / var(--width_base))) !important;
   height: calc(100vw * (50 / var(--width_base))) !important;
@@ -307,7 +309,6 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-
 }
 
 .mrg-40 {
@@ -371,7 +372,7 @@
   color: var(--color-beige-web) !important;
   text-decoration: underline !important;
   margin-top: calc(100vw * (8 / var(--width_base)));
-  font-size: calc(100vw * (12/ var(--width_base)));
+  font-size: calc(100vw * (12 / var(--width_base)));
 }
 
 .part-desc {
@@ -419,6 +420,53 @@
   opacity: 0.25;
 }
 
-.div-after_BP{
-  display: flex; justify-content:space-between; padding:1% 5%;
+.div-after_BP {
+  display: flex;
+  justify-content: space-between;
+  padding: 1% 5%;
 }
+
+.added_to_cart.wc-forward {
+  display: none;
+}
+
+.div_cantidad_dad2 {
+  height: calc(100vw * 40 / var(--width_base)) !important;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 5px;
+  width: calc(100vw * 359 / var(--width_base)) !important;
+  margin-right: calc(100vw * (20 / var(--width_base))) !important;
+  border-radius: 4px;
+}
+
+.div_cantidad_child3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 50%;
+
+}
+
+.div_cantidad_child4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49%;
+  height: 100%;
+}
+.div_cantidad_child4-2 {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  // justify-content: space-between;
+  // height: 100%;
+  // margin: auto;
+}
+
+.btn_cantidad svg{
+  height:calc(100vw * (20 / var(--width_base))) !important;
+}
+

@@ -151,25 +151,27 @@ if (post_password_required()) {
 					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">';
 
 					// ------------------IPT NUMBER
-					echo '<div class="div_cantidad_dad quantity" >';
+					echo '<div class="div_cantidad_dad2 quantity" >';
 
-					echo '<div class="div_cantidad_child">';
+					echo '<div class="div_cantidad_child3">';
 					echo '	<span class="p-parraf">Quantity</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical"></div>';
 
-					echo '<div class="div_cantidad_child2">';
+					echo '<div class="div_cantidad_child4">';
+					echo '<div class="div_cantidad_child4-2">';
 					echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad"><svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"/>
   </svg>
   </button>';
 
-					echo '<input type="number" id="quantity_' . $product_id . '" class="input-text qty text ipt_cantidad" name="quantity"  value="1" min="1" max="" step="1">';
+					echo '<input type="number" id="quantity_' . $product_id . '" class="input-text qty text ipt_cantidad ptext-simple" name="quantity"  value="1" min="1" max="" step="1">';
 
 					echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
   </svg>
   </button>';
+  echo '</div>';
 					echo '</div>';
 					echo '</div>';
 
