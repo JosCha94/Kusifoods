@@ -6,6 +6,7 @@
     flex-direction: column;
     align-items: center;
     font-family: 'Larken';
+    padding-bottom: calc(100vw*(100/var(--width_base)));
 }
 .woocommerce-thankyou-order-received{
     font-family: 'Larken';
