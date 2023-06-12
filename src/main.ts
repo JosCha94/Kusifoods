@@ -586,3 +586,12 @@ jQuery(document).ready(function () {
     jQuery(".div_inside-modalCar").css("margin-right", "auto")
   }
 })
+
+jQuery(".icon-cart").on("click",function(){
+  if (jQuery(".cart-counter").text() == "0") {
+    jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "none "); 
+  }else{
+    jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "block "); 
+  }
+  
+})
