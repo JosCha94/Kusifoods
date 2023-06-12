@@ -584,9 +584,3 @@ jQuery(".icon-cart").on("click", function () {
   }
 });
 
-jQuery(".remove").on("click", function () {
-  // if (jQuery(".cart-counter").text() == "0") {
-    window.location.href = window.location.pathname+"/products/";
-  // }
-});
-
