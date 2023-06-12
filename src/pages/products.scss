@@ -149,23 +149,28 @@
   cursor: pointer !important;
 }
 
-.pp {
+.pdt {
   cursor: pointer !important;
 }
 
 .col-links-prod .btn-trans:hover {
   background-color: #262323;
-  color: #fff;
+  color: var(--color-beige-web);
 }
-
-.col-links-prod .btn-trans:hover + .add_to_cart_button {
-  text-decoration: line-through !important;
-  }
 
   .p-parraf_pdts{
     font-family: 'Inter';
     font-style: normal;
     font-weight: 500;
-    font-size: calc(100vw*(15/var(--width_base)));
+    font-size: calc(100vw*(19/var(--width_base)));
     line-height: calc(100vw*(25/var(--width_base)));
+}
+
+
+.card-list-cat .add_to_cart_button{
+  color: var(--color-beige-web) !important;
+}
+
+.card-list-cat .add_to_cart_button:hover{
+  text-decoration: underline !important;
 }

@@ -21,8 +21,9 @@ import { initMenu } from "./partials";
 $(".main-banner").not(".img-banner-other").slick({
   slidesToShow: 1,
   slidesToScroll: 1,
-  autoplay: false,
-  autoplaySpeed: 2000,
+  autoplay: true,
+  autoplaySpeed: 6000,
+  speed:4000,
   arrows: true,
   prevArrow:
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
@@ -32,6 +33,7 @@ $(".main-banner").not(".img-banner-other").slick({
   fade: false,
   cssEase: "linear",
 });
+
 //@ts-ignore
 $(".slider-productos ul").slick({
   slidesToShow: 3,
@@ -52,7 +54,7 @@ $(".slider-chefs").slick({
   slidesToShow: 3,
   slidesToScroll: 1,
   autoplay: true,
-  autoplaySpeed: 200,
+  autoplaySpeed: 1,
   speed: 4000,
   pauseOnHover: false,
   pauseOnFocus: false,
@@ -87,7 +89,7 @@ $(".slider-market").slick({
   slidesToShow: 4,
   slidesToScroll: 1,
   autoplay: true,
-  autoplaySpeed: 200,
+  autoplaySpeed: 0,
   speed: 4000,
   pauseOnHover: false,
   pauseOnFocus: false,
@@ -168,96 +170,6 @@ $(".slider-steps").slick({
     },
   ],
 });
-//@ts-ignore
-
-jQuery(document).ready(function () {
-  if ($(window).width() > 768) {
-    if (
-      window.location.href.indexOf("/products/") > -1 ||
-      window.location.href.indexOf("/recipes/") > -1 ||
-      window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1
-    ) {
-      $(".navbar").addClass("scrolled");
-      $(".menu li a").addClass("scrolled");
-      $(".logo path").css("fill", "#262323");
-      $(".icon-cart path").css("fill", "#262323");
-    }
-
-    $(window).scroll(scrollFunction);
-    function scrollFunction(urlActual) {
-      if ($(document).scrollTop() > 80) {
-        $(".navbar").addClass("scrolled");
-        $(".menu li a").addClass("scrolled");
-        $(".logo path").css("fill", "#262323");
-
-        $(".icon-cart path").css("fill", "#262323");
-      } else {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-        } else {
-          $(".navbar").removeClass("scrolled");
-          $(".menu li a").removeClass("scrolled");
-          $(".logo path").css("fill", "#EAD2AA");
-          $(".icon-cart path").css("fill", "#EAD2AA");
-        }
-      }
-    }
-  }
-
-  if ($(window).width() <= 768) {
-    if (
-      window.location.href.indexOf("/products/") > -1 ||
-      window.location.href.indexOf("/recipes/") > -1 ||
-      window.location.href.indexOf("/legales/") > -1 ||
-      window.location.href.indexOf("/checkout/") > -1
-    ) {
-      $(".navbar").css("background", "#FAF5E5");
-      $(".logo path").css("fill", "#262323");
-      $(".icon-cart path").css("fill", "#262323");
-      $(".toggle-menu svg path").css("fill", "#262323");
-    }
-
-    $(window).scroll(scrollFunction);
-    function scrollFunction(urlActual) {
-      if ($(document).scrollTop() > 80) {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-          $(".navbar").addClass("scrolledMB");
-          $(".logo path").css("fill", "#262323");
-          $(".icon-cart path").css("fill", "#262323");
-          $(".toggle-menu svg path").css("fill", "#262323");
-        } else {
-          $(".navbar").addClass("scrolledMB");
-          $(".logo path").css("fill", "#EAD2AA");
-          $(".icon-cart path").css("fill", "#EAD2AA");
-          $(".toggle-menu svg path").css("fill", "#EAD2AA");
-        }
-      } else {
-        if (
-          window.location.href.indexOf("/products/") > -1 ||
-          window.location.href.indexOf("/recipes/") > -1 ||
-          window.location.href.indexOf("/legales/") > -1 ||
-          window.location.href.indexOf("/checkout/") > -1
-        ) {
-        } else {
-          $(".navbar").removeClass("scrolledMB");
-          $(".logo path").css("fill", "#EAD2AA");
-          $(".icon-cart path").css("fill", "#EAD2AA");
-          $(".toggle-menu svg path").css("fill", "#EAD2AA");
-        }
-      }
-    }
-  }
-});
 
 //@ts-ignore
 jQuery(document).ready(function () {
@@ -317,6 +229,7 @@ jQuery(".pdt").on("mouseover", function () {
   jQuery(".op-text").css("opacity", "0.25");
   jQuery(".op-text p").css("display", "-webkit-box");
   jQuery(".op-text p").css("-webkit-line-clamp", "3");
+  jQuery(".arrow-cat").css("display", "block");
   jQuery(".pdt").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("display", "flex");
   jQuery(this).parent().find(".col-links-prod").css("visibility", "visible");
@@ -460,18 +373,19 @@ jQuery(document).ready(function () {
   }
 });
 
+// Validation of form checkout errors
+let country = $("#billing_country");
+let f_name = $("#billing_first_name");
+let l_name = $("#billing_last_name");
+let address = $("#billing_address_1");
+let city = $("#billing_city");
+let state = $("#billing_state");
+let zip = $("#billing_postcode");
+let phone = $("#billing_phone");
+let mail = $("#billing_email");
+
 jQuery(".btn-pay-chk").on("click", function () {
   let p_errores = $("#p_errores");
-
-  let country = $("#billing_country");
-  let f_name = $("#billing_first_name");
-  let l_name = $("#billing_last_name");
-  let address = $("#billing_address_1");
-  let city = $("#billing_city");
-  let state = $("#billing_state");
-  let zip = $("#billing_postcode");
-  let phone = $("#billing_phone");
-  let mail = $("#billing_email");
 
   let fild_state = $("#billing_state_field");
   let fild_zip = $("#billing_postcode_field");
@@ -557,11 +471,12 @@ jQuery(".btn-pay-chk").on("click", function () {
   }
 });
 
-// jQuery(".add_to_cart_button").on("click", function () {
-//   jQuery(".add_to_cart_button").removeClass("ajax_add_to_cart")
+// Clean form checkout
+function cleanFormChk() {
+  f_name.val("");
+}
 
-// })
-
+// style for cart view
 jQuery(document).ready(function () {
   if (window.location.pathname.indexOf("/cart/") > -1) {
     jQuery(".div_inside-modalCar").css("background", "#FAF5E5");
@@ -576,6 +491,7 @@ jQuery(document).ready(function () {
   }
 });
 
+// diplay checkout button in cart modal
 jQuery(".icon-cart").on("click", function () {
   if (jQuery(".cart-counter").text() == "0") {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "none ");
@@ -583,10 +499,3 @@ jQuery(".icon-cart").on("click", function () {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "block ");
   }
 });
-
-jQuery(".remove").on("click", function () {
-  // if (jQuery(".cart-counter").text() == "0") {
-    window.location.href = window.location.pathname+"/products/";
-  // }
-});
-

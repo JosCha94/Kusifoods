@@ -61,12 +61,19 @@ p {
 }
 
 /*TEXTOS*/
-.p-parraf,
 footer form input[type=email] {
     font-family: 'Inter';
     font-style: normal;
     font-weight: 300;
     font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+}
+
+.p-parraf{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(17/var(--width_base)));
     line-height: calc(100vw*(25/var(--width_base)));
 }
 
