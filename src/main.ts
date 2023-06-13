@@ -23,7 +23,7 @@ $(".main-banner").not(".img-banner-other").slick({
   slidesToScroll: 1,
   autoplay: true,
   autoplaySpeed: 6000,
-  speed:4000,
+  speed: 4000,
   arrows: true,
   prevArrow:
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
@@ -500,3 +500,9 @@ jQuery(".icon-cart").on("click", function () {
   }
 });
 
+// change address link on btn see all
+jQuery(document).ready(function () {
+  jQuery(
+    ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
+  ).attr("href", window.location.pathname + "/products/");
+});
