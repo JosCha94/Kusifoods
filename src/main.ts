@@ -23,7 +23,7 @@ $(".main-banner").not(".img-banner-other").slick({
   slidesToScroll: 1,
   autoplay: true,
   autoplaySpeed: 6000,
-  speed:4000,
+  speed: 4000,
   arrows: true,
   prevArrow:
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
@@ -245,6 +245,7 @@ jQuery(".combo-products").on("change", function () {
 });
 
 //@ts-ignore
+// ----- validation form reviews----
 jQuery(".btn_send").on("click", function () {
   let radioButtons = $('[name="rating"]');
   let comment = $("#comment");
@@ -306,6 +307,7 @@ function EmailValido(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+// -----end validation form reviews-------------
 //@ts-ignore
 jQuery(".changeRecipe").on("change", function () {
   let class_select_r = jQuery(this).val();
@@ -358,6 +360,7 @@ jQuery(".carro-icon").on("click", function () {
   jQuery(".vi-wcaio-sidebar-cart-icon-wrap").click();
 });
 
+// change Placeholder from form chk inputs
 jQuery(document).ready(function () {
   let shop_table = $(".shop_table");
   let city = $("#billing_city");
@@ -378,6 +381,7 @@ let country = $("#billing_country");
 let f_name = $("#billing_first_name");
 let l_name = $("#billing_last_name");
 let address = $("#billing_address_1");
+let address2 = $("#billing_address_2");
 let city = $("#billing_city");
 let state = $("#billing_state");
 let zip = $("#billing_postcode");
@@ -472,9 +476,16 @@ jQuery(".btn-pay-chk").on("click", function () {
 });
 
 // Clean form checkout
-function cleanFormChk() {
+jQuery(document).ready(function () {
   f_name.val("");
-}
+  l_name.val("");
+  address.val("");
+  address2.val("");
+  city.val("");
+  zip.val("");
+  phone.val("");
+  mail.val("");
+});
 
 // style for cart view
 jQuery(document).ready(function () {
@@ -498,4 +509,11 @@ jQuery(".icon-cart").on("click", function () {
   } else {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "block ");
   }
+});
+
+// change address link on btn see all
+jQuery(document).ready(function () {
+  jQuery(
+    ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
+  ).attr("href", window.location.pathname + "/products/");
 });
