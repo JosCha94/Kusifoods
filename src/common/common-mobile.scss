@@ -35,9 +35,13 @@
   }
 
   /*TEXTOS*/
-  .p-parraf,
   footer form input[type="email"] {
     font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+  }
+
+  .p-parraf{
+    font-size: calc(100vw * (15 / var(--width_base)));
     line-height: calc(100vw * (20 / var(--width_base)));
   }
   /*TITULO BOX*/
