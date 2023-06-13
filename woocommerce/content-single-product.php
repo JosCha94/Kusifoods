@@ -87,6 +87,7 @@ if (post_password_required()) {
 
 			</div>
 		<?php endif ?>
+		<!-- .............CARD PDT.............. -->
 		<div class="summary entry-summary card-detail-product" style="background-color:<?php echo $color; ?> ">
 			<?php
 			/**
@@ -150,15 +151,15 @@ if (post_password_required()) {
 					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">';
 
 					// ------------------IPT NUMBER
-					echo '<div class="div_cantidad_dad2 quantity" >';
+					echo '<div class="div_cantidad_dad_pdt quantity" >';
 
-					echo '<div class="div_cantidad_child3">';
+					echo '<div class="div_cantidad_child_pdt mov-hidden ">';
 					echo '	<span class="p-parraf">Quantity</span>';
 					echo '</div>';
-					echo '<div class="divider_vertical"></div>';
+					echo '<div class="divider_vertical mov-hidden "></div>';
 
-					echo '<div class="div_cantidad_child4">';
-					echo '<div class="div_cantidad_child4-2">';
+					echo '<div class="div_cantidad_child2_pdt">';
+					echo '<div class="div_cantidad_child2-1_pdt">';
 					echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad"><svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"/>
   </svg>
@@ -214,6 +215,7 @@ if (post_password_required()) {
 
 			?>
 		</div>
+			<!-- ........................... -->
 	</div>
 	<?php
 	/**
