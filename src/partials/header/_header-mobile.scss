@@ -160,6 +160,10 @@
       }
     }
   }
+  
+  .div_menu_inside{
+    margin-right: calc(100vw * 85 / var(--width_base));
+  }
 }
 
 /*

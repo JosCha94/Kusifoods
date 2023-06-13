@@ -60,6 +60,7 @@ $(".slider-chefs").slick({
   pauseOnFocus: false,
   arrows: false,
   dots: false,
+  infinite: true,
   variableWidth: false,
   centerMode: true,
   vertical: true,
