@@ -142,11 +142,10 @@ if (post_password_required()) {
 					foreach ($pdts as $producto) {
 						$producto_name = $producto->get_name();
 						$producto_url = $producto->get_permalink();
-				
-						echo '<option data-href="' . $producto_url . '"' . ($producto_name == $product_name ? ' selected' : '') . '>' . $producto_name . '</option>';
 
+						echo '<option data-href="' . $producto_url . '"' . ($producto_name == $product_name ? ' selected' : '') . '>' . $producto_name . '</option>';
 					}
-				echo'</select>';
+					echo '</select>';
 
 					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">';
 
@@ -171,7 +170,7 @@ if (post_password_required()) {
   <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
   </svg>
   </button>';
-  echo '</div>';
+					echo '</div>';
 					echo '</div>';
 					echo '</div>';
 
@@ -199,7 +198,7 @@ if (post_password_required()) {
 					echo '<div class="product_meta">';
 					if (!empty($product_categories)) {
 						foreach ($product_categories as $category) {
-							$Categoria = $category->name . ', ';
+							$Categoria = $category->name;
 							$category_url = get_term_link($category);
 							echo '<span class="posted_in">Category: <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
 							echo '<br>';
