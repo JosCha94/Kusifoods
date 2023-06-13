@@ -6,6 +6,11 @@
     --color-yellow: #EDAB35;
 }
 
+@media (min-width: 768px) {
+    input[type=submit] {
+        padding: 0px !important;
+    }
+}
 html {
     scroll-behavior: smooth;
 }
@@ -271,10 +276,6 @@ footer form input[type=email] {
 
 .woocommerce-breadcrumb {
     display: none;
-}
-
-input[type=submit] {
-    padding: 0px !important;
 }
 
 .desk-hidden {

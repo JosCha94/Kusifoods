@@ -2,7 +2,6 @@
   .navbar {
     height: calc(100vw * (80 / var(--width_base)));
     padding: 0 calc(100vw * (30 / var(--width_base)));
-    width: 100vw;
   }
 
   .navbar a .logo {
@@ -162,23 +161,3 @@
     }
   }
 }
-
-/*
-    .menu li {
-      display: block;
-      text-align: center;
-      width: 100%;
-      background-color: #333;
-    }
-
-    .btn_menu {
-      display: block;
-      margin-right: 20px;
-    }
-
-    .logo {
-      margin-left: 245px;
-      
-    }
-
-  } */
