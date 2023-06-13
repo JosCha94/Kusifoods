@@ -1,0 +1,41 @@
+@media (max-width: 767px) {
+
+  .div_checkout-dad {
+    .div_checkout-child-1 {
+      width: 100%;
+      padding: calculate(20);
+    }
+
+    .div_checkout-child-2 {
+      width: 100%;
+      padding: calculate(20);
+
+      #your_cart {
+        flex-direction: column;
+      }
+
+      form {
+        .product-container {
+          flex-direction: column;
+          align-items: center;
+          gap: calculate(10);
+
+          .cart_product:not(.center) {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: calculate(10);
+
+            &>.p-parraf {
+              margin-top: calculate(-10);
+            }
+          }
+
+          .product-remove {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
