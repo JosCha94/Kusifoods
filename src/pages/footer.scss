@@ -36,6 +36,7 @@ input[type="submit"]{
 }
 .inline-input p{
     display: flex;
+    align-items: flex-end;
 }
 .wpcf7-spinner{
     display: none;
@@ -105,3 +106,4 @@ footer form{
     position: absolute;
     width: 42%;
 }
+
