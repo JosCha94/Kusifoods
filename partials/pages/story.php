@@ -4,7 +4,7 @@ $imagen_de_fondo_movil = get_field("imagen_de_fondo_movil");
 $titulo = get_field("titulo");
 ?>
 
-<section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?= wp_get_attachment_url($imagen_de_fondo_movil) ?>)">
+<section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?php echo $imagen_de_fondo_movil['url'] ?>)">
     <?php if ($titulo) : ?>
         <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
         <a class="mov-hidden mt-3em " href="#our-chef">

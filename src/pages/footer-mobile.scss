@@ -5,6 +5,7 @@
     }
     .head-footer{
         flex-wrap: wrap;
+        flex-direction: column;
     }
     .head-footer img{
         width: calc(100vw*(105.89/var(--width_base)));
@@ -50,4 +51,8 @@
         font-size: calc(100vw*(13/var(--width_base)));
         line-height: calc(100vw*(20/var(--width_base)));
     }
+
+    // .wpcf7-form-control .has-spinner .wpcf7-submit{
+    //     padding: 8px 20px !important;
+    // }
 }

@@ -24,7 +24,8 @@
     font-size: calc(100vw * (55 / var(--width_base)));
     line-height: calc(100vw * (60 / var(--width_base)));
   }
-  h2, .mov-h2 {
+  h2,
+  .mov-h2 {
     font-size: calc(100vw * (45 / var(--width_base)));
     line-height: calc(100vw * (55 / var(--width_base)));
   }
@@ -34,9 +35,13 @@
   }
 
   /*TEXTOS*/
-  .p-parraf,
   footer form input[type="email"] {
     font-size: calc(100vw * (13 / var(--width_base)));
+    line-height: calc(100vw * (20 / var(--width_base)));
+  }
+
+  .p-parraf{
+    font-size: calc(100vw * (15 / var(--width_base)));
     line-height: calc(100vw * (20 / var(--width_base)));
   }
   /*TITULO BOX*/
@@ -194,19 +199,9 @@
   .desk-hidden {
     display: block;
   }
-  /*
-    *{
-        outline: 1px solid red;
-    }
-    :root {
-        --width_base: 2520;
-    }
-    .container-lg {
-        width: calc(100% - 100vw * 600 / var(--width_base)) !important;
-        margin: auto;
-    }
-    */
+
   .btn-desk {
     display: none;
   }
+
 }

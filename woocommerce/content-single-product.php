@@ -87,6 +87,7 @@ if (post_password_required()) {
 
 			</div>
 		<?php endif ?>
+		<!-- .............CARD PDT.............. -->
 		<div class="summary entry-summary card-detail-product" style="background-color:<?php echo $color; ?> ">
 			<?php
 			/**
@@ -142,24 +143,23 @@ if (post_password_required()) {
 					foreach ($pdts as $producto) {
 						$producto_name = $producto->get_name();
 						$producto_url = $producto->get_permalink();
-				
-						echo '<option data-href="' . $producto_url . '"' . ($producto_name == $product_name ? ' selected' : '') . '>' . $producto_name . '</option>';
 
+						echo '<option data-href="' . $producto_url . '"' . ($producto_name == $product_name ? ' selected' : '') . '>' . $producto_name . '</option>';
 					}
-				echo'</select>';
+					echo '</select>';
 
 					echo '<form class="cart" action="' . $product_link . '" method="post" enctype="multipart/form-data">';
 
 					// ------------------IPT NUMBER
-					echo '<div class="div_cantidad_dad2 quantity" >';
+					echo '<div class="div_cantidad_dad_pdt quantity" >';
 
-					echo '<div class="div_cantidad_child3">';
+					echo '<div class="div_cantidad_child_pdt mov-hidden ">';
 					echo '	<span class="p-parraf">Quantity</span>';
 					echo '</div>';
-					echo '<div class="divider_vertical"></div>';
+					echo '<div class="divider_vertical mov-hidden "></div>';
 
-					echo '<div class="div_cantidad_child4">';
-					echo '<div class="div_cantidad_child4-2">';
+					echo '<div class="div_cantidad_child2_pdt">';
+					echo '<div class="div_cantidad_child2-1_pdt">';
 					echo '	<button type="button" id="menos' . $product_id . '" name="btn_cantidad" class="btn_cantidad"><svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"/>
   </svg>
@@ -171,7 +171,7 @@ if (post_password_required()) {
   <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
   </svg>
   </button>';
-  echo '</div>';
+					echo '</div>';
 					echo '</div>';
 					echo '</div>';
 
@@ -199,7 +199,7 @@ if (post_password_required()) {
 					echo '<div class="product_meta">';
 					if (!empty($product_categories)) {
 						foreach ($product_categories as $category) {
-							$Categoria = $category->name . ', ';
+							$Categoria = $category->name;
 							$category_url = get_term_link($category);
 							echo '<span class="posted_in">Category: <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
 							echo '<br>';
@@ -215,6 +215,7 @@ if (post_password_required()) {
 
 			?>
 		</div>
+			<!-- ........................... -->
 	</div>
 	<?php
 	/**

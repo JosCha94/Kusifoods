@@ -115,32 +115,31 @@
           width: 100%;
         }
       }
-      .banner-logo{
+      .banner-logo {
         padding-top: calc(100vw * 103 / var(--width_base));
         padding-bottom: calc(100vw * 112 / var(--width_base));
       }
-      #reviews{
-        h2{
+      #reviews {
+        h2 {
           margin-bottom: calc(100vw * 27 / var(--width_base));
         }
-        .column-review{
+        .column-review {
           flex-wrap: wrap;
           margin-bottom: calc(100vw * 82 / var(--width_base));
-          img{
+          img {
             width: 100%;
             margin-top: calc(100vw * 33 / var(--width_base));
             margin-bottom: calc(100vw * 33 / var(--width_base));
           }
         }
-        .column-comments{
+        .column-comments {
           flex-wrap: wrap;
-          .list-comments{
+          .list-comments {
             width: 100%;
-            .card-comment{
+            .card-comment {
               width: 100%;
-              .list-starts{
+              .list-starts {
                 margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
-
               }
             }
           }
@@ -148,45 +147,55 @@
       }
     }
   }
-  #modal_review{
-    padding: calc(100vw * 68 / var(--width_base)) calc(100vw * 22 / var(--width_base));
-    .header_modal{
+  #modal_review {
+    padding: calc(100vw * 68 / var(--width_base))
+      calc(100vw * 22 / var(--width_base));
+    .header_modal {
       flex-wrap: wrap;
     }
-    .caja_flex{
+    .caja_flex {
       flex-wrap: wrap;
-      &>div{
+      & > div {
         padding: 0;
       }
     }
-    .div_btn_send{
+    .div_btn_send {
       justify-content: flex-start;
-      input[type=submit]{
+      input[type="submit"] {
         width: calc(100vw * 131 / var(--width_base)) !important;
       }
     }
   }
-  .divider{
+  .divider {
     margin-top: calc(100vw * 43 / var(--width_base));
     margin-bottom: calc(100vw * 43 / var(--width_base));
   }
-  .warp_modal-2{
+  .warp_modal-2 {
     grid-template-columns: 1fr;
   }
-  .card-comment{
+  .card-comment {
     width: 100%;
-    .list-starts{
+    .list-starts {
       margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
-
     }
   }
-  .column-review .btn-dark{
+  .column-review .btn-dark {
     width: auto;
   }
-  .best-premium .w-1281{
+  .best-premium .w-1281 {
     text-align: left;
   }
-
+  .div_cantidad_child2_pdt {
+    width: 100% !important;
+    padding-top: calc(100vw * 5 / var(--width_base)) !important;
+    padding-right: calc(100vw * 5 / var(--width_base)) !important;
+  }
+  .div_cantidad_dad_pdt {
+    width: 50% !important;
+  }
+  .row-more-products .slick-dots,
+  .row-more-products .slick-next,
+  .row-more-products .slick-prev{
+    margin-top:calc(100vw * 20 / var(--width_base));
+  }
 }
-
-

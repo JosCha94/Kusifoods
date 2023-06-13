@@ -109,7 +109,7 @@
   
   .ipt_cantidad {
     padding-left: 15px !important;
-    width: 40px;
+    width: calc(100vw * (60 / var(--width_base))) !important;
     border: none !important;
     background: transparent !important;
   }

@@ -6,6 +6,11 @@
     --color-yellow: #EDAB35;
 }
 
+@media (min-width: 768px) {
+    input[type=submit] {
+        padding: 0px !important;
+    }
+}
 html {
     scroll-behavior: smooth;
 }
@@ -184,7 +189,7 @@ footer form input[type=email] {
     justify-content: center;
     text-align: center;
     color: var(--color-negro);
-    background: var(--color-beige);
+    background: var(--color-beige-web);
     border-radius: calc(100vw*(5/var(--width_base)));
     /* padding-right: calc(100vw*(30/var(--width_base)));
     padding-left: calc(100vw*(30/var(--width_base)));*/
@@ -271,10 +276,6 @@ footer form input[type=email] {
 
 .woocommerce-breadcrumb {
     display: none;
-}
-
-input[type=submit] {
-    padding: 0px !important;
 }
 
 .desk-hidden {
