@@ -499,3 +499,4 @@ jQuery(".icon-cart").on("click", function () {
     jQuery(".vi-wcaio-sidebar-cart-footer-action").css("display", "block ");
   }
 });
+
