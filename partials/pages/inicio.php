@@ -62,7 +62,6 @@ $slider_banner = get_field("imagenes_slider");
                 </svg>
             </button>
         </div>
-
     </section>
 <?php endif; ?>
 

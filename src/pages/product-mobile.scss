@@ -182,10 +182,12 @@
   .column-review .btn-dark {
     width: auto;
   }
-  .best-premium .w-1281 {
+  .best-premium{
+    padding-left: calc(100vw * 20 / var(--width_base)) !important;
+    .w-1281 {
     text-align: left;
-    margin-left: calc(100vw * (20 / var(--width_base)) )!important;
   }
+  } 
   .div_cantidad_child2_pdt {
     width: 100% !important;
     padding-top: calc(100vw * 5 / var(--width_base)) !important;
@@ -198,6 +200,14 @@
   .row-more-products .slick-next,
   .row-more-products .slick-prev{
     margin-top:calc(100vw * 20 / var(--width_base));
+  }
+
+  section.best-premium > div.galeria-de-img.slick-initialized.slick-slider > div{
+    margin-left: -20px;
+  }
+
+  section.supermarkets > div > div.column-recipes > h2{
+    margin-left:calc(100vw * 20 / var(--width_base));
   }
 
   
