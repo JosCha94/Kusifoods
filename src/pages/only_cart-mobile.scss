@@ -15,4 +15,10 @@
         margin-top: calc(100vw * 30 / var(--width_base));
         display: flex;
     }
+    .vi-wcaio-sidebar-cart-pd-price,
+    .vi-wcaio-sidebar-cart-pd-name-wrap a{
+        font-size: calc(100vw * (17 / var(--width_base)));
+        line-height: calc(100vw * (25 / var(--width_base)));
+        margin-bottom: calc(100vw*(20/var(--width_base))) !important;
+    }
 }

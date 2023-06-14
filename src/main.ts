@@ -19,11 +19,12 @@ import "./pages/product";
 import { initMenu } from "./partials";
 
 $(".main-banner").not(".img-banner-other").slick({
+  // infinitie: true,
   slidesToShow: 1,
   slidesToScroll: 1,
   autoplay: true,
   autoplaySpeed: 6000,
-  speed: 4000,
+  speed: 3000,
   arrows: true,
   prevArrow:
     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
@@ -49,8 +50,10 @@ $(".slider-productos ul").slick({
   nextArrow:
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
 });
+
 //@ts-ignore
 $(".slider-chefs").slick({
+  isfinite:true,
   slidesToShow: 3,
   slidesToScroll: 1,
   autoplay: true,
@@ -67,7 +70,7 @@ $(".slider-chefs").slick({
   verticalSwiping: true,
   afterChange: function (slick, currentSlide) {
     if (currentSlide.currentSlide === currentSlide.slideCount - 1) {
-      $(".slider-market").slick("slickGoTo", 0);
+      $(".slider-chefs").slick("slickGoTo", 0);
     }
   },
   responsive: [
@@ -85,12 +88,14 @@ $(".slider-chefs").slick({
     },
   ],
 });
+
 //@ts-ignore
 $(".slider-market").slick({
+  infinite: true,
   slidesToShow: 4,
   slidesToScroll: 1,
   autoplay: true,
-  autoplaySpeed: 0,
+  autoplaySpeed: 1,
   speed: 4000,
   pauseOnHover: false,
   pauseOnFocus: false,
@@ -518,3 +523,4 @@ jQuery(document).ready(function () {
     ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
   ).attr("href", window.location.pathname + "/products/");
 });
+

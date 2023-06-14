@@ -216,3 +216,7 @@
 .fw-400{
   font-weight: 400;
 }
+
+.fz-19{
+  font-size: calc(100vw * (19 / var(--width_base)));
+}

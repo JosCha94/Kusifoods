@@ -25,7 +25,7 @@ $descripcion_story = get_field("descripcion_story");
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
     <?php if ($descripcion_story) : ?>
-        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400"><?= $descripcion_story; ?></p>
+        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19"><?= $descripcion_story; ?></p>
     <?php endif; ?>
     <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 </section>

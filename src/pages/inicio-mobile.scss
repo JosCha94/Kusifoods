@@ -302,4 +302,10 @@
     height: 20px;
   }
 
+  .slider-productos .products .slick-prev,
+  .slick-next {
+    padding-top: calc(100vw * (20 / var(--width_base)));
+    padding-bottom: calc(100vw * (35 / var(--width_base)));
+  }
+
 }

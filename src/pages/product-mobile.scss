@@ -17,7 +17,7 @@
     line-height: calc(100vw * (30 / var(--width_base)));
   }
   .price_more {
-    font-size: calc(100vw * (13 / var(--width_base)));
+    font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (20 / var(--width_base)));
   }
   .part-desc .add_to_cart_button,
@@ -184,6 +184,7 @@
   }
   .best-premium .w-1281 {
     text-align: left;
+    margin-left: calc(100vw * (20 / var(--width_base)) )!important;
   }
   .div_cantidad_child2_pdt {
     width: 100% !important;
@@ -198,4 +199,10 @@
   .row-more-products .slick-prev{
     margin-top:calc(100vw * 20 / var(--width_base));
   }
+
+  
+  div.slider-productos-2.slider-productos-2-mobile.slick-initialized.slick-slider > div > div > div > div{
+    height: calc(100vw * 500 / var(--width_base));
+  }
+
 }
