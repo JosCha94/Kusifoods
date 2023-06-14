@@ -89,3 +89,15 @@
     line-height: calc(100vw*(30/var(--width_base)));
     margin-bottom: calc(100vw*(30/var(--width_base))) !important;
 }
+
+.vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-products .vi-wcaio-sidebar-cart-pd-desc .vi-wcaio-sidebar-cart-pd-quantity{
+    border: none;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.vi_wcaio_qty{
+    margin-right: calc(100vw*(30/var(--width_base))) !important;
+    margin-left: calc(100vw*(30/var(--width_base))) !important;
+    background: transparent !important;
+}
