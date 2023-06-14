@@ -61,3 +61,31 @@
 .vi-wcaio-sidebar-cart-wrap .button, .vi-wcaio-sidebar-cart-wrap .vi-wcaio-sidebar-cart-bt{
  padding: 3px calc(100vw*(30/var(--width_base))) !important;
 }
+
+.vi-wcaio-sidebar-cart-pd-name-wrap a{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: calc(100vw*(25/var(--width_base)));
+    line-height: calc(100vw*(30/var(--width_base)));
+}
+
+.vi-wcaio-sidebar-cart-pd-info-wrap{
+    display: flex;
+    flex-direction: column;
+}
+
+.vi-wcaio-sidebar-cart-pd-quantity{
+    order: 2;
+    width: 100%;
+}
+
+.vi-wcaio-sidebar-cart-pd-price{
+    order: 1;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: calc(100vw*(25/var(--width_base)));
+    line-height: calc(100vw*(30/var(--width_base)));
+    margin-bottom: calc(100vw*(30/var(--width_base))) !important;
+}
