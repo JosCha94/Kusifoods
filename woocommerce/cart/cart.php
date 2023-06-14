@@ -210,7 +210,7 @@ do_action('woocommerce_before_cart'); ?>
 
 				$total = $total + $subtotal;
 
-				echo '<div class="w-100_mb-50 d-flex">';
+				echo '<div class="w-100_mb-50 d-flex product-container">';
 				echo '<div class="cart_product center">
 				<img src="' . $image_url . '" alt="' . get_the_title($product_id) . '" width="100px">
 				</div>';
