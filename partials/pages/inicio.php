@@ -2,49 +2,66 @@
 $slider_banner = get_field("imagenes_slider");
 ?>
 <?php if ($slider_banner) : ?>
-    <section class="main-banner img-banner-othe" style="--bg-image: url(<?= get_public_asset('/img/home/slider-decoration.svg') ?>);--bg-mobile-image: url(<?= get_public_asset('/img/home/slider-decoration-mobile.svg') ?>)">
+    <section class="splide main-banner img-banner-othe" style="--bg-image: url(<?= get_public_asset('/img/home/slider-decoration.svg') ?>);--bg-mobile-image: url(<?= get_public_asset('/img/home/slider-decoration-mobile.svg') ?>)">
 
-        <?php foreach ($slider_banner as $item) : ?>
-            <?php
-            $item_image = $item["imagen_banner"];
-            $item_image_url = $item_image ? $item_image["url"] : null;
-            $item_title = $item["titulo"];
-            $item_text = $item["descripcion"];
-            $item_button_text = $item["texto_boton"];
-            $item_button_url = $item["link_boton"];
-            ?>
-            <div class="container-main bg-main-banner" style="background-image:linear-gradient(0deg, rgb(2 2 2 / 0.60), rgb(2 2 2 / 0.85)),url(<?= $item_image_url; ?>)">
-                <div class="bg-main-banner-inner">
-                    <?php if ($item_title) : ?>
-                        <h1 class="title-banner color-beige"><?= $item_title; ?></h1>
-                    <?php endif; ?>
+        <div class="splide__track">
+            <ul class="splide__list">
 
-                    <?php if ($item_text) : ?>
-                        <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
-                    <?php endif; ?>
-                    <a class="mov-hidden" href="#best-sellers">
-                        <img class="img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
-                    </a>
-                </div>
+                <?php foreach ($slider_banner as $item) : ?>
+                    <?php
+                    $item_image = $item["imagen_banner"];
+                    $item_image_url = $item_image ? $item_image["url"] : null;
+                    $item_title = $item["titulo"];
+                    $item_text = $item["descripcion"];
+                    $item_button_text = $item["texto_boton"];
+                    $item_button_url = $item["link_boton"];
+                    ?>
+                    <li class="splide__slide container-main bg-main-banner" style="background-image:linear-gradient(0deg, rgb(2 2 2 / 0.60), rgb(2 2 2 / 0.85)),url(<?= $item_image_url; ?>)">
+                        <div class="bg-main-banner-inner">
+                            <?php if ($item_title) : ?>
+                                <h1 class="title-banner color-beige"><?= $item_title; ?></h1>
+                            <?php endif; ?>
+
+                            <?php if ($item_text) : ?>
+                                <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
+                            <?php endif; ?>
+                            <a class="mov-hidden" href="#best-sellers">
+                                <img class="img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                            </a>
+                        </div>
 
 
-                <?php if ($item_button_text) : ?>
-                    <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank" id="btn-slide-home">
-                        <?= $item_button_text; ?>
-                        &nbsp;
-                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <mask id="mask0_255_1710" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
-                                <rect x="18" y="18" width="18" height="18" transform="rotate(-180 18 18)" fill="#D9D9D9" />
-                            </mask>
-                            <g mask="url(#mask0_255_1710)">
-                                <path d="M9 5.25C8.7875 5.25 8.60925 5.322 8.46525 5.466C8.32175 5.6095 8.25 5.7875 8.25 6C8.25 6.2125 8.32175 6.39075 8.46525 6.53475C8.60925 6.67825 8.7875 6.75 9 6.75C9.2125 6.75 9.3905 6.67825 9.534 6.53475C9.678 6.39075 9.75 6.2125 9.75 6C9.75 5.7875 9.678 5.6095 9.534 5.466C9.3905 5.322 9.2125 5.25 9 5.25ZM9.75 8.25L8.25 8.25L8.25 12.75L9.75 12.75L9.75 8.25ZM9 1.5C10.0375 1.5 11.0125 1.697 11.925 2.091C12.8375 2.4845 13.6313 3.01875 14.3063 3.69375C14.9813 4.36875 15.5155 5.1625 15.909 6.075C16.303 6.9875 16.5 7.9625 16.5 9C16.5 10.0375 16.303 11.0125 15.909 11.925C15.5155 12.8375 14.9813 13.6313 14.3063 14.3062C13.6313 14.9812 12.8375 15.5157 11.925 15.9097C11.0125 16.3032 10.0375 16.5 9 16.5C7.9625 16.5 6.9875 16.3032 6.075 15.9097C5.1625 15.5157 4.36875 14.9812 3.69375 14.3062C3.01875 13.6312 2.4845 12.8375 2.091 11.925C1.697 11.0125 1.5 10.0375 1.5 9C1.5 7.9625 1.697 6.9875 2.091 6.075C2.4845 5.1625 3.01875 4.36875 3.69375 3.69375C4.36875 3.01875 5.1625 2.4845 6.075 2.091C6.9875 1.697 7.9625 1.5 9 1.5ZM9 3C7.325 3 5.90625 3.58125 4.74375 4.74375C3.58125 5.90625 3 7.325 3 9C3 10.675 3.58125 12.0937 4.74375 13.2562C5.90625 14.4187 7.325 15 9 15C10.675 15 12.0938 14.4187 13.2563 13.2563C14.4188 12.0938 15 10.675 15 9C15 7.325 14.4188 5.90625 13.2563 4.74375C12.0938 3.58125 10.675 3 9 3Z" fill="#262323" />
-                            </g>
-                        </svg>
+                        <?php if ($item_button_text) : ?>
+                            <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank" id="btn-slide-home">
+                                <?= $item_button_text; ?>
+                                &nbsp;
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <mask id="mask0_255_1710" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+                                        <rect x="18" y="18" width="18" height="18" transform="rotate(-180 18 18)" fill="#D9D9D9" />
+                                    </mask>
+                                    <g mask="url(#mask0_255_1710)">
+                                        <path d="M9 5.25C8.7875 5.25 8.60925 5.322 8.46525 5.466C8.32175 5.6095 8.25 5.7875 8.25 6C8.25 6.2125 8.32175 6.39075 8.46525 6.53475C8.60925 6.67825 8.7875 6.75 9 6.75C9.2125 6.75 9.3905 6.67825 9.534 6.53475C9.678 6.39075 9.75 6.2125 9.75 6C9.75 5.7875 9.678 5.6095 9.534 5.466C9.3905 5.322 9.2125 5.25 9 5.25ZM9.75 8.25L8.25 8.25L8.25 12.75L9.75 12.75L9.75 8.25ZM9 1.5C10.0375 1.5 11.0125 1.697 11.925 2.091C12.8375 2.4845 13.6313 3.01875 14.3063 3.69375C14.9813 4.36875 15.5155 5.1625 15.909 6.075C16.303 6.9875 16.5 7.9625 16.5 9C16.5 10.0375 16.303 11.0125 15.909 11.925C15.5155 12.8375 14.9813 13.6313 14.3063 14.3062C13.6313 14.9812 12.8375 15.5157 11.925 15.9097C11.0125 16.3032 10.0375 16.5 9 16.5C7.9625 16.5 6.9875 16.3032 6.075 15.9097C5.1625 15.5157 4.36875 14.9812 3.69375 14.3062C3.01875 13.6312 2.4845 12.8375 2.091 11.925C1.697 11.0125 1.5 10.0375 1.5 9C1.5 7.9625 1.697 6.9875 2.091 6.075C2.4845 5.1625 3.01875 4.36875 3.69375 3.69375C4.36875 3.01875 5.1625 2.4845 6.075 2.091C6.9875 1.697 7.9625 1.5 9 1.5ZM9 3C7.325 3 5.90625 3.58125 4.74375 4.74375C3.58125 5.90625 3 7.325 3 9C3 10.675 3.58125 12.0937 4.74375 13.2562C5.90625 14.4187 7.325 15 9 15C10.675 15 12.0938 14.4187 13.2563 13.2563C14.4188 12.0938 15 10.675 15 9C15 7.325 14.4188 5.90625 13.2563 4.74375C12.0938 3.58125 10.675 3 9 3Z" fill="#262323" />
+                                    </g>
+                                </svg>
 
-                    </a>
-                <?php endif; ?>
-            </div>
-        <?php endforeach; ?>
+                            </a>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+        <div class="splide__arrows splide__arrows--ltr">
+            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
+                <svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA" />
+                </svg>
+            </button>
+            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track">
+                <svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#EAD2AA" />
+                </svg>
+            </button>
+        </div>
 
     </section>
 <?php endif; ?>
@@ -185,7 +202,7 @@ $slider_vertical = get_field('slider_vertical');
         <div class="column-recipes">
             <h2 class="color-negro">Happy customers</h2>
             <div class="btn-desk">
-               <!-- <a class="btn-trans w-button btn-r">Leave a comment</a>-->
+                <!-- <a class="btn-trans w-button btn-r">Leave a comment</a>-->
                 <a class="btn-dark w-button" style="display:flex; align-items:center; column-gap:10px;">
                     <svg width="20" height="20" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.979 2.00587C19.3079 2.00984 20.5813 2.53953 21.5211 3.47925C22.4608 4.41898 22.9905 5.69238 22.9945 7.02135V17.0512C22.9905 18.3802 22.4608 19.6536 21.5211 20.5933C20.5813 21.5331 19.3079 22.0627 17.979 22.0667H7.94908C6.62012 22.0627 5.34671 21.5331 4.40699 20.5933C3.46726 19.6536 2.93757 18.3802 2.9336 17.0512V7.02135C2.93757 5.69238 3.46726 4.41898 4.40699 3.47925C5.34671 2.53953 6.62012 2.00984 7.94908 2.00587H17.979ZM17.979 0H7.94908C4.08726 0 0.927734 3.15953 0.927734 7.02135V17.0512C0.927734 20.9131 4.08726 24.0726 7.94908 24.0726H17.979C21.8408 24.0726 25.0003 20.9131 25.0003 17.0512V7.02135C25.0003 3.15953 21.8408 0 17.979 0Z" fill="#FAF5E5" />
@@ -194,11 +211,11 @@ $slider_vertical = get_field('slider_vertical');
                     </svg> Go to profile</a>
             </div>
         </div>
-       
+
         <?php echo do_shortcode('[instagram feed="486"]'); ?>
 
 
-     
+
         <div class="desk-hidden mov-d-flex">
             <a class="btn-trans w-button btn-r">Leave a comment</a>
             <a class="btn-dark w-button" style="display:flex; align-items:center; column-gap:10px;">
