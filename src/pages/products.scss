@@ -174,3 +174,7 @@
 .card-list-cat .add_to_cart_button:hover{
   text-decoration: underline !important;
 }
+
+.column-comments img{
+  width: calc(100vw*(350/var(--width_base)));
+}

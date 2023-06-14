@@ -574,6 +574,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 $titulo_happy = get_field("titulo_happy");
 $titulo_leave_a_comment = get_field("titulo_leave_a_comment");
 $imagen_ = get_field('imagen_happy');
+
 ?>
 <section class="our-customers" id="reviews">
 	<div class="container-lg">
@@ -653,12 +654,12 @@ $imagen_ = get_field('imagen_happy');
 			?>
 
 			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
-			<img class="desk-hidden" src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
+			<img class="desk-hidden" src="<?php echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<a class="desk-hidden mov-d-flex btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 
 		</div>
 		<div class="column-comments">
-			<img class="mov-hidden" src="<? echo $imagen_['url']; ?>" alt="Imagen happy customers">
+			<img class="mov-hidden" src="<?php echo $imagen_['url'] ?>" alt="Imagen happy customers">
 			<div class="list-comments">
 				<?php
 				$comments3 = get_comments(array(

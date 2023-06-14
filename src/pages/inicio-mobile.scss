@@ -185,7 +185,8 @@
 
   .supermarkets .container-lg {
     width: 100%;
-    padding-left: calc(3000vw / var(--width_base));
+    // padding-left: calc(3000vw / var(--width_base));
+    padding-left: 0px;
   }
 
   .supermarkets .column-recipes h2 {
