@@ -1,7 +1,7 @@
-import { initHomeSlider } from './home'
+import { initHomeSlider, initOurStorySlide } from './home'
 import './product'
 
 document.addEventListener('DOMContentLoaded', _ => {
-  console.log('hola')
   initHomeSlider()
+  initOurStorySlide()
 })

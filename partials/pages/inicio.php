@@ -97,7 +97,7 @@ $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story inicio-our-story">
     <img class="img-ornament" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
-    <div class="container-lg d-flex h-100-complete mov-flex-wrap">
+    <div class=" container-lg d-flex h-100-complete mov-flex-wrap ">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
                 <p class="p-titulo_box color-beige mrg-b-40 mov-mrg-b-22"><?= $subtitulo_story; ?></p>
@@ -112,16 +112,20 @@ $slider_vertical = get_field('slider_vertical');
                 <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
             <?php endif; ?>
         </div>
-        <div class="part-slider">
-            <?php if (have_rows('slider_vertical')) : ?>
-                <div class="slider-chefs">
-                    <?php while (have_rows('slider_vertical')) : the_row();
-                        $image = get_sub_field('imagen_vertical');
-                    ?>
-                        <img src="<?php echo $image['url'] ?>" alt="Imagen chefs">
-                    <?php endwhile; ?>
-                </div>
-            <?php endif; ?>
+        <div class="splide part-slider our-story-slide">
+            <div class="splide__track">
+                <?php if (have_rows('slider_vertical')) : ?>
+                    <ul class="splide__list slider-chefs">
+                        <?php while (have_rows('slider_vertical')) : the_row();
+                            $image = get_sub_field('imagen_vertical');
+                        ?>
+                            <li class="splide__slide">
+                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs">
+                            </li>
+                        <?php endwhile; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 </section>

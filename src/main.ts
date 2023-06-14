@@ -20,22 +20,6 @@ import { handleUpdateCart } from "./utils/updateCart"
 import "./pages"
 import { initMenu } from "./partials"
 
-// $(".main-banner").not(".img-banner-other").slick({
-//   slidesToShow: 1,
-//   slidesToScroll: 1,
-//   autoplay: true,
-//   autoplaySpeed: 6000,
-//   speed: 4000,
-//   arrows: true,
-//   prevArrow:
-//     '<div class="slick-prev size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA"/></svg></div>',
-//   nextArrow:
-//     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#EAD2AA"/></svg></div>',
-//   dots: false,
-//   fade: false,
-//   cssEase: "linear",
-// })
-
 //@ts-ignore
 $(".slider-productos ul").slick({
   slidesToShow: 3,
@@ -52,43 +36,6 @@ $(".slider-productos ul").slick({
     '<div class="slick-next size-svg"><svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#262323"/></svg></div>',
 })
 
-//@ts-ignore
-$(".slider-chefs").slick({
-  isfinite: true,
-  slidesToShow: 3,
-  slidesToScroll: 1,
-  autoplay: true,
-  autoplaySpeed: 1,
-  speed: 4000,
-  pauseOnHover: false,
-  pauseOnFocus: false,
-  arrows: false,
-  dots: false,
-  infinite: true,
-  variableWidth: false,
-  centerMode: true,
-  vertical: true,
-  verticalSwiping: true,
-  afterChange: function (slick, currentSlide) {
-    if (currentSlide.currentSlide === currentSlide.slideCount - 1) {
-      $(".slider-chefs").slick("slickGoTo", 0)
-    }
-  },
-  responsive: [
-    {
-      breakpoint: 767,
-      settings: {
-        dots: false,
-        arrows: false,
-        slidesToShow: 1,
-        vertical: false,
-        centerMode: false,
-        verticalSwiping: false,
-        variableWidth: true,
-      },
-    },
-  ],
-})
 
 //@ts-ignore
 $(".slider-market").slick({
