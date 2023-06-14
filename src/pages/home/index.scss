@@ -4,7 +4,8 @@
       .splide__slide {
         border: none;
 
-        &:focus-visible {
+        &:focus-visible,
+        &:focus {
           outline: none;
         }
       }

@@ -6,7 +6,7 @@ export function initHomeSlider() {
 
   const splide = new Splide(banner, {
     type: 'loop',
-    speed: 1000,
+    speed: 2000,
     autoplay: true,
     interval: 3000,
     pauseOnHover: false,
