@@ -52,6 +52,11 @@
         line-height: calc(100vw*(20/var(--width_base)));
     }
 
+    .wpcf7-response-output{
+        position: static;
+        width: calc(100vw*(300/var(--width_base)));
+    }
+
     // .wpcf7-form-control .has-spinner .wpcf7-submit{
     //     padding: 8px 20px !important;
     // }

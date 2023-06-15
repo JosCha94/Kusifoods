@@ -9,7 +9,7 @@ export function initHomeSlider() {
     type: 'loop',
     speed: 2000,
     autoplay: true,
-    interval: 3000,
+    interval: 6000,
     pauseOnHover: false,
     pagination: false,
     arrows: true,
