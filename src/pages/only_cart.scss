@@ -77,10 +77,13 @@
 
 .vi-wcaio-sidebar-cart-pd-quantity{
     order: 2;
+    width: 50%;
+}
+.vi_wcaio_change_qty{
     width: 100%;
 }
-
 .vi-wcaio-sidebar-cart-pd-price{
+    width: 100%;
     order: 1;
     font-family: 'Inter';
     font-style: normal;

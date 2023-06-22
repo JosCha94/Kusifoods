@@ -330,6 +330,12 @@
   width: calc(100vw * (110 / var(--width_base)));
   height: auto;
 }
+.best-sellers-2{
+  .img-more-products {
+    width: 100%;
+    height: auto;
+  }
+}
 
 .title_more {
   font-family: "Larken";

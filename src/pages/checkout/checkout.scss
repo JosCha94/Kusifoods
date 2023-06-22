@@ -50,12 +50,20 @@
 
 .btn-rtnCart-chk {
   border-color: var(--color-beige-web);
-  color: var(--color-beige);
+  color: var(--color-beige-web);
   background: #262323;
+  &:hover{
+    color: var(--color-negro) !important;
+    background: var(--color-beige-web) !important;
+  }
 }
 
 .btn-pay-chk {
   border-color: var(--color-beige-web);
+  &:hover{
+    color: var(--color-negro) !important;
+    background: var(--color-beige-web) !important;
+  }
 }
 
 .pl-15 {
