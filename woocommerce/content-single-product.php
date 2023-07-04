@@ -542,7 +542,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	</div>
 </section>
 
-<section class="supermarkets">
+<section class="supermarkets supermarkets_pdt_detail">
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
@@ -668,7 +668,7 @@ $imagen_ = get_field('imagen_happy');
 					'status' => 'approve',
 					'orderby' => 'comment_date_gmt',
 					'order' => 'DESC',
-					'number' => 3
+					'number' => 1
 				));
 				foreach ($comments3 as $comment) {
 					echo '<div class="card-comment" >';

@@ -111,7 +111,7 @@ if ($featured_posts) :
 	$product_ = wc_get_product($featured_post);
 	$color_principal = get_field('color_principal', $product->id);
 ?>
-	<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
 			<div class="img-presentation mov-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 
