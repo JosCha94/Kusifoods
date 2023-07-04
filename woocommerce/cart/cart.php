@@ -239,7 +239,7 @@ do_action('woocommerce_before_cart'); ?>
           </svg>
           </button>';
 
-				echo '<input type="number" class="input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '">';
+				echo '<input type="number" class="cero-padding input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '" readonly>';
 
 				echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
@@ -276,11 +276,12 @@ do_action('woocommerce_before_cart'); ?>
     });
 
     masBtn" . $product_id . ".addEventListener('click', () => {
+		if (iptCantidad" . $product_id . ".value < 999) {
         iptCantidad" . $product_id . ".value++;
 		let newSubTotal = parseFloat(precio" . $product_id . ".textContent) * parseFloat(iptCantidad" . $product_id . ".value);
 		p_subtotal" . $product_id . ".style.display = 'block';
 		subtotal" . $product_id . ".textContent = newSubTotal;
-
+		}
     });
 </script>";
 			}
