@@ -471,6 +471,10 @@ jQuery(document).ready(function () {
   ).attr("href", window.location.pathname + "/products/");
 });
 
+// Readonly ipt modal cart
+$(document).ready(function() {
+  $(".vi_wcaio_qty").prop("readonly", true);
+});
 
 
 $(document).ready(function () {
