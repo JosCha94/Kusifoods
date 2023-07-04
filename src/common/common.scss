@@ -27,26 +27,18 @@ a:hover {
 
 h1 {
     font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw*(92/var(--width_base)));
+    font-weight: 400;
+    font-size: calc(100vw*(90/var(--width_base)));
     line-height: calc(100vw*(100/var(--width_base)));
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
 }
 
 h2 {
     font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw*(72/var(--width_base)));
-    line-height: calc(100vw*(95/var(--width_base)));
-    font-family: 'Larken';
-}
-
-.p-h2 {
-    font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw*(72/var(--width_base)));
-    line-height: calc(100vw*(85/var(--width_base)));
-    font-family: 'Larken';
+    font-weight: 400;
+    font-size: calc(100vw*(70/var(--width_base)));
+    line-height: calc(100vw*(90/var(--width_base)));
+    font-family: 'DM_Serif_Display';
 }
 
 .color-beige {
@@ -287,15 +279,24 @@ footer form input[type=email] {
 }
 
 .title-coments {
-    font-family: 'Larken DEMO';
-    font-style: normal;
-    font-weight: 900;
     font-size: calc(100vw*(48/var(--width_base)));
     line-height: calc(100vw*(40/var(--width_base)));
     display: flex;
     align-items: center;
-    color: #262323;
+    color: var(--color-negro);
     margin-bottom: calc(100vw*(17/var(--width_base))) !important;
+}
+
+.title-extra{
+    font-size: calc(100vw*(115/var(--width_base)));
+    line-height: calc(100vw*(119/var(--width_base)));
+    color: var(--color-negro);
+}
+
+.title-p {
+    font-size: calc(100vw*(70/var(--width_base)));
+    line-height: calc(100vw*(85/var(--width_base)));
+
 }
 
 .d-space-b {

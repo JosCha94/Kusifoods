@@ -28,7 +28,7 @@ $descripcion = get_field("descripcion");
 
 		</div>
 		<div class="box-text-851 mov-w-100">
-			<h1 class="color-negro"><?php the_title(); ?></h1>
+			<h1 class="title-extra"><?php the_title(); ?></h1>
 			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
