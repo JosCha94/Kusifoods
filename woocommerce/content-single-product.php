@@ -705,9 +705,9 @@ $imagen_ = get_field('imagen_happy');
 $id = get_the_ID();
 $color = get_field("color_principal", $id);
 ?>
-<section class="more-products" style="background-color:<?php echo $color; ?>">
+<section class="more-products" style="background-color:#EAD2AA">
 	<div class="container-lg">
-		<h2 class="color-beige">More Products</h2>
+		<h2 class="color-black">More Products</h2>
 		<div class="row-more-products">
 			<?php
 			$args = array(
