@@ -13,9 +13,9 @@
 }
 
 .vi-wcaio-sidebar-cart-header-title-wrap{
-    font-family: 'Larken' !important;
+    font-family: 'DM_Serif_Display' !important;
     font-style: normal;
-    font-weight: 900;
+    font-weight: 400;
     font-size: calc(100vw*(50/var(--width_base)));
     line-height: calc(100vw*(55/var(--width_base)));
     color: var(--color-negro);
@@ -100,4 +100,8 @@
     margin-right: calc(100vw*(30/var(--width_base))) !important;
     margin-left: calc(100vw*(30/var(--width_base))) !important;
     background: transparent !important;
+}
+
+.vi-wcaio-sidebar-cart-header-coupon-wrap{
+display: none;
 }

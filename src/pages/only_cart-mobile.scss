@@ -21,4 +21,8 @@
         line-height: calc(100vw * (25 / var(--width_base)));
         margin-bottom: calc(100vw*(20/var(--width_base))) !important;
     }
+
+    .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-img img {
+        max-width: calc(100vw *( 40 / var(--width_base)))!important;
+    }
 }

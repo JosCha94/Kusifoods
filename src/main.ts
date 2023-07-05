@@ -490,3 +490,12 @@ function bloquearNavegacion() {
     history.go(1);
   });
 }
+
+// $(document).ready(function() {
+//   $('.vi-wcaio-sidebar-cart-footer-pd-img img').css('max-width', 'calc(100vw * 80 / var(--width_base))!important');
+// });
+
+$(".btn-see-more").click(function () {
+$(".list-comments .card-comment:nth-child(n + 2)").slideToggle()
+
+})
