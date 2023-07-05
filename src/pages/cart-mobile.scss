@@ -3,4 +3,76 @@
     padding-left: calculate(20);
     padding-right: calculate(20);
   }
+  #your_cart {
+    display: none;
+  }
+  .w-100_mb-50,
+  .cart-form{
+    margin-bottom:0px;
+  }
+  .btn-slider-cart {
+    width: 100%;
+    height: calculate(40);
+    background-color: var(--color-beige-web);
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    padding: 0px calculate(15);
+    color: var(--color-black);
+    border-radius: calculate(10);
+  }
+  .btn-center {
+    display: flex;
+    align-items: center;
+    column-gap: calculate(15);
+    .divider_vertical {
+      height: 70% !important;
+      margin-bottom: 0px !important;
+    }
+  }
+  .div_checkout-dad {
+    position: relative;
+  }
+  .div_checkout-child-2 {
+    position: absolute;
+    top: calculate(20) !important;
+    background-color: transparent !important;
+  }
+  .div_inside-modalCar {
+    background-color: var(--color-beige-web);
+    border-radius: calculate(10);
+  }
+  .slider-cart {
+    padding: 0 calculate(20);
+    display: none;
+  }
+  .woocommerce-checkout {
+    margin-top: 100px;
+  }
+  #divTotal-Subt {
+    margin-bottom: calculate(30);
+    div:first-child {
+      justify-content: flex-start;
+      gap: calculate(5);
+    }
+    .divider_cart-2,
+    div:last-child {
+      display: none;
+    }
+  }
+
+  .btns-cart {
+    display: flex;
+    column-gap: calculate(8);
+    justify-content: center;
+    padding-bottom: calculate(30);
+  }
+
+  .arrow-btn-active {
+    transform: rotate(180deg);
+  }
+  .height-100-bg{
+    height: 100%;
+    background-color: rgba(0,0,0,0.2) !important;
+  }
 }

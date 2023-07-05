@@ -497,5 +497,11 @@ function bloquearNavegacion() {
 
 $(".btn-see-more").click(function () {
 $(".list-comments .card-comment:nth-child(n + 2)").slideToggle()
-
 })
+
+$(".btn-slider-cart").click(function () {
+  $(".slider-cart").slideToggle()
+  $(".arrow-cart").toggleClass("arrow-btn-active")
+  $(".div_checkout-child-2").toggleClass("height-100-bg")
+
+  })

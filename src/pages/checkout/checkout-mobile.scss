@@ -1,7 +1,7 @@
 @media (max-width: 767px) {
 
   .div_checkout-dad {
-    flex-wrap: wrap;
+    flex-direction: column-reverse;
     .div_checkout-child-1 {
       width: 100%;
       padding: calculate(20);
