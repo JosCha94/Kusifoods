@@ -387,8 +387,8 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="#" class="btn-trans">Keep buying</a>
-				<a href="#" class="btn-dark">Checkout</a>
+				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy">Keep buying</a>
+				<a href="#" onclick="return false" class="btn-dark btn-chk-cart">Checkout</a>
 			</div>
 		</div>
 	</div>
