@@ -92,7 +92,9 @@
 
 .combo-products {
   margin-top: calc(100vw * (28 / var(--width_base)));
-  background: #fff url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png") no-repeat;
+  background: #fff
+    url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png")
+    no-repeat;
   background-position: right calc(100vw * (15 / var(--width_base))) top 50%;
   width: calc(100vw * (583 / var(--width_base))) !important;
   height: calc(100vw * (50 / var(--width_base))) !important;
@@ -445,7 +447,6 @@
   justify-content: center;
   height: 100%;
   width: 50%;
-
 }
 
 .div_cantidad_child2_pdt {
@@ -460,20 +461,37 @@
   display: flex;
   text-align: center;
   align-items: center;
-  // justify-content: space-between;
-  // height: 100%;
-  // margin: auto;
+  justify-content: space-around;
+  // position: relative;
+  height: 100%;
+  width: 100%;
+  margin: auto;
+  margin-left: calculate(30);
+  margin-right: calculate(30);
+
 }
 
-.btn_cantidad svg {
-  width: calculate(12);
-  height: auto;
+.btn_cantidad {
+  background-color: transparent !important;
+  padding: 0px !important;
+  // position: absolute;
+  display: flex;
+  align-items: center;
+  svg {
+    width: calculate(12);
+    height: auto;
+  }
 }
 
-.cero-padding{
+.ipt_cantidad_pdt {
+  margin-left: 0px !important;
+  text-align: center;
+}
+
+.cero-padding {
   padding: 0px !important;
 }
 
-.supermarkets_pdt_detail{
+.supermarkets_pdt_detail {
   display: none;
 }

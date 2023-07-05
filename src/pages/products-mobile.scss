@@ -75,24 +75,4 @@
       margin-bottom: 0;
     }
   }
-  .ipt_cantidad {
-    margin-right: calculate(20);
-  }
-  .list-comments {
-    flex-direction: column;
-    row-gap: calculate(20);
-  }
-  .list-comments {
-    .card-comment:nth-child(n + 2) {
-      display: none;
-    }
-  }
-
-  .btn-see-more{
-    margin-top:calculate(20);
-    display: flex;
-    align-items: flex-end;
-    column-gap: calculate(5);
-    color: var(--color-negro);
-  }
 }
