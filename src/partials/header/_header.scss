@@ -134,17 +134,24 @@
 
 
 .circulo {
-  width: 18px;
-  height: 18px;
+  width: calculate(22);
+  height: calculate(22);
   background-color: #A52312;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   color: #fff;
+  text-align: center;
+  padding: auto;
 
 }
 
 .d-flex {
   display: flex;
+}
+
+.text-sps{
+  font-size: calc(100vw * (14 / var(--width_base))) !important;
+    line-height: calc(100vw * (20 / var(--width_base)));
 }
