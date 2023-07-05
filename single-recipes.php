@@ -145,9 +145,13 @@ if ($featured_posts) :
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
-					<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
-
+				<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+				<a href="<?= get_permalink($product->id) ?>">
+					<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+				</a>	
+					
+			<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->			
 				</div>
 			</div>
 		</div>
