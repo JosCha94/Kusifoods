@@ -175,7 +175,7 @@ if (post_password_required()) {
 					echo '</div>';
 					echo '</div>';
 
-					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart">Add to cart</button>';
+					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
 					// echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" id="add-al-car' . $product_id . '">Add to cart2</button>';
 
 					echo '</form>';

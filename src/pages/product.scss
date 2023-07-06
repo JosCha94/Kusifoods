@@ -133,6 +133,14 @@
   background-repeat: no-repeat !important;
 }
 
+.parent-producto{
+  .slider-productos-2{
+    .slick-list{
+      width: 100% !important;
+    }
+  }
+}
+
 .slider-productos-2 {
   position: absolute;
   z-index: 1;

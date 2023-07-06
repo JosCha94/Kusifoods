@@ -105,3 +105,8 @@
 .vi-wcaio-sidebar-cart-header-coupon-wrap{
 display: none;
 }
+
+.vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-name a{
+    font-size:calculate(25);
+    color:var(--color-negro) !important;
+}

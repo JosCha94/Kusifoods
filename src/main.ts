@@ -506,8 +506,11 @@ $(".btn-chk-cart,.btn-slider-cart").click(function () {
 
   })
 
-  $(".add_to_cart_button").click(function () {
+  function ShowCartModal(){
     vi_wcaio_sc_toggle('show')
+  };
+  $(".add_pdt, .add_to_cart_button").click(function () {
+    ShowCartModal()
   })
 
 
