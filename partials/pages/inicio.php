@@ -50,6 +50,7 @@ $slider_banner = get_field("imagenes_slider");
                 <?php endforeach; ?>
             </ul>
         </div>
+        
         <div class="splide__arrows splide__arrows--ltr">
             <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
                 <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -65,8 +66,6 @@ $slider_banner = get_field("imagenes_slider");
         </div>
     </section>
 <?php endif; ?>
-
-
 
 <?php
 $titulo_best = get_field("titulo_best");

@@ -505,3 +505,7 @@ $(".btn-chk-cart,.btn-slider-cart").click(function () {
   $(".div_checkout-child-2").toggleClass("height-100-bg")
 
   })
+
+  $(".add_to_cart_button").click(function () {
+    vi_wcaio_sc_toggle('show')
+  })
