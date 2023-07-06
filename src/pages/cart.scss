@@ -112,12 +112,15 @@ input[type="number"] {
     background: transparent !important;
   }
   
-  
+
   .ipt_cantidad {
-    padding-left: 15px !important;
     width: calc(100vw * (60 / var(--width_base))) !important;
     border: none !important;
     background: transparent !important;
+  }
+
+  .extra-padg{
+    padding-left: calculate(22) !important;
   }
 
 .div_cantidad_dad {

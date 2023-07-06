@@ -73,7 +73,6 @@ defined( 'ABSPATH' ) || exit;
 				<?php endif; ?>
 
 			</ul>
-
 		<?php endif; ?>
 
 		<?php do_action( 'woocommerce_thankyou_' . $order->get_payment_method(), $order->get_id() ); ?>
@@ -84,5 +83,9 @@ defined( 'ABSPATH' ) || exit;
 		<p class="woocommerce-notice woocommerce-notice--success woocommerce-thankyou-order-received"><?php echo apply_filters( 'woocommerce_thankyou_order_received_text', esc_html__( 'Thank you. Your order has been received.', 'woocommerce' ), null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 
 	<?php endif; ?>
-
+	<div class="div-btn-home"> 
+		<a href="<?php echo home_url(); ?>" class="btn-trans">
+		Return to home
+	</a>
+</div>
 </div>

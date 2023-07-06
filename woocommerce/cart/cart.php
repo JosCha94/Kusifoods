@@ -235,7 +235,7 @@ do_action('woocommerce_before_cart'); ?>
 					echo '<div class="cart_product">';
 
 					echo '<p class="p-titulo_box">' . get_the_title($product_id) . '</p>';
-					echo '<p class="p-parraf">TextoTextoTexto</p>';
+					// echo '<p class="p-parraf">TextoTextoTexto</p>';
 					// echo '<p class="p-parraf">' . $descrip . '</p>';
 					echo '<p class="p-titulo_box">' . wc_price($product->price) . '</p>';
 					echo '<p id="precio' . $product_id . '" class="d-none">' . $product->price . '</p>';
@@ -257,7 +257,7 @@ do_action('woocommerce_before_cart'); ?>
           </svg>
           </button>';
 
-					echo '<input type="number" class="cero-padding input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '" readonly>';
+					echo '<input type="number" class="extra-padg input-text qty text ipt_cantidad" name="cart[' . $producto_carrito . '][qty]" id="quantity_' . $product_id . '" value="' . $quantity . '" data-product-id="' . $product_id . '" readonly>';
 
 					echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
