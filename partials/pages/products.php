@@ -44,7 +44,7 @@ $texto_color_5 = get_field("texto_color_5");
                     <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                     <!-- <div class="color-negro p-parraf op-text mov-hidden pdt"><?php the_content() ?> </div> -->
-                    <div class="col-links-prod d-flex mrg-b-35">
+                    <div class="col-links-prod d-flex">
                         <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
                         <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
@@ -77,7 +77,7 @@ $texto_color_5 = get_field("texto_color_5");
                     <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                     <!-- <div class="mov-hidden color-negro p-parraf op-text pdt"><?php the_content() ?> </div> -->
-                    <div class="col-links-prod d-flex mrg-b-35">
+                    <div class="col-links-prod d-flex">
                         <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
                         <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
