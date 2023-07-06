@@ -97,8 +97,10 @@
   margin-bottom: calc(100vw * (44 / var(--width_base))) !important;
 }
 .card-list-cat .col-links-prod {
-  display: none;
+  // display: none;
+  visibility: visible !important;
 }
+
 .line-hr {
   width: calc(100vw * (1429 / var(--width_base)));
   opacity: 0.25;

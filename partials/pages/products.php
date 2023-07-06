@@ -43,12 +43,12 @@ $texto_color_5 = get_field("texto_color_5");
                     <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
                     <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="color-negro p-parraf op-text mov-hidden pdt"><?php the_content() ?> </div>
+                    <!-- <div class="color-negro p-parraf op-text mov-hidden pdt"><?php the_content() ?> </div> -->
                     <div class="col-links-prod d-flex mrg-b-35">
                         <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
                         <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
-                    <img class="arrow-cat mrg-b-28 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
+                    <!-- <img class="arrow-cat mrg-b-28 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt=""> -->
                 </div>
         <?php
             endwhile;
@@ -76,12 +76,12 @@ $texto_color_5 = get_field("texto_color_5");
                     <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
                     <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
                     <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="mov-hidden color-negro p-parraf op-text pdt"><?php the_content() ?> </div>
+                    <!-- <div class="mov-hidden color-negro p-parraf op-text pdt"><?php the_content() ?> </div> -->
                     <div class="col-links-prod d-flex mrg-b-35">
                         <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
                         <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
                     </div>
-                    <img class="mov-hidden arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt="">
+                    <!-- <img class="mov-hidden arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt=""> -->
                 </div>
         <?php
             endwhile;
