@@ -3,6 +3,9 @@
   justify-content: space-between;
   align-items: center;
 }
+#your_cart a{
+display: none;
+}
 
 #your_cart h2 {
   margin-bottom: 0;
@@ -88,34 +91,34 @@ input[type="number"] {
   border: 1px solid #26232330;
 }
 
-.d-none {
-  display: none;
-}
-
-.d-flex {
-  display: flex;
-}
-
-.btn_cantidad {
-  background: transparent !important;
-  border: none;
-}
-
-.btn_cantidad:hover {
-  background: transparent !important;
-}
-
-.btn_cantidad:active {
-  background: transparent !important;
-}
-
-.ipt_cantidad {
-  padding: 0 !important;
-  width: calc(100vw * (60 / var(--width_base))) !important;
-  border: none !important;
-  background: transparent !important;
-  text-align: center !important;
-}
+  .d-none {
+    display: none;
+  }
+  
+  .d-flex {
+    display: flex;
+  }
+  
+  .btn_cantidad {
+    background: transparent !important;;
+    border: none;
+  }
+  
+  .btn_cantidad:hover {
+    background: transparent !important;;
+  }
+  
+  .btn_cantidad:active {
+    background: transparent !important;
+  }
+  
+  
+  .ipt_cantidad {
+    padding-left: 15px !important;
+    width: calc(100vw * (60 / var(--width_base))) !important;
+    border: none !important;
+    background: transparent !important;
+  }
 
 .div_cantidad_dad {
   // width: calc(100vw * (359 / var(--width_base))) !important;

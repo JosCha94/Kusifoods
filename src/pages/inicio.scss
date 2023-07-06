@@ -59,6 +59,12 @@
     width: calc(100vw * (24.17 / var(--width_base)));
     height: calc(100vw * (24.17 / var(--width_base)));
     cursor: pointer;
+    transition: all 0.25s;
+    &:hover{
+        width: calc(100vw * (30 / var(--width_base)));
+        height: calc(100vw * (30 / var(--width_base)));
+
+    }
 }
 
 .main-banner .slick-prev {
@@ -134,7 +140,7 @@
     text-align: center;
     margin-top: calc(100vw * (35 / var(--width_base)));
     margin-bottom: calc(100vw * (35 / var(--width_base)));
-    opacity: 0.25;
+    //opacity: 0.25;
 }
 
 .best-sellers .woocommerce ul.products li.product .price {
@@ -147,7 +153,7 @@
     text-align: center;
     margin-top: calc(100vw * (35 / var(--width_base)));
     margin-bottom: calc(100vw * (35 / var(--width_base)));
-    opacity: 0.25;
+    //opacity: 0.25;
     margin: 0px !important;
     margin-right: calc(100vw * (45 / var(--width_base))) !important;
 }
@@ -169,7 +175,7 @@
 
 .best-sellers .woocommerce ul.products li.product .price {
     color: var(--color-negro);
-    opacity: 0.25;
+    //opacity: 0.25;
     text-align: center;
     display: block;
     font-weight: 400;
