@@ -1,5 +1,6 @@
 .box-1-recipes{
     width: calc(100vw*(1015/var(--width_base)));
+    padding-top: calc(100vw*(50/var(--width_base)));
 }
 .box-2-recipes{
     width: calc(100vw*(705/var(--width_base)));
@@ -15,7 +16,7 @@
 }
 .box-1-recipes {
     h1{
-        margin-bottom:  calc(100vw*(30/var(--width_base))) !important; 
+        margin-bottom:  calc(100vw*(75/var(--width_base))) !important; 
     }
 }
 .chef-tips{

@@ -1,6 +1,9 @@
 #your_cart{
   display: flex; justify-content:space-between;  align-items: center;
 }
+#your_cart a{
+display: none;
+}
 
 #your_cart h2{
   margin-bottom:0;
@@ -109,9 +112,10 @@
   
   .ipt_cantidad {
     padding-left: 15px !important;
-    width: calc(100vw * (60 / var(--width_base))) !important;
+    width: calc(100vw * (100 / var(--width_base))) !important;
     border: none !important;
     background: transparent !important;
+    text-align: center;
   }
 
   .div_cantidad_dad {
