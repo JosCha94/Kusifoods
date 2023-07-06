@@ -2,6 +2,7 @@
   .navbar {
     height: calc(100vw * (80 / var(--width_base)));
     padding: 0 calc(100vw * (30 / var(--width_base)));
+    z-index: 999;
   }
 
   .navbar a .logo {
