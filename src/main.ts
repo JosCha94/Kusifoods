@@ -509,3 +509,5 @@ $(".btn-chk-cart,.btn-slider-cart").click(function () {
   $(".add_to_cart_button").click(function () {
     vi_wcaio_sc_toggle('show')
   })
+
+

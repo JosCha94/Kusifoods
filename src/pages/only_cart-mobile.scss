@@ -25,4 +25,8 @@
     .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-img img {
         max-width: calc(100vw *( 40 / var(--width_base)))!important;
     }
+    .vi-wcaio-sidebar-cart-header-title-wrap{
+        font-size: calc(100vw*(45/var(--width_base)));
+        line-height: calc(100vw*(50/var(--width_base)));
+    }
 }
