@@ -6,6 +6,7 @@
     flex-direction: column;
     align-items: center;
     font-family: 'Larken';
+    padding-bottom: calc(100vw*(100/var(--width_base)));
 }
 .woocommerce-thankyou-order-received{
     font-family: 'Larken';
@@ -30,3 +31,16 @@
 .woocommerce-order-details{
     margin-bottom: calc(100vw*(150/var(--width_base)));
 }
+.woocommerce table.shop_table tfoot th {
+    font-weight: 700;
+    border-top: 1px solid rgba(0,0,0,.1);
+    font-size: calc(100vw * 14 / var(--width_base));
+    color: var(--color-negro);
+}
+.woocommerce table.shop_table td{
+    font-size: calc(100vw * 14 / var(--width_base));
+}
+.woocommerce table.shop_table td a{
+    color: var(--color-negro) !important;
+    text-decoration: underline;
+} 
