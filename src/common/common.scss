@@ -5,8 +5,11 @@
     --color-beige-web: #FAF5E5;
     --color-yellow: #EDAB35;
 }
-*{
-    outline: 1px solid red;
+
+@media (min-width: 768px) {
+    input[type=submit] {
+        padding: 0px !important;
+    }
 }
 html {
     scroll-behavior: smooth;
@@ -24,26 +27,18 @@ a:hover {
 
 h1 {
     font-style: normal;
-    font-weight: 900;
+    font-weight: 400;
     font-size: calc(100vw*(90/var(--width_base)));
     line-height: calc(100vw*(100/var(--width_base)));
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
 }
 
 h2 {
     font-style: normal;
-    font-weight: 900;
+    font-weight: 400;
     font-size: calc(100vw*(70/var(--width_base)));
-    line-height: calc(100vw*(95/var(--width_base)));
-    font-family: 'Larken';
-}
-
-.p-h2 {
-    font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw*(70/var(--width_base)));
-    line-height: calc(100vw*(85/var(--width_base)));
-    font-family: 'Larken';
+    line-height: calc(100vw*(90/var(--width_base)));
+    font-family: 'DM_Serif_Display';
 }
 
 .color-beige {
@@ -63,12 +58,19 @@ p {
 }
 
 /*TEXTOS*/
-.p-parraf,
 footer form input[type=email] {
     font-family: 'Inter';
     font-style: normal;
     font-weight: 300;
     font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+}
+
+.p-parraf{
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(17/var(--width_base)));
     line-height: calc(100vw*(25/var(--width_base)));
 }
 
@@ -153,19 +155,37 @@ footer form input[type=email] {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-beige-web);
-    background-color: var(--color-negro) !important;
+    color: var(--color-negro);
+    background-color: var(--color-beige-web) !important;
     border-radius: calc(100vw*(5/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
     width: fit-content;
     text-align: center;
+    border: 1px solid var(--color-negro);
+}
+.card-more-products .add_to_cart_button{
+    background-color: transparent !important;
+}
+.part-presentation .add_to_cart_button {
+    color: var(--color-negro);
+    background-color: transparent !important;
+    border: 1px solid var(--color-negro);
+}
+
+.btn-dark svg, .btn-dark svg path{
+    fill: var(--color-negro);
+}
+.btn-dark:hover svg,.btn-dark:hover svg path {
+    fill: var(--color-beige-web);
 }
 
 .btn-dark:hover,
-.card-more-products .add_to_cart_button,
-.card-list-cat .add_to_cart_button,
+.card-more-products .add_to_cart_button:hover,
+.card-list-cat .add_to_cart_button:hover,
 .part-presentation .add_to_cart_button:hover {
-    color: var(--color-beige) !important;
+    // color: var(--color-beige) !important;
+    color: var(--color-beige-web) !important;
+    background-color: var(--color-negro) !important;
 }
 
 .btn-beige {
@@ -178,13 +198,20 @@ footer form input[type=email] {
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: var(--color-negro);
-    background: var(--color-beige);
+    // color: var(--color-negro);
+    // background: var(--color-beige-web);
+    background: var(--color-negro);
+    color: var(--color-beige-web);
+    border: 1px solid var(--color-beige-web);
     border-radius: calc(100vw*(5/var(--width_base)));
     /* padding-right: calc(100vw*(30/var(--width_base)));
     padding-left: calc(100vw*(30/var(--width_base)));*/
     width: calc(100vw*(178/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
+}
+.btn-beige:hover{
+    color: var(--color-negro);
+    background: var(--color-beige-web);
 }
 
 .btn-yellow {
@@ -196,12 +223,25 @@ footer form input[type=email] {
     display: flex;
     align-items: center;
     text-align: center;
-    color: var(--color-negro);
-    background: var(--color-yellow);
+    color: var(--color-yellow);
+    background: transparent;
     border-radius: calculate(5);
     width: fit-content;
     height: calculate(40);
     padding: calculate(20) calculate(30);
+    border: 1px solid var(--color-yellow);
+    svg, svg path, svg rect{
+        fill: var(--color-yellow);
+
+    }
+    &:hover{
+        background-color: var(--color-yellow);
+        color: var(--color-negro);
+        svg, svg path, svg rect{
+            fill: var(--color-negro);
+    
+        }
+    }
 }
 
 .pdt-btn {
@@ -213,6 +253,8 @@ footer form input[type=email] {
 .btn-trans:hover,
 .btn-beige:hover {
     text-decoration: none !important;
+    background-color: var(--color-negro);
+    color: var(--color-beige-web);
 }
 
 .bg-beige {
@@ -268,10 +310,6 @@ footer form input[type=email] {
     display: none;
 }
 
-input[type=submit] {
-    padding: 0px !important;
-}
-
 .desk-hidden {
     display: none;
 }
@@ -281,15 +319,24 @@ input[type=submit] {
 }
 
 .title-coments {
-    font-family: 'Larken DEMO';
-    font-style: normal;
-    font-weight: 900;
     font-size: calc(100vw*(48/var(--width_base)));
     line-height: calc(100vw*(40/var(--width_base)));
     display: flex;
     align-items: center;
-    color: #262323;
+    color: var(--color-negro);
     margin-bottom: calc(100vw*(17/var(--width_base))) !important;
+}
+
+.title-extra{
+    font-size: calc(100vw*(115/var(--width_base)));
+    line-height: calc(100vw*(119/var(--width_base)));
+    color: var(--color-negro);
+}
+
+.title-p {
+    font-size: calc(100vw*(70/var(--width_base)));
+    line-height: calc(100vw*(85/var(--width_base)));
+
 }
 
 .d-space-b {
@@ -336,4 +383,8 @@ input[type=submit] {
 }
 .FeedLayout__wrapper{
     background-color: var(--color-beige-web) !important;
+}
+
+.ct-toast{
+    visibility: hidden !important;
 }

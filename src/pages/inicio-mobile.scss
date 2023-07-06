@@ -45,8 +45,8 @@
 
   .best-sellers {
     height: auto;
-    padding-bottom: calc(100vw * 66 / var(--width_base));
-    padding-top: calc(100vw * 66 / var(--width_base));
+    padding-bottom: calculate(66);
+    padding-top: calculate(66) !important;
   }
 
   .our-story {
@@ -61,6 +61,7 @@
 
   .part-slider {
     width: 100%;
+    margin-top: calculate(50);
   }
 
   .tribal-recipes {
@@ -108,8 +109,8 @@
 
   .recipes {
     height: auto;
-    padding-top: calc(6100vw / var(--width_base));
-    padding-bottom: calc(5500vw / var(--width_base));
+    padding-top: calculate(61);
+    padding-bottom: calculate(55);
   }
 
   .column-recipes {
@@ -179,13 +180,14 @@
 
   .supermarkets {
     height: auto;
-    padding-top: calc(6000vw / var(--width_base));
-    padding-bottom: calc(4100vw / var(--width_base));
+    padding-top: calculate(60);
+    padding-bottom: calculate(30);
   }
 
   .supermarkets .container-lg {
     width: 100%;
-    padding-left: calc(3000vw / var(--width_base));
+    // padding-left: calc(3000vw / var(--width_base));
+    padding-left: 0px;
   }
 
   .supermarkets .column-recipes h2 {
@@ -301,4 +303,16 @@
     height: 20px;
   }
 
+  .slider-productos .products .slick-prev,
+  .slick-next {
+    padding-top: calc(100vw * (20 / var(--width_base)));
+    padding-bottom: calc(100vw * (35 / var(--width_base)));
+  }
+  
+  .main-banner::after{
+    transform: rotate(-50deg);
+  }
+  .insta-btns{
+    margin-top:calculate(34);
+  }
 }

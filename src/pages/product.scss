@@ -133,6 +133,14 @@
   background-repeat: no-repeat !important;
 }
 
+.parent-producto{
+  .slider-productos-2{
+    .slick-list{
+      width: 100% !important;
+    }
+  }
+}
+
 .slider-productos-2 {
   position: absolute;
   z-index: 1;
@@ -332,6 +340,12 @@
   width: calc(100vw * (110 / var(--width_base)));
   height: auto;
 }
+.best-sellers-2{
+  .img-more-products {
+    width: 100%;
+    height: auto;
+  }
+}
 
 .title_more {
   font-family: "Larken";
@@ -339,16 +353,16 @@
   font-weight: 900;
   font-size: calc(100vw * (35 / var(--width_base)));
   line-height: calc(100vw * (40 / var(--width_base)));
-  color: var(--color-beige);
+  color: var(--color-black);
 }
 
 .price_more {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  font-size: calc(100vw * (13 / var(--width_base)));
+  font-size: calc(100vw * (19 / var(--width_base)));
   line-height: calc(100vw * (20 / var(--width_base)));
-  color: var(--color-beige);
+  color: var(--color-black);
 }
 
 .part-desc {
@@ -430,7 +444,7 @@
   display: none;
 }
 
-.div_cantidad_dad2 {
+.div_cantidad_dad_pdt {
   height: calc(100vw * 40 / var(--width_base)) !important;
   display: flex;
   justify-content: space-between;
@@ -441,32 +455,57 @@
   border-radius: 4px;
 }
 
-.div_cantidad_child3 {
+.div_cantidad_child_pdt {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
   width: 50%;
-
 }
 
-.div_cantidad_child4 {
+.div_cantidad_child2_pdt {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 49%;
   height: 100%;
 }
-.div_cantidad_child4-2 {
+
+.div_cantidad_child2-1_pdt {
   display: flex;
   text-align: center;
   align-items: center;
-  // justify-content: space-between;
-  // height: 100%;
-  // margin: auto;
+  justify-content: space-around;
+  // position: relative;
+  height: 100%;
+  width: 100%;
+  margin: auto;
+  margin-left: calculate(30);
+  margin-right: calculate(30);
+
 }
 
-.btn_cantidad svg{
-  height:calc(100vw * (20 / var(--width_base))) !important;
+.btn_cantidad {
+  background-color: transparent !important;
+  padding: 0px !important;
+  // position: absolute;
+  display: flex;
+  align-items: center;
+  svg {
+    width: calculate(12);
+    height: auto;
+  }
 }
 
+.ipt_cantidad_pdt {
+  margin-left: 0px !important;
+  text-align: center;
+}
+
+.cero-padding {
+  padding: 0px !important;
+}
+
+.supermarkets_pdt_detail {
+  display: none;
+}

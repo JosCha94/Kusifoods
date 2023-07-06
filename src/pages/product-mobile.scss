@@ -17,7 +17,7 @@
     line-height: calc(100vw * (30 / var(--width_base)));
   }
   .price_more {
-    font-size: calc(100vw * (13 / var(--width_base)));
+    font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (20 / var(--width_base)));
   }
   .part-desc .add_to_cart_button,
@@ -115,32 +115,31 @@
           width: 100%;
         }
       }
-      .banner-logo{
+      .banner-logo {
         padding-top: calc(100vw * 103 / var(--width_base));
         padding-bottom: calc(100vw * 112 / var(--width_base));
       }
-      #reviews{
-        h2{
+      #reviews {
+        h2 {
           margin-bottom: calc(100vw * 27 / var(--width_base));
         }
-        .column-review{
+        .column-review {
           flex-wrap: wrap;
           margin-bottom: calc(100vw * 82 / var(--width_base));
-          img{
+          img {
             width: 100%;
             margin-top: calc(100vw * 33 / var(--width_base));
             margin-bottom: calc(100vw * 33 / var(--width_base));
           }
         }
-        .column-comments{
+        .column-comments {
           flex-wrap: wrap;
-          .list-comments{
+          .list-comments {
             width: 100%;
-            .card-comment{
+            .card-comment {
               width: 100%;
-              .list-starts{
+              .list-starts {
                 margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
-
               }
             }
           }
@@ -148,45 +147,94 @@
       }
     }
   }
-  #modal_review{
-    padding: calc(100vw * 68 / var(--width_base)) calc(100vw * 22 / var(--width_base));
-    .header_modal{
+  #modal_review {
+    padding: calc(100vw * 68 / var(--width_base))
+      calc(100vw * 22 / var(--width_base));
+    .header_modal {
       flex-wrap: wrap;
     }
-    .caja_flex{
+    .caja_flex {
       flex-wrap: wrap;
-      &>div{
+      & > div {
         padding: 0;
       }
     }
-    .div_btn_send{
+    .div_btn_send {
       justify-content: flex-start;
-      input[type=submit]{
+      input[type="submit"] {
         width: calc(100vw * 131 / var(--width_base)) !important;
       }
     }
   }
-  .divider{
+  .divider {
     margin-top: calc(100vw * 43 / var(--width_base));
     margin-bottom: calc(100vw * 43 / var(--width_base));
   }
-  .warp_modal-2{
+  .warp_modal-2 {
     grid-template-columns: 1fr;
   }
-  .card-comment{
+  .card-comment {
     width: 100%;
-    .list-starts{
+    .list-starts {
       margin-bottom: calc(100vw * 20 / var(--width_base)) !important;
-
     }
   }
-  .column-review .btn-dark{
+  .column-review .btn-dark {
     width: auto;
   }
-  .best-premium .w-1281{
+  .best-premium{
+    padding-left: calc(100vw * 20 / var(--width_base)) !important;
+    .w-1281 {
     text-align: left;
   }
+  } 
+  .div_cantidad_child2_pdt {
+    width: 100% !important;
+    height: 100%;
+  }
+  .div_cantidad_child2-1_pdt {
+    margin-left: calculate(20);
+    margin-right: calculate(20);
+  
+  }
+  .div_cantidad_dad_pdt {
+    width: 50% !important;
+  }
+  .row-more-products .slick-dots,
+  .row-more-products .slick-next,
+  .row-more-products .slick-prev{
+    margin-top:calc(100vw * 20 / var(--width_base));
+  }
 
+  section.best-premium > div.galeria-de-img.slick-initialized.slick-slider > div{
+    margin-left: -20px;
+  }
+
+  section.supermarkets > div > div.column-recipes > h2{
+    margin-left:calc(100vw * 20 / var(--width_base));
+  }
+
+  
+  div.slider-productos-2.slider-productos-2-mobile.slick-initialized.slick-slider > div > div > div > div{
+    height: calc(100vw * 500 / var(--width_base));
+  }
+
+  .list-comments {
+    flex-direction: column;
+    row-gap: calculate(20);
+  }
+
+  .list-comments {
+    .card-comment:nth-child(n + 2) {
+      display: none;
+    }
+  }
+  
+  .btn-see-more{
+    margin-top:calculate(20);
+    display: flex;
+    align-items: flex-end;
+    column-gap: calculate(5);
+    color: var(--color-negro);
+  }
 }
-
-

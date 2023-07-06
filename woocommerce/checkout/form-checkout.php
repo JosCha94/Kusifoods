@@ -31,7 +31,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 ?>
 <div class="div_checkout-dad is-not-navbar-transparent">
 	<div class="div_checkout-child-1">
-		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data" onsubmit="cleanFormChk()">
 
 			<h2 class="color-beige">¡Pay your <br /> product and <br /> enjoy!</h2>
 			<div class="divider-checkout"></div>
@@ -77,7 +77,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 				<div class="div-btn-chk" style="margin-bottom:30px">
 					<button class="btn-trans w-100 btn-rtnCart-chk">Return to cart</button>
-					<a href="#" class="btn-beige w-100 btn-pay-chk">Pay</a>
+					<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;">Pay</a>
 				</div>
 
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>

@@ -11,7 +11,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0px calc(100vw * (245 / var(--width_base)));
+  padding: 0px calc(100vw * (100 / var(--width_base)));
   z-index: 9;
   border-bottom: calc(100vw * (0.6 / var(--width_base))) solid #ead2aa;
 
@@ -71,7 +71,7 @@
           justify-content: center;
 
           &.current-menu-item {
-            background-color: rgba(#EAD2AA, 0.2);
+            //background-color: rgba(#EAD2AA, 0.2);
 
             a {
               font-weight: 700;
@@ -129,22 +129,30 @@
 
 #carPlusNum {
   margin-left: 20px;
+  height: calc(100vw * (28 / var(--width_base)));;
 }
 
 
 
 .circulo {
-  width: 18px;
-  height: 18px;
+  width: calculate(22);
+  height: calculate(22);
   background-color: #A52312;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   color: #fff;
+  text-align: center;
+  padding: auto;
 
 }
 
 .d-flex {
   display: flex;
+}
+
+.text-sps{
+  font-size: calc(100vw * (14 / var(--width_base))) !important;
+    line-height: calc(100vw * (20 / var(--width_base)));
 }

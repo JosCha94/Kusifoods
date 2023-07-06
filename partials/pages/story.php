@@ -4,7 +4,7 @@ $imagen_de_fondo_movil = get_field("imagen_de_fondo_movil");
 $titulo = get_field("titulo");
 ?>
 
-<section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?= wp_get_attachment_url($imagen_de_fondo_movil) ?>)">
+<section class="story-banner" style="--bg-image: url(<?php echo $imagen_de_fondo['url']; ?>);--bg-mobile-image: url(<?php echo $imagen_de_fondo_movil['url'] ?>)">
     <?php if ($titulo) : ?>
         <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
         <a class="mov-hidden mt-3em " href="#our-chef">
@@ -25,7 +25,7 @@ $descripcion_story = get_field("descripcion_story");
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
     <?php if ($descripcion_story) : ?>
-        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400"><?= $descripcion_story; ?></p>
+        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19"><?= $descripcion_story; ?></p>
     <?php endif; ?>
     <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 </section>
@@ -46,7 +46,7 @@ $url_link_tree = get_field("url_link_tree");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
@@ -117,7 +117,7 @@ $url_link_tree = get_field("url_link_tree2");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="w-h2 color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>

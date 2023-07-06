@@ -28,7 +28,7 @@ $descripcion = get_field("descripcion");
 
 		</div>
 		<div class="box-text-851 mov-w-100">
-			<h1 class="color-negro"><?php the_title(); ?></h1>
+			<h1 class="title-extra"><?php the_title(); ?></h1>
 			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
@@ -111,7 +111,7 @@ if ($featured_posts) :
 	$product_ = wc_get_product($featured_post);
 	$color_principal = get_field('color_principal', $product->id);
 ?>
-	<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
 			<div class="img-presentation mov-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 
@@ -126,7 +126,7 @@ if ($featured_posts) :
 						<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
 						<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
 					</svg>
-					<div class="img-presentation desk-hidden" style="background: url('<?php echo home_url(); ?>/wp-content/uploads/2023/05/Mask-group-34.png')"></div>
+					<div class="img-presentation desk-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 					<div class="w-322 mov-w-100 desk-hidden">
 						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
 						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
@@ -145,9 +145,13 @@ if ($featured_posts) :
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
-					<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
-
+				<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+				<a href="<?= get_permalink($product->id) ?>">
+					<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+				</a>	
+					
+			<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->			
 				</div>
 			</div>
 		</div>

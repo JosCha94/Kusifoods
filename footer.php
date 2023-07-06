@@ -17,7 +17,7 @@ $tamanio= count($telefonos);
     <div class="container-lg">
         <div class="head-footer">
             <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food">
-            <div>
+            <div style="width:50%">
                 <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20">Stay Update</p>
                 <p class="p-parraf color-beige"><?= $text_suscribite; ?></p>
                 <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
@@ -35,8 +35,8 @@ $tamanio= count($telefonos);
             <?php endif; ?>
         </div>
         <div class="body-address">
-            <div class="box-a">
-                <div>
+             <div class="box-a">
+               <!-- <div>
                     <p class="p-dir mrg-b-10 mov-mrg-b-0">To get in touch, visit our contact page or call</p>
                     <div class="mov-mrg-b-35" id="tel_footer">
                         <?php
@@ -63,15 +63,21 @@ $tamanio= count($telefonos);
                         <p class="p-dir mrg-b-10 mov-mrg-b-0">Adress</p>
                         <a target="_blank" class="p-dir p-dir-bold" href="<?= $link_direccion; ?>"><?= $direccion; ?></a>
                     <?php endif; ?>
-                </div>
-            </div>
-            <div class="box-b">
+                </div>-->
                 <div class="mov-mrg-b-49">
                     <?php if ($email) : ?>
                         <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
                         <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
                     <?php endif; ?>
                 </div>
+            </div> 
+            <div class="box-b">
+                <!-- <div class="mov-mrg-b-49">
+                    <?php if ($email) : ?>
+                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
+                        <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
+                    <?php endif; ?>
+                </div> -->
                 <p class="p-parraf color-beige-web">Copyright © 2023 - Kusi Foods. All rights reserved. </p>
             </div>
         </div>

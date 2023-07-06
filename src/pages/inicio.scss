@@ -59,6 +59,12 @@
     width: calc(100vw * (24.17 / var(--width_base)));
     height: calc(100vw * (24.17 / var(--width_base)));
     cursor: pointer;
+    transition: all 0.25s;
+    &:hover{
+        width: calc(100vw * (30 / var(--width_base)));
+        height: calc(100vw * (30 / var(--width_base)));
+
+    }
 }
 
 .main-banner .slick-prev {
@@ -81,7 +87,7 @@
 
 .size-svg svg,
 .size-svg {
-    width: calc(100vw * (124 / var(--width_base)));
+    width: calc(100vw * (42 / var(--width_base)));
     height: calc(100vw * (22 / var(--width_base)));
 }
 
@@ -134,7 +140,7 @@
     text-align: center;
     margin-top: calc(100vw * (35 / var(--width_base)));
     margin-bottom: calc(100vw * (35 / var(--width_base)));
-    opacity: 0.25;
+    //opacity: 0.25;
 }
 
 .best-sellers .woocommerce ul.products li.product .price {
@@ -147,7 +153,7 @@
     text-align: center;
     margin-top: calc(100vw * (35 / var(--width_base)));
     margin-bottom: calc(100vw * (35 / var(--width_base)));
-    opacity: 0.25;
+    //opacity: 0.25;
     margin: 0px !important;
     margin-right: calc(100vw * (45 / var(--width_base))) !important;
 }
@@ -169,7 +175,7 @@
 
 .best-sellers .woocommerce ul.products li.product .price {
     color: var(--color-negro);
-    opacity: 0.25;
+    //opacity: 0.25;
     text-align: center;
     display: block;
     font-weight: 400;
@@ -473,11 +479,6 @@
     height: calc(100vw * (225 / var(--width_base)));
 }
 
-.recipes {
-    width: 100%;
-    height: calc(100vw * (740 / var(--width_base)));
-    background-color: var(--color-beige-web);
-}
 
 .card-receta {
     width: calc(100vw * (415 / var(--width_base)));

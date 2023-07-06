@@ -1,0 +1,35 @@
+.main-banner {
+  .splide__track {
+    .splide__list {
+      .splide__slide {
+        border: none;
+
+        &:focus-visible,
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .splide__arrows {
+    .splide__arrow {
+      width: auto;
+      background: transparent;
+
+      svg {
+        width: calculate(42);
+        height: calculate(22);
+      }
+
+      &--prev {
+        left: calculate(100);
+        transform: rotate(180deg);
+      }
+
+      &--next {
+        right: calculate(100);
+      }
+    }
+  }
+}

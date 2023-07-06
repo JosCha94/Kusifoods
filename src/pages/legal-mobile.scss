@@ -17,11 +17,10 @@
     margin-top: 0;
     margin-bottom: calc(100vw * (20 / var(--width_base)));
   }
-  
+
   .container-legales p {
     font-size: calc(100vw * (13 / var(--width_base)));
     line-height: calc(100vw * (20 / var(--width_base)));
     margin-bottom: calc(100vw * (20 / var(--width_base))) !important;
   }
 }
-
