@@ -28,7 +28,7 @@ $descripcion = get_field("descripcion");
 
 		</div>
 		<div class="box-text-851 mov-w-100">
-			<h1 class="color-negro"><?php the_title(); ?></h1>
+			<h1 class="title-extra"><?php the_title(); ?></h1>
 			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
@@ -111,7 +111,7 @@ if ($featured_posts) :
 	$product_ = wc_get_product($featured_post);
 	$color_principal = get_field('color_principal', $product->id);
 ?>
-	<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
 			<div class="img-presentation mov-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 
@@ -145,9 +145,13 @@ if ($featured_posts) :
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
-					<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
-
+				<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+				<a href="<?= get_permalink($product->id) ?>">
+					<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+				</a>	
+					
+			<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->			
 				</div>
 			</div>
 		</div>

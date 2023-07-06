@@ -29,9 +29,10 @@
     font-size: calc(100vw * (45 / var(--width_base)));
     line-height: calc(100vw * (55 / var(--width_base)));
   }
-  .p-h2 {
+  .title-extra,.title-coments,
+  .title-p {
     font-size: calc(100vw * (45 / var(--width_base)));
-    line-height: calc(100vw * (55 / var(--width_base)));
+    line-height: calc(100vw * (50 / var(--width_base)));
   }
 
   /*TEXTOS*/
@@ -96,12 +97,8 @@
   }
   /*redes*/
   .p-redes {
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 500;
     font-size: calc(100vw * (17 / var(--width_base)));
     line-height: calc(100vw * (33 / var(--width_base)));
-    color: var(--color-beige);
   }
   .p-redes:hover,
   .p-redes:focus,

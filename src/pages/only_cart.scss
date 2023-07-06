@@ -13,10 +13,10 @@
 }
 
 .vi-wcaio-sidebar-cart-header-title-wrap{
-    font-family: 'Larken' !important;
+    font-family: 'DM_Serif_Display' !important;
     font-style: normal;
-    font-weight: 900;
-    font-size: calc(100vw*(50/var(--width_base)));
+    font-weight: 400;
+    font-size: calc(100vw*(60/var(--width_base)));
     line-height: calc(100vw*(55/var(--width_base)));
     color: var(--color-negro);
     text-transform: capitalize !important;
@@ -104,3 +104,21 @@
     margin-left: calc(100vw*(30/var(--width_base))) !important;
     background: transparent !important;
 }
+
+.vi-wcaio-sidebar-cart-header-coupon-wrap{
+display: none;
+}
+
+.vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-name a{
+    font-size:calculate(25);
+    color:var(--color-negro) !important;
+}
+.vi-wcaio-sidebar-cart-pd-quantity{
+    // background-color: transparent !important;
+ width: calculate(200) !important;
+}
+
+// .vi-wcaio-slider-next::before{
+//     display: none !important;
+// background-color: red;
+// }

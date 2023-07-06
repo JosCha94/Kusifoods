@@ -35,8 +35,8 @@ $tamanio= count($telefonos);
             <?php endif; ?>
         </div>
         <div class="body-address">
-            <div class="box-a">
-                <div>
+             <div class="box-a">
+               <!-- <div>
                     <p class="p-dir mrg-b-10 mov-mrg-b-0">To get in touch, visit our contact page or call</p>
                     <div class="mov-mrg-b-35" id="tel_footer">
                         <?php
@@ -63,15 +63,21 @@ $tamanio= count($telefonos);
                         <p class="p-dir mrg-b-10 mov-mrg-b-0">Adress</p>
                         <a target="_blank" class="p-dir p-dir-bold" href="<?= $link_direccion; ?>"><?= $direccion; ?></a>
                     <?php endif; ?>
-                </div>
-            </div>
-            <div class="box-b">
+                </div>-->
                 <div class="mov-mrg-b-49">
                     <?php if ($email) : ?>
                         <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
                         <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
                     <?php endif; ?>
                 </div>
+            </div> 
+            <div class="box-b">
+                <!-- <div class="mov-mrg-b-49">
+                    <?php if ($email) : ?>
+                        <p class="p-dir mrg-b-10 mov-mrg-b-0">Email</p>
+                        <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
+                    <?php endif; ?>
+                </div> -->
                 <p class="p-parraf color-beige-web">Copyright © 2023 - Kusi Foods. All rights reserved. </p>
             </div>
         </div>

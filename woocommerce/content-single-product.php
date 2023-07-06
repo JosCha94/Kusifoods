@@ -165,7 +165,7 @@ if (post_password_required()) {
   </svg>
   </button>';
 
-					echo '<input type="number" id="quantity_' . $product_id . '" class="input-text qty text ipt_cantidad ptext-simple" name="quantity"  value="1" min="1" max="" step="1">';
+					echo '<input type="number" id="quantity_' . $product_id . '" class="input-text qty text ipt_cantidad ipt_cantidad_pdt ptext-simple cero-padding" name="quantity"  value="1" min="1" max="999" step="1" readonly>';
 
 					echo '	<button type="button" id="mas' . $product_id . '"  name="btn_cantidad" class="btn_cantidad"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"/>
@@ -175,11 +175,12 @@ if (post_password_required()) {
 					echo '</div>';
 					echo '</div>';
 
-					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart">Add to cart</button>';
+					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
+					// echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" id="add-al-car' . $product_id . '">Add to cart2</button>';
 
 					echo '</form>';
+					echo "<script>		
 
-					echo "<script>
    							const iptCantidad" . $product_id . " = document.querySelector('#quantity_" . $product_id . "');
    							const menosBtn" . $product_id . " = document.querySelector('#menos" . $product_id . "');
    							const masBtn" . $product_id . " = document.querySelector('#mas" . $product_id . "');
@@ -191,8 +192,9 @@ if (post_password_required()) {
     						});
 
 						    masBtn" . $product_id . ".addEventListener('click', () => {
+								if (iptCantidad" . $product_id . ".value < 999) {
 						        iptCantidad" . $product_id . ".value++;
-							
+								}
 						    });
 						</script>";
 					// ------------------
@@ -215,7 +217,7 @@ if (post_password_required()) {
 
 			?>
 		</div>
-			<!-- ........................... -->
+		<!-- ........................... -->
 	</div>
 	<?php
 	/**
@@ -541,7 +543,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	</div>
 </section>
 
-<section class="supermarkets">
+<section class="supermarkets supermarkets_pdt_detail">
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
@@ -667,7 +669,7 @@ $imagen_ = get_field('imagen_happy');
 					'status' => 'approve',
 					'orderby' => 'comment_date_gmt',
 					'order' => 'DESC',
-					'number' => 3
+					'number' => 4
 				));
 				foreach ($comments3 as $comment) {
 					echo '<div class="card-comment" >';
@@ -697,6 +699,17 @@ $imagen_ = get_field('imagen_happy');
 				}
 				?>
 			</div>
+			<a href="#" onclick="return false" class="btn-see-more desk-hidden"><svg width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<g id="expand_circle_down">
+						<mask id="mask0_305_2132" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="22" height="23">
+							<rect id="Bounding box" y="0.946289" width="22" height="22" fill="#D9D9D9" />
+						</mask>
+						<g mask="url(#mask0_305_2132)">
+							<path id="expand_circle_down_2" d="M10.9977 15.1543L15.1227 11.0293L13.8165 9.74596L10.9977 12.5647L8.17897 9.74596L6.87272 11.0293L10.9977 15.1543ZM10.9977 21.1126C9.72967 21.1126 8.538 20.8719 7.42272 20.3903C6.30744 19.9094 5.3373 19.2564 4.5123 18.4314C3.6873 17.6064 3.03433 16.6362 2.55339 15.521C2.07183 14.4057 1.83105 13.214 1.83105 11.946C1.83105 10.6779 2.07183 9.48624 2.55339 8.37096C3.03433 7.25569 3.6873 6.28555 4.5123 5.46055C5.3373 4.63555 6.30744 3.98227 7.42272 3.50071C8.538 3.01977 9.72967 2.7793 10.9977 2.7793C12.2658 2.7793 13.4574 3.01977 14.5727 3.50071C15.688 3.98227 16.6581 4.63555 17.4831 5.46055C18.3081 6.28555 18.9611 7.25569 19.4421 8.37096C19.9236 9.48624 20.1644 10.6779 20.1644 11.946C20.1644 13.214 19.9236 14.4057 19.4421 15.521C18.9611 16.6362 18.3081 17.6064 17.4831 18.4314C16.6581 19.2564 15.688 19.9094 14.5727 20.3903C13.4574 20.8719 12.2658 21.1126 10.9977 21.1126ZM10.9977 19.2793C13.0449 19.2793 14.779 18.5689 16.1998 17.148C17.6206 15.7272 18.3311 13.9932 18.3311 11.946C18.3311 9.89874 17.6206 8.16471 16.1998 6.74388C14.779 5.32305 13.0449 4.61263 10.9977 4.61263C8.9505 4.61263 7.21647 5.32305 5.79564 6.74388C4.3748 8.16471 3.66439 9.89874 3.66439 11.946C3.66439 13.9932 4.3748 15.7272 5.79564 17.148C7.21647 18.5689 8.9505 19.2793 10.9977 19.2793Z" fill="#262323" />
+						</g>
+					</g>
+				</svg>
+				See More</a>
 		</div>
 </section>
 
@@ -704,9 +717,9 @@ $imagen_ = get_field('imagen_happy');
 $id = get_the_ID();
 $color = get_field("color_principal", $id);
 ?>
-<section class="more-products" style="background-color:<?php echo $color; ?>">
+<section class="more-products" style="background-color:#EAD2AA">
 	<div class="container-lg">
-		<h2 class="color-beige">More Products</h2>
+		<h2 class="color-black">More Products</h2>
 		<div class="row-more-products">
 			<?php
 			$args = array(

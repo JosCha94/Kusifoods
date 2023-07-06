@@ -46,7 +46,7 @@ $url_link_tree = get_field("url_link_tree");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
@@ -117,7 +117,7 @@ $url_link_tree = get_field("url_link_tree2");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="w-h2 color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>

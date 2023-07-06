@@ -7,7 +7,7 @@ $imagen = get_field("imagen");
     <div class="container-lg d-flex mov-flex-wrap">
         <div class="box-1-recipes">
             <?php if ($titulo) : ?>
-                <h1 class="color-negro"><?= $titulo; ?></h1>
+                <h1 class="title-extra"><?= $titulo; ?></h1>
             <?php endif; ?>
             <?php if ($descripcion) : ?>
                 <p class="ptext-simple-2 color-negro w-415 mov-w-100"><?= $descripcion; ?></p>
