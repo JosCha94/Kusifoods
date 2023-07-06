@@ -5,7 +5,9 @@
     --color-beige-web: #FAF5E5;
     --color-yellow: #EDAB35;
 }
-
+*{
+    outline: 1px solid red;
+}
 html {
     scroll-behavior: smooth;
 }
@@ -222,7 +224,7 @@ footer form input[type=email] {
 }
 
 .container {
-    width: calc(100vw*(1720/var(--width_base)));
+    width: calc(100vw*(1556/var(--width_base)));
     margin: auto;
 }
 
