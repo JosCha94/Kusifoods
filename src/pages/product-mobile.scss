@@ -5,8 +5,9 @@
     margin-right: 0;
     justify-content: space-between;
   }
-  .img-more-products {
-    width: calc(100vw * (126 / var(--width_base)));
+  .img-more-products-pdt {
+    width: calculate(130);
+    margin-bottom: calculate(26);
     height: auto;
   }
   .part-desc {
