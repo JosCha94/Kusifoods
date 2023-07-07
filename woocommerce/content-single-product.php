@@ -735,7 +735,7 @@ $color = get_field("color_principal", $id);
 
 						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
 
-						<img class="img-more-products-pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
+						<img class="img-more-products" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
 						<div class="part-desc">
 							<p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
 							<p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>

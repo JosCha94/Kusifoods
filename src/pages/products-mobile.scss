@@ -55,7 +55,10 @@
       display: flex;
     }
   }
-
+  .img-more-products {
+    width: calc(100vw * (126 / var(--width_base)));
+    height: auto;
+  }
   .line-hr {
     margin-top: 0;
     margin-inline: calc(100vw * 30 / var(--width_base));
