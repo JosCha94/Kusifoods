@@ -45,4 +45,15 @@
 }
 .bg-beige2 {
   background-color: var(--color-beige) !important;
+  color: var(--color-black);
+}
+
+.bg-beige2:hover{
+  background-color: transparent !important;
+  color: var(--color-beige) !important;
+  svg{
+    path{
+      fill: var(--color-beige) !important;
+    }
+  }
 }
