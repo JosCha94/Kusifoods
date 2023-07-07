@@ -69,7 +69,7 @@ $color = get_field("color_principal_receta");
 ?>
 <section class="steps">
 
-	<div class="container-lg">
+	<div class="container-lg_2">
 		<h2 class="color-negro">Steps.</h2>
 		<?php if (have_rows('lista_de_pasos')) : ?>
 			<div class="slider-steps">

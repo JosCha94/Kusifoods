@@ -569,9 +569,9 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 		</div>
 	</div>
 </section>
-<section class="banner-logo">
+<!-- <section class="banner-logo">
 	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/LOGO-KUSIFOODS.png" alt="">
-</section>
+</section> -->
 <?php
 $titulo_happy = get_field("titulo_happy");
 $titulo_leave_a_comment = get_field("titulo_leave_a_comment");

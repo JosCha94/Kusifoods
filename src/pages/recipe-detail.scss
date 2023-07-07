@@ -118,13 +118,14 @@
 }
 .steps{
     background: var(--color-beige-web);
-    padding-bottom:  calc(100vw * 127 / var(--width_base));
+    padding-bottom:  calculate(150);
+
 }
 .card-step{
     display: flex !important;
 }
 .slider-steps .slick-arrow{
-    top: 100%;
+    top: 115%;
 }
 .slider-steps .slick-arrow svg path {
     fill: var(--color-negro) !important;
@@ -164,4 +165,16 @@
 }
 .mrg-b-35{
     margin-bottom: calc(100vw * 35 / var(--width_base)) !important;
+}
+.container-lg_2{
+    width: 100%;
+    margin-left: calculate(100);
+    .slider-steps{
+        .slick-prev{
+            left: calculate(0);
+        }
+        .slick-next{
+            right: calculate(200);
+        }
+    }
 }
