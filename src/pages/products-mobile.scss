@@ -73,4 +73,8 @@
       margin-bottom: 0;
     }
   }
+  .w-1720 {
+    font-size: calc(100vw * 35 / var(--width_base));
+    line-height: calc(100vw * 55 / var(--width_base));
+  }
 }
