@@ -118,7 +118,7 @@ if ($featured_posts) :
 			<div class="part-presentation mov-flex-wrap">
 				<div class="w-415 mov-w-100">
 					<h2 class="colo-negro">Best Sellers</h2>
-					<svg class="mrg-b-203 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<svg class="mrg-b-152 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
 						<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
 						<path d="M39.5 9L40.9593 13.4914L45.6819 13.4914L41.8613 16.2672L43.3206 20.7586L39.5 17.9828L35.6794 20.7586L37.1387 16.2672L33.3181 13.4914H38.0407L39.5 9Z" fill="#262323" />

@@ -118,7 +118,7 @@
 }
 .steps{
     background: var(--color-beige-web);
-    padding-bottom:  calculate(150);
+    padding-bottom:  calculate(180);
 
 }
 .card-step{
@@ -153,6 +153,9 @@
 }
 .w-322{
     width: calc(100vw * 322/ var(--width_base));
+}
+.mrg-b-152{
+    margin-bottom: calculate(152);
 }
 .mrg-b-203{
     margin-bottom: calc(100vw * 203 / var(--width_base));
