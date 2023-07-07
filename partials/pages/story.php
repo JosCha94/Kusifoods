@@ -92,11 +92,11 @@ $titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
 <section class="secondary-banner" style="background-image: url(<?= $imagen_de_fondo_2['url']; ?>);">
     <div class="content-text-exp">
         <?php if ($titulo_banner_parte_1) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
+            <p class="text-one-exp p-titulo_producto_2 color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
         <?php endif; ?>
         <img class="img-exp" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-119.png" alt="Imagen cetrada">
         <?php if ($titulo_banner_parte_2) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
+            <p class="text-one-exp p-titulo_producto_2 color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
         <?php endif; ?>
     </div>
 </section>

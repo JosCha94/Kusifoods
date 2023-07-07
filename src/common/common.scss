@@ -92,6 +92,14 @@ footer form input[type=email] {
     line-height: calc(100vw*(40/var(--width_base)));
 }
 
+.p-titulo_producto_2 {
+    font-family: 'DM_Serif_Display';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(35/var(--width_base)));
+    line-height: calc(100vw*(119/var(--width_base)));
+}
+
 /*texto simple*/
 .ptext-simple {
     font-family: 'Inter';
