@@ -108,11 +108,11 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
-                <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
+                <a class="btn-beige btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
             <?php endif; ?>
         </div>
         <div class="splide part-slider our-story-slide">
-            <div class="splide__track">
+            <div class="splide__track"> 
                 <?php if (have_rows('slider_vertical')) : ?>
                     <ul class="splide__list slider-chefs">
                         <?php while (have_rows('slider_vertical')) : the_row();
