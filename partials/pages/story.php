@@ -155,7 +155,7 @@ $url_link_tree = get_field("url_link_tree2");
         </div>
     </div>
 </section>
-<section class="more-products more-story" style="background-color:#FAF5E5">
+<section class="more-products more-story" style="background-color:#EAD2AA">
     <div class="container-lg">
         <h2 class="color-negro">More Products</h2>
         <div class="row-more-products">
