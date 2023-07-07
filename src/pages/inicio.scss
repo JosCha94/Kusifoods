@@ -618,7 +618,9 @@
 .center-title-price h2 {
     margin-left: 40px !important;
 }
-
+.btn-ourStory{
+    border: 1px solid var(--color-beige);
+}
 .btn-ourStory:hover{
 background-color: var(--color-beige);
 color: var(--color-black);
