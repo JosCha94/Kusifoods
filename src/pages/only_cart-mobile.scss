@@ -35,4 +35,11 @@
         line-height:calculate(25);
         color:var(--color-negro) !important;
     }
+
+    .vi-wcaio-sidebar-cart-footer-products{
+        display: flex !important;
+        flex-direction: column;
+        row-gap: calculate(10);
+        padding-bottom: calculate(10);
+    }
 }
