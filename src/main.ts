@@ -20,6 +20,33 @@ import { handleUpdateCart } from "./utils/updateCart";
 import "./pages";
 import { initMenu } from "./partials";
 
+function changeArrows() {
+  $(".vi_wcaio_minus").html(
+    '<svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"></path></svg>'
+  );
+  $(".vi_wcaio_plus").html(
+    '<svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"></path></svg>'
+  );
+}
+
+function bloquearNavegacion() {
+  // Reemplazar la entrada actual en el historial
+  history.replaceState(null, null, location.href);
+  $(window).on("popstate", function () {
+    history.go(1);
+  });
+}
+
+$(document).ready(function () {
+  changeArrows();
+  if (window.location.pathname.indexOf("/order-received/") > -1) {
+    bloquearNavegacion();
+  }
+  // Readonly ipt modal cart
+  $(".vi_wcaio_qty").prop("readonly", true);
+});
+changeArrows();
+
 //@ts-ignore
 $(".slider-productos ul").slick({
   slidesToShow: 3,
@@ -31,9 +58,9 @@ $(".slider-productos ul").slick({
   variableWidth: true,
   centerMode: true,
   prevArrow:
-  '<div class="slick-prev size-svg"><svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
-nextArrow:
-  '<div class="slick-next size-svg"><svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="line_start_arrow_notch" d="M27.2094 -1.34631e-06L42.6094 11L27.2094 22L32.0044 12.5714L-9.07285e-05 12.5714L-9.04537e-05 9.42858L32.0044 9.42857L27.2094 -1.34631e-06Z" fill="#262323"/></svg></div>',
+    '<div class="slick-prev size-svg"><svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
+  nextArrow:
+    '<div class="slick-next size-svg"><svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="line_start_arrow_notch" d="M27.2094 -1.34631e-06L42.6094 11L27.2094 22L32.0044 12.5714L-9.07285e-05 12.5714L-9.04537e-05 9.42858L32.0044 9.42857L27.2094 -1.34631e-06Z" fill="#262323"/></svg></div>',
 });
 
 //@ts-ignore
@@ -82,7 +109,7 @@ $(".row-more-products").slick({
   autoplay: false,
   autoplaySpeed: 2000,
   arrows: true,
-  dots: false,  
+  dots: false,
   prevArrow:
     '<div class="slick-prev size-svg"><svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#262323"/></svg></div>',
   nextArrow:
@@ -471,58 +498,30 @@ jQuery(document).ready(function () {
   ).attr("href", window.location.pathname + "/products/");
 });
 
-// Readonly ipt modal cart
-$(document).ready(function() {
-  $(".vi_wcaio_qty").prop("readonly", true);
-});
-
-
-$(document).ready(function () {
-  if (window.location.pathname.indexOf("/order-received/") > -1) {
-    bloquearNavegacion();
-  }
-});
-
-function bloquearNavegacion() {
-  // Reemplazar la entrada actual en el historial
-  history.replaceState(null, null, location.href);
-  $(window).on("popstate", function () {
-    history.go(1);
-  });
-}
-
 // $(document).ready(function() {
 //   $('.vi-wcaio-sidebar-cart-footer-pd-img img').css('max-width', 'calc(100vw * 80 / var(--width_base))!important');
 // });
 
 $(".btn-see-more").click(function () {
-$(".list-comments .card-comment:nth-child(n + 2)").slideToggle()
-})
+  $(".list-comments .card-comment:nth-child(n + 2)").slideToggle();
+});
 
 $(".btn-chk-cart,.btn-slider-cart").click(function () {
-  $(".slider-cart").slideToggle()
-  $(".arrow-cart").toggleClass("arrow-btn-active")
-  $(".div_checkout-child-2").toggleClass("height-100-bg")
+  $(".slider-cart").slideToggle();
+  $(".arrow-cart").toggleClass("arrow-btn-active");
+  $(".div_checkout-child-2").toggleClass("height-100-bg");
+});
 
-  })
-
-  function ShowCartModal(){
-    vi_wcaio_sc_toggle('show')
-  };
-  $(".add_pdt, .add_to_cart_button").click(function () {
-    ShowCartModal()
-  })
-
-  $(document).ready(function () {
-  $(".vi_wcaio_minus").html('<svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"></path></svg>');
-  $(".vi_wcaio_plus").html('<svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"></path></svg>');
+function ShowCartModal() {
+  vi_wcaio_sc_toggle("show");
+}
+$(".add_pdt, .add_to_cart_button").click(function () {
+  ShowCartModal();
 });
 
 // $(document).ready(function () {
 //   $(".vi-wcaio-slider-prev").html('<svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"></path></svg>').css("background-color", "red !important");
 
 //   $(".vi-wcaio-slider-next").html('<svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"></path></svg>');
-  
+
 // });
-
-
