@@ -20,14 +20,26 @@ import { handleUpdateCart } from "./utils/updateCart";
 import "./pages";
 import { initMenu } from "./partials";
 
-function changeArrows() {
-  $(".vi_wcaio_minus").html(
-    '<svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"></path></svg>'
-  );
-  $(".vi_wcaio_plus").html(
-    '<svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"></path></svg>'
-  );
-}
+$(document).ready(function () {
+  // changeArrows();
+  if (window.location.pathname.indexOf("/order-received/") > -1) {
+    bloquearNavegacion();
+  }
+  // Readonly ipt modal cart
+  $(".vi_wcaio_qty").prop("readonly", true);
+});
+
+$(".vi_wcaio_minus").addClass("custom-minus");
+$(".vi_wcaio_plus").addClass("custom-plus");
+
+// function changeArrows() {
+//   $(".vi_wcaio_minus").html(
+//     '<svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.1438 13.9157L0.714844 6.95786L10.1438 0L7.20797 5.96388L6.5 6.95786L7.20797 7.95184L10.1438 13.9157Z" fill="#262323"></path></svg>'
+//   );
+//   $(".vi_wcaio_plus").html(
+//     '<svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.000732685 0.000286232L9.42969 6.95815L0.000731468 13.916L2.93657 7.95213L3.64453 6.95815L2.93657 5.96417L0.000732685 0.000286232Z" fill="#262323"></path></svg>'
+//   );
+// }
 
 function bloquearNavegacion() {
   // Reemplazar la entrada actual en el historial
@@ -36,16 +48,6 @@ function bloquearNavegacion() {
     history.go(1);
   });
 }
-
-$(document).ready(function () {
-  changeArrows();
-  if (window.location.pathname.indexOf("/order-received/") > -1) {
-    bloquearNavegacion();
-  }
-  // Readonly ipt modal cart
-  $(".vi_wcaio_qty").prop("readonly", true);
-});
-changeArrows();
 
 //@ts-ignore
 $(".slider-productos ul").slick({
