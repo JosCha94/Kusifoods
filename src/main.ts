@@ -27,10 +27,11 @@ $(document).ready(function () {
   }
   // Readonly ipt modal cart
   $(".vi_wcaio_qty").prop("readonly", true);
+  $(".vi_wcaio_minus").addClass("custom-minus");
+  $(".vi_wcaio_plus").addClass("custom-plus");
 });
 
-$(".vi_wcaio_minus").addClass("custom-minus");
-$(".vi_wcaio_plus").addClass("custom-plus");
+
 
 // function changeArrows() {
 //   $(".vi_wcaio_minus").html(
