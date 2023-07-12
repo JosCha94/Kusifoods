@@ -92,9 +92,7 @@
 
 .combo-products {
   margin-top: calc(100vw * (28 / var(--width_base)));
-  background: #fff
-    url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png")
-    no-repeat;
+  background: #fff url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png") no-repeat;
   background-position: right calc(100vw * (15 / var(--width_base))) top 50%;
   width: calc(100vw * (583 / var(--width_base))) !important;
   height: calc(100vw * (50 / var(--width_base))) !important;
@@ -133,9 +131,9 @@
   background-repeat: no-repeat !important;
 }
 
-.parent-producto{
-  .slider-productos-2{
-    .slick-list{
+.parent-producto {
+  .slider-productos-2 {
+    .slick-list {
       width: 100% !important;
     }
   }
@@ -339,8 +337,13 @@
 .img-more-products {
   width: calc(100vw * (110 / var(--width_base)));
   height: auto;
+
+  &.product-image {
+    width: calculate(200);
+  }
 }
-.best-sellers-2{
+
+.best-sellers-2 {
   .img-more-products {
     width: 100%;
     height: auto;
@@ -491,6 +494,7 @@
   // position: absolute;
   display: flex;
   align-items: center;
+
   svg {
     width: calculate(12);
     height: auto;
