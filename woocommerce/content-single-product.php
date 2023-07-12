@@ -717,39 +717,9 @@ $imagen_ = get_field('imagen_happy');
 $id = get_the_ID();
 $color = get_field("color_principal", $id);
 ?>
-<section class="more-products" style="background-color:#EAD2AA">
-	<div class="container-lg">
-		<h2 class="color-black">More Products</h2>
-		<div class="row-more-products">
-			<?php
-			$args = array(
-				'post_type' => 'product',
-				'posts_per_page' => 10,
-			);
-			$loop = new WP_Query($args);
-			if ($loop->have_posts()) {
-				while ($loop->have_posts()) : $loop->the_post();
-					global $product;
-			?>
-					<div class="card-more-products">
 
-						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
+<!-- Begind: More products section -->
+<?php get_template_part('partials/more-products'); ?>
+<!-- End: More products section -->
 
-						<img class="img-more-products" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
-						<div class="part-desc">
-							<p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
-							<p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-							<?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
-						</div>
-					</div>
-			<?php
-				endwhile;
-			} else {
-				echo __('No products found');
-			}
-			wp_reset_postdata();
-			?>
-		</div>
-	</div>
-</section>
 <?php do_action('woocommerce_after_single_product'); ?>
