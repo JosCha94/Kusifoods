@@ -30,7 +30,7 @@ $texto_color_5 = get_field("texto_color_5");
     <?php
     $categories = get_terms(array(
         'taxonomy' => 'product_cat', // Taxonomía de las categorías de productos
-        'hide_empty' => false, // Mostrar categorías incluso si no tienen productos asociados
+        // 'hide_empty' => false, // Mostrar categorías incluso si no tienen productos asociados
     ));
     $categorias = wp_list_pluck($categories, 'name');
     ?>
