@@ -29,7 +29,7 @@
                 woocommerce_template_loop_add_to_cart($loop->post, $product);
               } else {
               ?>
-                <a class="btn-trans w-button btn-r" href="#" onclick="return false;" tabindex="0">Out to stock</a>
+                <a class="btn-trans w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
               <?php
               }; ?>
             </div>
