@@ -19,14 +19,19 @@
                 'data-id' => $loop->post->ID
               ]); ?>
             </a>
-
             <div class="part-desc">
               <a href="<?= the_permalink($product->ID) ?>">
                 <p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
               </a>
               <p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-              <?php woocommerce_template_loop_add_to_cart($loop->post, $product);
+
+              <?php if ($product->get_stock_status() != 'outofstock') {
+                woocommerce_template_loop_add_to_cart($loop->post, $product);
+              } else {
               ?>
+                <a class="btn-trans w-button btn-r" href="#" onclick="return false;" tabindex="0">Out to stock</a>
+              <?php
+              }; ?>
             </div>
           </div>
       <?php
