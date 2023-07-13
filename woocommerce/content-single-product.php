@@ -676,7 +676,7 @@ $imagen_ = get_field('imagen_happy');
 					'status' => 'approve',
 					'orderby' => 'comment_date_gmt',
 					'order' => 'DESC',
-					'number' => 4
+					'number' => 3
 				));
 				foreach ($comments3 as $comment) {
 					echo '<div class="card-comment" >';

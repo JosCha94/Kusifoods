@@ -128,9 +128,13 @@ if ($featured_posts) :
 					</svg>
 					<div class="img-presentation desk-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 					<div class="w-322 mov-w-100 desk-hidden">
-						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
 
+						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
+
+						<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+						<a href="<?= get_permalink($product->id) ?>">
+							<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
+						</a>
 					</div>
 					<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
 					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
@@ -145,13 +149,13 @@ if ($featured_posts) :
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
-				<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
-				<a href="<?= get_permalink($product->id) ?>">
-					<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
-				</a>	
-					
-			<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->			
+
+					<a href="<?= get_permalink($product->id) ?>">
+						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+					</a>
+
+					<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->
 				</div>
 			</div>
 		</div>
