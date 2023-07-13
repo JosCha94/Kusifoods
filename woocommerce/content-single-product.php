@@ -182,7 +182,7 @@ if (post_password_required()) {
 						echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
 					}else{
 						echo'
-						<a class="single_add_to_cart_button w-button btn-r" href="#" onclick="return false;" tabindex="0">Out to stock</a>';
+						<a class="single_add_to_cart_button w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>';
 		
 					} ;
 					echo '</form>';
