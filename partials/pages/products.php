@@ -26,71 +26,64 @@ $texto_color_5 = get_field("texto_color_5");
 <section class="list-cat" id="lista-categorias">
     <img class="img-listcat-1 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
     <img class="img-listcat-2 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
-    <h2 class="color-negro text-center mov-mrg-b-45">Sauces</h2>
-    <div class="container-list-cat">
-        <?php
-        $args = array(
-            'post_type' => 'product',
-            'product_cat' => 'sauces',
-            'posts_per_page' => -1,
-        );
-        $loop = new WP_Query($args);
-        if ($loop->have_posts()) {
-            while ($loop->have_posts()) : $loop->the_post();
-                global $product;
-        ?>
-                <div class="card-list-cat">
-                    <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
-                    <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
-                    <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="color-negro p-parraf op-text mov-hidden pdt"><?php the_content() ?> </div>
-                    <div class="col-links-prod d-flex mrg-b-35">
-                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
-                        <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
+
+    <?php
+    $categories = get_terms(array(
+        'taxonomy' => 'product_cat', // Taxonomía de las categorías de productos
+        // 'hide_empty' => false, // Mostrar categorías incluso si no tienen productos asociados
+    ));
+    $categorias = wp_list_pluck($categories, 'name');
+    ?>
+
+    <?php foreach ($categorias as $category) { ?>
+        <h2 class="color-negro text-center mov-mrg-b-45"><?= $category ?></h2>
+        <div class="container-list-cat">
+            <?php
+            $args = array(
+                'post_type' => 'product',
+                'product_cat' =>  $category,
+                'posts_per_page' => -1,
+            );
+            $loop = new WP_Query($args);
+            if ($loop->have_posts()) {
+                while ($loop->have_posts()) : $loop->the_post();
+                    global $product;
+            ?>
+                    <div class="card-list-cat">
+                        <a href="<?php echo get_permalink($loop->post->ID) ?>">
+                            <?= get_image(
+                                get_post_thumbnail_id($product->ID),
+                                'single-post-thumbnail',
+                                [
+                                    'class' => 'img-more-products product-image mrg-b-39 pdt',
+                                    'data-id' => $loop->post->ID
+                                ]
+                            ) ?>
+                        </a>
+                        <a href="<?php echo get_permalink($loop->post->ID) ?>">
+                            <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
+                        </a>
+                        <div class="col-links-prod d-flex">
+                            <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
+                            <?php if($product->get_stock_status() != 'outofstock'){
+                                woocommerce_template_loop_add_to_cart($loop->post, $product);
+                            }else{
+                                ?>
+                                <a class="btn-trans w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+                                <?php
+                            } ; ?>
+                        </div>
                     </div>
-                    <!-- <img class="arrow-cat mrg-b-28 mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt=""> -->
-                </div>
-        <?php
-            endwhile;
-        } else {
-            echo __('No products found');
-        }
-        wp_reset_postdata();
-        ?>
-    </div>
-    <div class="line-hr"></div>
-    <h2 class="color-negro text-center">Seasonings</h2>
-    <div class="container-list-cat-2">
-        <?php
-        $args = array(
-            'post_type' => 'product',
-            'product_cat' => 'seasonings',
-            'posts_per_page' => -1,
-        );
-        $loop = new WP_Query($args);
-        if ($loop->have_posts()) {
-            while ($loop->have_posts()) : $loop->the_post();
-                global $product;
-        ?>
-                <div class="card-list-cat">
-                    <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
-                    <img class="img-more-products mrg-b-39 pdt" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
-                    <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
-                    <div class="mov-hidden color-negro p-parraf op-text pdt"><?php the_content() ?> </div>
-                    <div class="col-links-prod d-flex mrg-b-35">
-                        <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
-                        <?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
-                    </div>
-                    <!-- <img class="mov-hidden arrow-cat mrg-b-28" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/expand_circle_down-1.png" alt=""> -->
-                </div>
-        <?php
-            endwhile;
-        } else {
-            echo __('No products found');
-        }
-        wp_reset_postdata();
-        ?>
-    </div>
+            <?php
+                endwhile;
+            } else {
+                echo __('No products found');
+            }
+            wp_reset_postdata();
+            ?>
+        </div>
+        <div class="line-hr"></div>
+    <?php } ?>
 
     <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
 

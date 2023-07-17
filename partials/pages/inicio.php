@@ -15,6 +15,7 @@ $slider_banner = get_field("imagenes_slider");
                     $item_text = $item["descripcion"];
                     $item_button_text = $item["texto_boton"];
                     $item_button_url = $item["link_boton"];
+                    $num_slides_inicio = $num_slides_inicio + 1;
                     ?>
                     <li class="splide__slide container-main bg-main-banner" style="background-image:linear-gradient(0deg, rgb(2 2 2 / 0.60), rgb(2 2 2 / 0.85)),url(<?= $item_image_url; ?>)">
                         <div class="bg-main-banner-inner">
@@ -50,22 +51,23 @@ $slider_banner = get_field("imagenes_slider");
                 <?php endforeach; ?>
             </ul>
         </div>
-        <div class="splide__arrows splide__arrows--ltr">
-            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
-                <svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15.4 22L0 11L15.4 0L10.605 9.42857L124.5 9.42857V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA" />
+
+        <div class="splide__arrows splide__arrows--ltr" style="display:none;">
+            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
+                <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA" />
                 </svg>
             </button>
-            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track">
-                <svg width="125" height="22" viewBox="0 0 125 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M109.1 -1.34631e-06L124.5 11L109.1 22L113.895 12.5714L8.24272e-07 12.5714L1.09903e-06 9.42856L113.895 9.42857L109.1 -1.34631e-06Z" fill="#EAD2AA" />
+
+            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
+                <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path id="line_start_arrow_notch" d="M27.2094 -1.34631e-06L42.6094 11L27.2094 22L32.0044 12.5714L-9.07285e-05 12.5714L-9.04537e-05 9.42858L32.0044 9.42857L27.2094 -1.34631e-06Z" fill="#EAD2AA" />
                 </svg>
             </button>
         </div>
+
     </section>
 <?php endif; ?>
-
-
 
 <?php
 $titulo_best = get_field("titulo_best");
@@ -108,7 +110,7 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
-                <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
+                <a class="btn-beige btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
             <?php endif; ?>
         </div>
         <div class="splide part-slider our-story-slide">
@@ -219,8 +221,8 @@ $slider_vertical = get_field('slider_vertical');
 
 
 
-        <div class="desk-hidden mov-d-flex">
-            <a class="btn-trans w-button btn-r">Leave a comment</a>
+        <div class="desk-hidden mov-d-flex insta-btns">
+            <!-- <a class="btn-trans w-button btn-r">Leave a comment</a> -->
             <a class="btn-dark w-button" style="display:flex; align-items:center; column-gap:10px;">
                 <svg width="20" height="20" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17.979 2.00587C19.3079 2.00984 20.5813 2.53953 21.5211 3.47925C22.4608 4.41898 22.9905 5.69238 22.9945 7.02135V17.0512C22.9905 18.3802 22.4608 19.6536 21.5211 20.5933C20.5813 21.5331 19.3079 22.0627 17.979 22.0667H7.94908C6.62012 22.0627 5.34671 21.5331 4.40699 20.5933C3.46726 19.6536 2.93757 18.3802 2.9336 17.0512V7.02135C2.93757 5.69238 3.46726 4.41898 4.40699 3.47925C5.34671 2.53953 6.62012 2.00984 7.94908 2.00587H17.979ZM17.979 0H7.94908C4.08726 0 0.927734 3.15953 0.927734 7.02135V17.0512C0.927734 20.9131 4.08726 24.0726 7.94908 24.0726H17.979C21.8408 24.0726 25.0003 20.9131 25.0003 17.0512V7.02135C25.0003 3.15953 21.8408 0 17.979 0Z" fill="#FAF5E5" />

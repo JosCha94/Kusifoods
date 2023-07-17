@@ -2,6 +2,7 @@
   .navbar {
     height: calc(100vw * (80 / var(--width_base)));
     padding: 0 calc(100vw * (30 / var(--width_base)));
+    z-index: 999;
   }
 
   .navbar a .logo {
@@ -81,10 +82,10 @@
             align-items: center;
             flex-direction: row-reverse;
             color: #ead2aa;
-            font-family: "Larken DEMO";
+            // font-family: "Larken DEMO";
             font-style: normal;
             font-weight: 900;
-            font-family: "Larken";
+            font-family: 'DM_Serif_Display';
 
             &.active {
               background-color: initial;

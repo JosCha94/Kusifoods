@@ -4,7 +4,9 @@ import { AutoScroll } from "@splidejs/splide-extension-auto-scroll";
 export function initHomeSlider() {
 	const banner = document.querySelector(".main-banner");
 	if (!banner) return;
-
+	const slides = banner.querySelectorAll(".splide__slide");
+    const cantSlides = slides.length;
+	console.log(cantSlides);
 	const splide = new Splide(banner, {
 		type: "loop",
 		speed: 2000,
@@ -12,10 +14,11 @@ export function initHomeSlider() {
 		interval: 6000,
 		pauseOnHover: false,
 		pagination: false,
-		arrows: true,
+		arrows: (cantSlides > 1)? true : false,
 		isNavigation: true,
 		perPage: 1,
 		perMove: 1,
+		drag:(cantSlides > 1)? true : false,
 		// padding: 'calc(100vw * 190 / var(--width-base))',
 		focus: "center",
 		updateOnMove: true,

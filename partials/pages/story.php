@@ -46,7 +46,7 @@ $url_link_tree = get_field("url_link_tree");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
@@ -92,11 +92,11 @@ $titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
 <section class="secondary-banner" style="background-image: url(<?= $imagen_de_fondo_2['url']; ?>);">
     <div class="content-text-exp">
         <?php if ($titulo_banner_parte_1) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
+            <p class="text-one-exp p-titulo_producto_2 color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
         <?php endif; ?>
         <img class="img-exp" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-119.png" alt="Imagen cetrada">
         <?php if ($titulo_banner_parte_2) : ?>
-            <p class="text-one-exp p-titulo_producto color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
+            <p class="text-one-exp p-titulo_producto_2 color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
         <?php endif; ?>
     </div>
 </section>
@@ -117,7 +117,7 @@ $url_link_tree = get_field("url_link_tree2");
         <div class="part-one">
             <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
             <?php if ($titulo_chef) : ?>
-                <h2 class="w-h2 color-negro p-h2 mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
+                <h2 class="w-h2 color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
             <?php if ($imagen_1) : ?>
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
@@ -155,45 +155,7 @@ $url_link_tree = get_field("url_link_tree2");
         </div>
     </div>
 </section>
-<section class="more-products more-story" style="background-color:#FAF5E5">
-    <div class="container-lg">
-        <h2 class="color-negro">More Products</h2>
-        <div class="row-more-products">
-            <?php
-            $args = array(
-                'post_type' => 'product',
-                'posts_per_page' => 10,
-            );
-            $loop = new WP_Query($args);
-            if ($loop->have_posts()) {
-                while ($loop->have_posts()) : $loop->the_post();
-                    global $product;
-            ?>
-                    <div class="card-more-products">
 
-                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($product->ID), 'single-post-thumbnail', false, [
-                            'class' => 'img-more-products',
-                            'data-id' => $loop->post->ID
-                        ]);
-                        ?>
-
-                        <div class="part-desc">
-                            <p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
-                            <p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-                            <?php woocommerce_template_loop_add_to_cart($loop->post, $product);
-                            ?>
-                            <!-- IMPORTANTE es para ajax -->
-                            <!-- <button class="add_to_cart_button btn-dark w-button" value="<?= $loop->post->ID ?>">Add to Cart</button> -->
-                        </div>
-                    </div>
-            <?php
-                endwhile;
-            } else {
-                echo __('No products found');
-            }
-            wp_reset_postdata();
-            ?>
-        </div>
-    </div>
-
-</section>
+<!-- Begind: More products section -->
+<?php get_template_part('partials/more-products'); ?>
+<!-- End: More products section -->

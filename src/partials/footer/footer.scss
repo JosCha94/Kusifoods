@@ -79,7 +79,8 @@ footer form{
 .box-b{
     width: calc(100vw*(844/var(--width_base)));
     display: flex;
-    justify-content: space-between;
+    // justify-content: space-between;
+    justify-content: flex-end;
     align-items: flex-end;
 }
 .box-a > div{
@@ -113,4 +114,6 @@ footer form{
     position: absolute;
     width: 42%;
 }
-
+.sub-footer{
+    width: 50%;
+}

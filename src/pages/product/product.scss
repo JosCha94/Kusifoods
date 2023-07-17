@@ -131,6 +131,14 @@
   background-repeat: no-repeat !important;
 }
 
+.parent-producto {
+  .slider-productos-2 {
+    .slick-list {
+      width: 100% !important;
+    }
+  }
+}
+
 .slider-productos-2 {
   position: absolute;
   z-index: 1;
@@ -329,8 +337,13 @@
 .img-more-products {
   width: calc(100vw * (110 / var(--width_base)));
   height: auto;
+
+  &.product-image {
+    width: calculate(200);
+  }
 }
-.best-sellers-2{
+
+.best-sellers-2 {
   .img-more-products {
     width: 100%;
     height: auto;
@@ -338,12 +351,12 @@
 }
 
 .title_more {
-  font-family: "Larken";
+  font-family: 'DM_Serif_Display';
   font-style: normal;
   font-weight: 900;
   font-size: calc(100vw * (35 / var(--width_base)));
   line-height: calc(100vw * (40 / var(--width_base)));
-  color: var(--color-beige);
+  color: var(--color-black);
 }
 
 .price_more {
@@ -352,7 +365,7 @@
   font-weight: 400;
   font-size: calc(100vw * (19 / var(--width_base)));
   line-height: calc(100vw * (20 / var(--width_base)));
-  color: var(--color-beige);
+  color: var(--color-black);
 }
 
 .part-desc {
@@ -451,7 +464,6 @@
   justify-content: center;
   height: 100%;
   width: 50%;
-
 }
 
 .div_cantidad_child2_pdt {
@@ -466,12 +478,38 @@
   display: flex;
   text-align: center;
   align-items: center;
-  // justify-content: space-between;
-  // height: 100%;
-  // margin: auto;
+  justify-content: space-around;
+  // position: relative;
+  height: 100%;
+  width: 100%;
+  margin: auto;
+  margin-left: calculate(30);
+  margin-right: calculate(30);
+
 }
 
-.btn_cantidad svg {
-  width: calculate(12);
-  height: auto;
+.btn_cantidad {
+  background-color: transparent !important;
+  padding: 0px !important;
+  // position: absolute;
+  display: flex;
+  align-items: center;
+
+  svg {
+    width: calculate(12);
+    height: auto;
+  }
+}
+
+.ipt_cantidad_pdt {
+  margin-left: 0px !important;
+  text-align: center;
+}
+
+.cero-padding {
+  padding: 0px !important;
+}
+
+.supermarkets_pdt_detail {
+  display: none;
 }

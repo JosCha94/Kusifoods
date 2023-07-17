@@ -5,10 +5,11 @@
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
+    padding-bottom: calc(100vw*(100/var(--width_base)));
 }
 .woocommerce-thankyou-order-received{
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
     font-size: calc(100vw*(24/var(--width_base)));
     padding-bottom:  calc(100vw*(45/var(--width_base)));
     font-weight: 700;
@@ -18,7 +19,7 @@
     font-weight: 700;
     font-size: calc(100vw * 24 / var(--width_base)) !important;
     line-height: calc(100vw * 25 / var(--width_base)) !important;
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
 }
 .woocommerce ul.order_details, .shop_table{
     font-family: 'Inter';
@@ -30,3 +31,16 @@
 .woocommerce-order-details{
     margin-bottom: calc(100vw*(150/var(--width_base)));
 }
+.woocommerce table.shop_table tfoot th {
+    font-weight: 700;
+    border-top: 1px solid rgba(0,0,0,.1);
+    font-size: calc(100vw * 14 / var(--width_base));
+    color: var(--color-negro);
+}
+.woocommerce table.shop_table td{
+    font-size: calc(100vw * 14 / var(--width_base));
+}
+.woocommerce table.shop_table td a{
+    color: var(--color-negro) !important;
+    text-decoration: underline;
+} 

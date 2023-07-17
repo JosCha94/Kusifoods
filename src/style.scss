@@ -5,10 +5,9 @@
 
 @import "./pages/index";
 @import "pages/inicio.scss";
-@import "pages/footer.scss";
-@import "pages/product.scss";
 @import "pages/legal.scss";
-@import "pages/products.scss";
+@import "pages/product/product.scss";
+@import "pages/product/products.scss";
 @import "pages/recipes.scss";
 @import "pages/recipe-detail.scss";
 @import "pages/cart.scss";
@@ -20,11 +19,11 @@
 
 @import "common/common-mobile.scss";
 @import "pages/inicio-mobile.scss";
-@import "pages/footer-mobile.scss";
-@import "pages/product-mobile.scss";
 @import "pages/legal-mobile.scss";
-@import "pages/products-mobile.scss";
+@import "pages/product/product-mobile.scss";
+@import "pages/product/products-mobile.scss";
 @import "pages/recipe-detail-mobile.scss";
 @import "pages/recipes-mobile.scss";
 @import "pages/contact-mobile.scss";
 @import "pages/only_cart-mobile.scss";
+@import "pages/cart-mobile.scss";

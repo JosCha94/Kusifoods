@@ -56,11 +56,9 @@
     }
   }
   .img-more-products {
-    // width: calc(100vw * 135 / var(--width_base));
-    width: calc(100vw * 160 / var(--width_base));
-    margin-bottom: calc(100vw * 26 / var(--width_base));
+    width: calc(100vw * (126 / var(--width_base)));
+    height: auto;
   }
-
   .line-hr {
     margin-top: 0;
     margin-inline: calc(100vw * 30 / var(--width_base));
@@ -74,5 +72,9 @@
       width: 100%;
       margin-bottom: 0;
     }
+  }
+  .w-1720 {
+    font-size: calc(100vw * 35 / var(--width_base));
+    line-height: calc(100vw * 55 / var(--width_base));
   }
 }

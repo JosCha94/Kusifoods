@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html <?php language_attributes(); ?>>
 
 <head>
   <?php
@@ -64,7 +64,7 @@ $link_whatsapp = get_field("link_whatsapp", 5);
         // foreach ($carrito as $producto_carrito => $cart_item) {
         //   $num++;
         // }
-        echo '<div class="circulo p-parraf cart-counter">' . $cart_counter . '</div>';
+        echo '<div class="circulo p-parraf cart-counter text-sps">' . $cart_counter . '</div>';
         ?>
 
       </div>

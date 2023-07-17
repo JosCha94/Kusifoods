@@ -25,8 +25,8 @@
     }
   }
   .chef-tips {
-    padding-bottom: calc(100vw * 40 / var(--width_base));
-    padding-top: calc(100vw * 73 / var(--width_base));
+    padding-bottom: calculate(40);
+    padding-top: calculate(73);
     .row-caract{
         grid-template-columns: 1fr;
         margin-top: calc(100vw * 27 / var(--width_base));

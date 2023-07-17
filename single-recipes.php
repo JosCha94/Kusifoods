@@ -28,7 +28,7 @@ $descripcion = get_field("descripcion");
 
 		</div>
 		<div class="box-text-851 mov-w-100">
-			<h1 class="color-negro"><?php the_title(); ?></h1>
+			<h1 class="title-extra"><?php the_title(); ?></h1>
 			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
 		</div>
 	</div>
@@ -69,7 +69,7 @@ $color = get_field("color_principal_receta");
 ?>
 <section class="steps">
 
-	<div class="container-lg">
+	<div class="container-lg_2">
 		<h2 class="color-negro">Steps.</h2>
 		<?php if (have_rows('lista_de_pasos')) : ?>
 			<div class="slider-steps">
@@ -111,14 +111,14 @@ if ($featured_posts) :
 	$product_ = wc_get_product($featured_post);
 	$color_principal = get_field('color_principal', $product->id);
 ?>
-	<section class="best-sellers-2" style="background:<?= $color_principal; ?> !important;">
+	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
 			<div class="img-presentation mov-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 
 			<div class="part-presentation mov-flex-wrap">
 				<div class="w-415 mov-w-100">
 					<h2 class="colo-negro">Best Sellers</h2>
-					<svg class="mrg-b-203 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<svg class="mrg-b-152 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
 						<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
 						<path d="M39.5 9L40.9593 13.4914L45.6819 13.4914L41.8613 16.2672L43.3206 20.7586L39.5 17.9828L35.6794 20.7586L37.1387 16.2672L33.3181 13.4914H38.0407L39.5 9Z" fill="#262323" />
@@ -128,9 +128,13 @@ if ($featured_posts) :
 					</svg>
 					<div class="img-presentation desk-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
 					<div class="w-322 mov-w-100 desk-hidden">
-						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-						<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
 
+						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
+
+						<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+						<a href="<?= get_permalink($product->id) ?>">
+							<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
+						</a>
 					</div>
 					<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
 					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
@@ -145,9 +149,13 @@ if ($featured_posts) :
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
-					<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
-					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">
 
+					<a href="<?= get_permalink($product->id) ?>">
+						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+					</a>
+
+					<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
+					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->
 				</div>
 			</div>
 		</div>

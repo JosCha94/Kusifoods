@@ -4,7 +4,7 @@
 
             ?>
 
-            <h1 class="color-negro" style="margin-left: 9%;"><?php echo $titulo ?></h1>
+            <h1 class="title-extra" style="margin-left: 9%;"><?php echo $titulo ?></h1>
    
     <div class="container-legales">
         <?php
