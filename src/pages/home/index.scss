@@ -8,6 +8,10 @@
         &:focus {
           outline: none;
         }
+
+        &.is-active {
+          border: none;
+        }
       }
     }
   }
