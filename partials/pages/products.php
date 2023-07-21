@@ -33,12 +33,15 @@ $texto_color_5 = get_field("texto_color_5");
         // 'hide_empty' => false, // Mostrar categorías incluso si no tienen productos asociados
     ));
     $categorias = wp_list_pluck($categories, 'name');
+    $total=count($categorias);
+    $cuenta = 0;
     ?>
 
     <?php foreach ($categorias as $category) { ?>
         <h2 class="color-negro text-center mov-mrg-b-45"><?= $category ?></h2>
         <div class="container-list-cat">
             <?php
+            $cuenta++;
             $args = array(
                 'post_type' => 'product',
                 'product_cat' =>  $category,
@@ -50,7 +53,7 @@ $texto_color_5 = get_field("texto_color_5");
                     global $product;
             ?>
                     <div class="card-list-cat">
-                        <a href="<?php echo get_permalink($loop->post->ID) ?>">
+                        <a class="img-container" href="<?php echo get_permalink($loop->post->ID) ?>">
                             <?= get_image(
                                 get_post_thumbnail_id($product->ID),
                                 'single-post-thumbnail',
@@ -82,7 +85,9 @@ $texto_color_5 = get_field("texto_color_5");
             wp_reset_postdata();
             ?>
         </div>
-        <div class="line-hr"></div>
+        <?php if($cuenta != $total){?>
+          <div class="line-hr"></div>  
+        <?php } ?>        
     <?php } ?>
 
     <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">

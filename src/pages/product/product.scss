@@ -513,3 +513,11 @@
 .supermarkets_pdt_detail {
   display: none;
 }
+
+.img-container{
+  width: calculate(400);
+  height: calculate(457);
+  display: flex;
+  justify-content: center;
+  align-items:flex-end;
+}
