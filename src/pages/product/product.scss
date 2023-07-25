@@ -515,9 +515,15 @@
 }
 
 .img-container{
-  width: calculate(400);
+  // width: calculate(400);
+  width: auto;
   height: calculate(457);
   display: flex;
   justify-content: center;
-  align-items:flex-end;
+  // align-items:flex-end;
+}
+
+.img-container img{
+min-height: auto;
+max-height: calculate(457);
 }
