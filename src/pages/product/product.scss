@@ -339,7 +339,8 @@
   height: auto;
 
   &.product-image {
-    width: calculate(200);
+    min-width: calculate(200);
+    max-width: calculate(300);
   }
 }
 
@@ -515,7 +516,6 @@
 }
 
 .img-container{
-  width: calculate(400);
   width: auto;
   height: calculate(457);
   display: flex;
@@ -524,6 +524,7 @@
 }
 
 .img-container img{
-min-height: 0px;
+
+min-height: calculate(100);
 max-height: calculate(457);
 }
