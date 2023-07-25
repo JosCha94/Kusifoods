@@ -334,12 +334,28 @@
   margin-right: calc(100vw * (22 / var(--width_base)));
 }
 
+// .img-more-products {
+//   width: calc(100vw * (110 / var(--width_base)));
+//   height: auto;
+
+//   &.product-image {
+//     width: calculate(200);
+//   }
+// }
+
+// .best-sellers-2 {
+//   .img-more-products {
+//     width: 100%;
+//     height: auto;
+//   }
+// }
+
 .img-more-products {
-  width: calc(100vw * (110 / var(--width_base)));
+  width: 100%;
   height: auto;
 
   &.product-image {
-    width: calculate(200);
+   width: auto;
   }
 }
 
