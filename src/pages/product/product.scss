@@ -353,6 +353,7 @@
 .img-more-products {
   width: 100%;
   height: auto;
+  object-fit: contain;
 
   &.product-image {
    width: auto;
