@@ -326,7 +326,7 @@
 }
 
 .card-more-products {
-  width: calc(100vw * (415 / var(--width_base))) !important;
+  width: calc(100vw * (406 / var(--width_base))) !important;
   height: calc(100vw * (289 / var(--width_base)));
   display: flex !important;
   justify-content: space-evenly;
@@ -461,7 +461,7 @@
 }
 
 .added_to_cart.wc-forward {
-  display: none;
+  display: none ;
 }
 
 .div_cantidad_dad_pdt {

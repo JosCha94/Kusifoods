@@ -26,7 +26,12 @@
 }
 
 .vi-wcaio-sidebar-cart-header-wrap {
-  padding: calc(100vw * (70 / var(--width_base))) calc(100vw * (63 / var(--width_base))) calc(100vw * (28 / var(--width_base))) calc(100vw * (63 / var(--width_base)));
+  // padding: calc(100vw * (70 / var(--width_base)))
+  //   calc(100vw * (63 / var(--width_base)))
+  //   calc(100vw * (28 / var(--width_base)))
+  //   calc(100vw * (63 / var(--width_base)));
+  padding: calc(100vw * (0 / var(--width_base)));
+
 }
 
 .vi-wcaio-sidebar-cart-content-wrap1,
@@ -54,7 +59,19 @@
 }
 
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 {
-  width: calc(100vw * (320 / var(--width_base))) !important;
+  width: calc(100vw * (620 / var(--width_base))) !important;
+
+}
+
+.vi-wcaio-sidebar-cart-footer-pd-img{
+  width: calc(100vw * (420 / var(--width_base))) !important;
+  min-width: calc(100vw * (320 / var(--width_base))) !important;
+  max-width: calc(100vw * (420 / var(--width_base))) !important;
+  max-height: calc(100vw * (420 / var(--width_base))) !important;;
+}
+
+.vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-img img {
+  max-width: calc(100vw*(120/var(--width_base))) !important;
 }
 
 .vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-footer-wrap button.vi-wcaio-sidebar-cart-bt-update,

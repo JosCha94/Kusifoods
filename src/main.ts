@@ -1,12 +1,13 @@
 //@ts-nocheck
-import $ from "jquery"
-import "slick-carousel"
-import "slick-carousel/slick/slick.css"
-import "slick-carousel/slick/slick-theme.css"
-import "jquery-modal/jquery.modal.min.css"
-import "jquery-modal/jquery.modal.min.js"
-import "@splidejs/splide/css"
-import "./style.scss"
+import $ from "jquery";
+import "slick-carousel";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import "./style.scss";
+import "jquery-modal/jquery.modal.min.css";
+import "jquery-modal/jquery.modal.min.js";
+import "@splidejs/splide/css";
+import "./scripts/product_detail.js";
 
 //@ts-ignore
 
