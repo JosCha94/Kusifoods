@@ -150,11 +150,11 @@
   }
 
   .slider-productos .slick-next {
-    right: calc(3000vw / var(--width_base));
+    right: calculate(3);
   }
 
   .slider-productos .slick-prev {
-    left: calc(3000vw / var(--width_base));
+    left: calculate(3);
     z-index: 1000;
   }
 

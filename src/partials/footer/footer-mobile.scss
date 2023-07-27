@@ -29,7 +29,8 @@
         font-size: calc(100vw*(13/var(--width_base)));
     }
     .body-redes{
-        display: none;
+        // display: none;
+        margin-top: calculate(10);
     }
     .body-address{
         width: 100%;
