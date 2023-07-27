@@ -26,12 +26,10 @@
 }
 
 .vi-wcaio-sidebar-cart-header-wrap {
-  // padding: calc(100vw * (70 / var(--width_base)))
-  //   calc(100vw * (63 / var(--width_base)))
-  //   calc(100vw * (28 / var(--width_base)))
-  //   calc(100vw * (63 / var(--width_base)));
-  padding: calc(100vw * (0 / var(--width_base)));
-
+  padding: calc(100vw * (70 / var(--width_base)))
+    calc(100vw * (63 / var(--width_base)))
+    calc(100vw * (28 / var(--width_base)))
+    calc(100vw * (63 / var(--width_base)));
 }
 
 .vi-wcaio-sidebar-cart-content-wrap1,
@@ -59,7 +57,7 @@
 }
 
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 {
-  width: calc(100vw * (620 / var(--width_base))) !important;
+  width: calc(100vw * (660 / var(--width_base))) !important;
 
 }
 
