@@ -121,7 +121,7 @@ $slider_vertical = get_field('slider_vertical');
                             $image = get_sub_field('imagen_vertical');
                         ?>
                             <li class="splide__slide">
-                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs">
+                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs" class="redondeado">
                             </li>
                         <?php endwhile; ?>
                     </ul>

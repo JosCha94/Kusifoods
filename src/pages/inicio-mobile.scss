@@ -242,6 +242,7 @@
 
   .col-links-prod {
     visibility: visible;
+    justify-content: center;
   }
 
   .w-button {
@@ -315,4 +316,9 @@
   .insta-btns{
     margin-top:calculate(34);
   }
+
+  .redondeado{
+  border-radius: calculate(10);
+  height: 100% !important;
+}
 }
