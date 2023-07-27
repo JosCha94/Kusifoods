@@ -7,6 +7,7 @@ import "./style.scss";
 import "jquery-modal/jquery.modal.min.css";
 import "jquery-modal/jquery.modal.min.js";
 import "@splidejs/splide/css";
+import "./scripts/product_detail.js";
 
 //@ts-ignore
 

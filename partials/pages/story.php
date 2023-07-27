@@ -36,10 +36,10 @@ $imagen_1 = get_field("imagen_1");
 $imagen_2 = get_field("imagen_2");
 $parrafo = get_field("parrafo");
 $parrafo_2 = get_field("parrafo_2");
-$link_correo = get_field("link_correo");
-$url_link_correo = get_field("url_link_correo");
-$link_tree = get_field("link_tree");
-$url_link_tree = get_field("url_link_tree");
+$red_1 = get_field("network_name_1");
+$url_red_1 = get_field("network_url_1");
+$red_2 = get_field("network_name_2");
+$url_red_2 = get_field("network_url_2");
 ?>
 <section class="our-chef" id="our-chef">
     <div class="container-lg content-our-chef">
@@ -74,11 +74,11 @@ $url_link_tree = get_field("url_link_tree");
                 <?php endif; ?>
             </div>
             <div class="columns-text-2">
-                <?php if ($link_correo) : ?>
-                    <a class="links" href="mailto:<?= $url_link_correo; ?>"><?= $link_correo; ?></a>
+                <?php if ($red_1) : ?>
+                    <a class="links" target="_blank" href="<?= $url_red_1; ?>"><?= $red_1; ?></a>
                 <?php endif; ?>
-                <?php if ($link_tree) : ?>
-                    <a class="links" target="_blank" href="<?= $url_link_tree; ?>"><?= $link_tree; ?></a>
+                <?php if ($red_2) : ?>
+                    <a class="links" target="_blank" href="<?= $url_red_2; ?>"><?= $red_2; ?></a>
                 <?php endif; ?>
             </div>
         </div>
@@ -107,10 +107,10 @@ $imagen_1 = get_field("imagen_12");
 $imagen_2 = get_field("imagen_22");
 $parrafo = get_field("parrafo_12");
 $parrafo_2 = get_field("parrafo_22");
-$link_correo = get_field("link_correo2");
-$url_link_correo = get_field("url_link_correo2");
-$link_tree = get_field("link_tree2");
-$url_link_tree = get_field("url_link_tree2");
+$red_3 = get_field("network_name_3");
+$url_red_3 = get_field("network_url_3");
+$red_4 = get_field("network_name_4");
+$url_red_4 = get_field("network_url_4");
 ?>
 <section class="our-chef">
     <div class="container-lg content-our-chef">
@@ -145,11 +145,11 @@ $url_link_tree = get_field("url_link_tree2");
                 <?php endif; ?>
             </div>
             <div class="columns-text-2">
-                <?php if ($link_correo) : ?>
-                    <a class="links" href="mailto:<?= $url_link_correo; ?>"><?= $link_correo; ?></a>
+                <?php if ($red_3) : ?>
+                    <a class="links" target="_blank" href="<?= $url_red_3; ?>"><?= $red_3; ?></a>
                 <?php endif; ?>
-                <?php if ($link_tree) : ?>
-                    <a class="links" target="_blank" href="<?= $url_link_tree; ?>"><?= $link_tree; ?></a>
+                <?php if ($red_4) : ?>
+                    <a class="links" target="_blank" href="<?= $url_red_4; ?>"><?= $red_4; ?></a>
                 <?php endif; ?>
             </div>
         </div>
