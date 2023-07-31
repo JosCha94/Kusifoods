@@ -57,14 +57,16 @@
 }
 
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 {
-  width: calc(100vw * (660 / var(--width_base))) !important;
-
+  width: calc(100vw * (640 / var(--width_base))) !important;
+margin-left: calculate(10) !important;
+margin-right: calculate(10) !important;
 }
 
+
 .vi-wcaio-sidebar-cart-footer-pd-img{
-  width: calc(100vw * (420 / var(--width_base))) !important;
-  min-width: calc(100vw * (320 / var(--width_base))) !important;
-  max-width: calc(100vw * (420 / var(--width_base))) !important;
+  width: calc(100vw * (120 / var(--width_base))) !important;
+  min-width: calc(100vw * (120 / var(--width_base))) !important;
+  max-width: calc(100vw * (120 / var(--width_base))) !important;
   max-height: calc(100vw * (420 / var(--width_base))) !important;;
 }
 
