@@ -52,8 +52,15 @@
   max-width: 100%;
 }
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 {
-  width: calc(100vw * (320 / var(--width_base))) !important;
+  width: caluclate(620)!important;
 }
+.vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1.vi-wcaio-sidebar-cart-footer-pd-img {
+  width: caluclate(420)!important;
+  min-width: caluclate(320)!important;
+  max-width: caluclate(420)!important;
+  max-height: caluclate(420)!important;
+}
+
 .vi-wcaio-sidebar-cart
   .vi-wcaio-sidebar-cart-footer-wrap
   button.vi-wcaio-sidebar-cart-bt-update,
