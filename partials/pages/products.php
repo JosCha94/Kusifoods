@@ -72,7 +72,7 @@ $texto_color_5 = get_field("texto_color_5");
                                 woocommerce_template_loop_add_to_cart($loop->post, $product);
                             }else{
                                 ?>
-                                <a class="btn-trans w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+                                <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
                                 <?php
                             } ; ?>
                         </div>

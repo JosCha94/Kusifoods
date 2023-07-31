@@ -150,11 +150,11 @@
   }
 
   .slider-productos .slick-next {
-    right: calc(3000vw / var(--width_base));
+    right: calculate(3);
   }
 
   .slider-productos .slick-prev {
-    left: calc(3000vw / var(--width_base));
+    left: calculate(3);
     z-index: 1000;
   }
 
@@ -242,6 +242,7 @@
 
   .col-links-prod {
     visibility: visible;
+    justify-content: center;
   }
 
   .w-button {
@@ -315,4 +316,9 @@
   .insta-btns{
     margin-top:calculate(34);
   }
+
+  .redondeado{
+  border-radius: calculate(10);
+  height: 100% !important;
+}
 }

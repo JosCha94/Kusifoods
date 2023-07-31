@@ -1,5 +1,6 @@
 #contact-page {
-  height: calc(100vw * (858 / var(--width_base)));
+  // height: calc(100vw * (858 / var(--width_base)));
+  height: 100vh;
   background-position: center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;

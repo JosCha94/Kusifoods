@@ -710,7 +710,7 @@
 }
 
 .best-sellers .woocommerce ul.products li.product a img {
-  width: calc(100vw * (180 / var(--width_base))) !important;
+  width: calc(100vw * (280 / var(--width_base))) !important;
   height: auto !important;
   display: block;
   margin: auto !important;
@@ -1216,3 +1216,4 @@
 .slider-productos .products .slick-list .slick-track .slick-slide div .product .product_type_simple{
     display: none !important;
 }
+
