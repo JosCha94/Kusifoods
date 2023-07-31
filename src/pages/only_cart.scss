@@ -72,6 +72,10 @@
   max-width: calc(100vw*(120/var(--width_base))) !important;
 }
 
+.vi-wcaio-slider-viewport{
+max-height: calculate(150) !important;
+}
+
 .vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-footer-wrap button.vi-wcaio-sidebar-cart-bt-update,
 .vi-wcaio-sidebar-cart .vi-wcaio-sidebar-cart-footer-wrap .vi-wcaio-sidebar-cart-bt-update.button {
   background: #faf5e5;
@@ -143,6 +147,7 @@
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-name a {
   font-size: calculate(25);
   color: var(--color-negro) !important;
+  line-height:calculate(25) !important;
 }
 
 .vi-wcaio-sidebar-cart-pd-quantity {

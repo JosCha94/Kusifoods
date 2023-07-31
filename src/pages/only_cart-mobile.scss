@@ -48,6 +48,10 @@
         color:var(--color-negro) !important;
     }
 
+    .vi-wcaio-slider-viewport{
+        max-height: calculate(80) !important;
+        }
+
     .vi-wcaio-sidebar-cart-footer-products{
         display: flex !important;
         flex-direction: column;
