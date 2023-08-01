@@ -359,6 +359,7 @@ do_action('woocommerce_before_cart'); ?>
 					$imagen_url = get_the_post_thumbnail_url($post->ID, 'full');
 					$product = wc_get_product($post->ID);
 					$price = $product->get_price();
+					$status = $product->get_stock_status();
 
 					echo '<div class="w-100_mb-50 d-flex">';
 					echo '<div class="cart_product center">
@@ -370,9 +371,11 @@ do_action('woocommerce_before_cart'); ?>
 					echo '<p class="p-parraf">TextoTextoTexto</p>';
 					// echo '<p class="p-parraf">' . $descrip . '</p>';
 					echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
+					if ($status != 'outofstock'){
 					echo '<a href="?add-to-cart=' . $product->id . '" data-quantity="1" class="btn-dark w-button wp-element-button product_type_simple add_to_cart_button" data-product_id="' . $product->id . '" data-product_sku="" aria-label="Add “' . $product->name . '” to cart" rel="nofollow">Add to cart</a>';
-
-
+				} else {
+					echo '<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>';
+				}
 					echo '</div>';
 
 					echo '</div>';
