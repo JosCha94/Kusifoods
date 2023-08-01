@@ -109,6 +109,7 @@ if ($featured_posts) :
 
 	$product = new WC_Product($featured_post);
 	$product_ = wc_get_product($featured_post);
+	$status = $product->get_stock_status();
 	$color_principal = get_field('color_principal', $product->id);
 ?>
 	<section class="best-sellers-2" style="background:#EAD2AA !important;">
@@ -141,8 +142,8 @@ if ($featured_posts) :
 						<div class="w-50 desk-hidden">
 
 							<a class="btn-trans w-button btn-r mt-70" href="<?php the_permalink($product->id); ?>">See detail</a>
-							<div id="row-cart-response">
-								<?php if ($product->get_stock_status() != 'outofstock') : ?>
+							<div id="row-cart-response">								
+								<?php if ($status != 'outofstock') : ?>
 									<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart mt-10">
 										<?php echo "Add to cart"; ?>
 									</a>
@@ -157,11 +158,16 @@ if ($featured_posts) :
 					<p class="p-titulo_box mov-hidden"><?php echo $product->get_price_html(); ?></p>
 					<div class="d-flex mrg-b-35 mov-hidden">
 						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
-						<div id="row-cart-response">
-							<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
-								<?php echo "Add to cart"; ?>
-							</a>
-						</div>
+						<?php if ($status != 'outofstock') : ?>
+							<div id="row-cart-response">
+								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
+									<?php echo "Add to cart"; ?>
+								</a>
+							</div>
+						<?php else : ?>
+							<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+						<?php endif ?>
+
 					</div>
 				</div>
 				<div class="w-322 mov-w-100 mov-hidden">
