@@ -184,3 +184,26 @@ overflow: hidden;
 #row-cart-response a:nth-child(2){
     visibility: hidden;
   }
+
+.flex-row{
+    display: flex;
+    flex-direction: row;
+}
+.w-50{
+    width: 50%;
+}
+.w-100{
+    width: 100%;
+}
+.flex-center{
+    display: flex;
+    justify-content: center;
+}
+
+.mt-10{
+    margin-top: calculate(15);
+}
+
+.mt-70{
+    margin-top: calculate(70);
+}

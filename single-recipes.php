@@ -127,19 +127,32 @@ if ($featured_posts) :
 						<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
 					</svg>
 					<div class="img-presentation desk-hidden" style="background: url('<?php echo $imagen_relacionada['url']; ?>')"></div>
-					<div class="w-322 mov-w-100 desk-hidden">
+					<div class="w-322 mov-w-100 flex-row">
 
 						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
-
-						<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
-						<a href="<?= get_permalink($product->id) ?>">
-							<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
-						</a>
+						<div class="w-50 desk-hidden">
+							<div class="flex-center">
+							<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+							<a href="<?= get_permalink($product->id) ?>" >
+								<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
+							</a>
+							</div>
+						</div>
+						<div class="w-50 desk-hidden">
+					
+							<a class="btn-trans w-button btn-r mt-70" href="<?php the_permalink($product->id); ?>">See detail</a>
+							<div id="row-cart-response">
+								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart mt-10">
+									<?php echo "Add to cart"; ?>
+								</a>
+					
+							</div>
+						</div>
 					</div>
 					<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
 					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
 					<p class="p-titulo_box mov-hidden"><?php echo $product->get_price_html(); ?></p>
-					<div class="d-flex mrg-b-35">
+					<div class="d-flex mrg-b-35 mov-hidden">
 						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
 						<div id="row-cart-response">
 							<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
