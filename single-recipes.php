@@ -132,20 +132,23 @@ if ($featured_posts) :
 						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
 						<div class="w-50 desk-hidden">
 							<div class="flex-center">
-							<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
-							<a href="<?= get_permalink($product->id) ?>" >
-								<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
-							</a>
+								<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
+								<a href="<?= get_permalink($product->id) ?>">
+									<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
+								</a>
 							</div>
 						</div>
 						<div class="w-50 desk-hidden">
-					
+
 							<a class="btn-trans w-button btn-r mt-70" href="<?php the_permalink($product->id); ?>">See detail</a>
 							<div id="row-cart-response">
-								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart mt-10">
-									<?php echo "Add to cart"; ?>
-								</a>
-					
+								<?php if ($product->get_stock_status() != 'outofstock') : ?>
+									<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart mt-10">
+										<?php echo "Add to cart"; ?>
+									</a>
+								<?php else : ?>
+									<a class="btn-negro w-button btn-r mt-10" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+								<?php endif ?>
 							</div>
 						</div>
 					</div>
