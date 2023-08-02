@@ -26,10 +26,10 @@
 }
 
 .vi-wcaio-sidebar-cart-header-wrap {
-  padding: calc(100vw * (70 / var(--width_base)))
-    calc(100vw * (63 / var(--width_base)))
-    calc(100vw * (28 / var(--width_base)))
-    calc(100vw * (63 / var(--width_base)));
+  padding: calc(100vw * (30 / var(--width_base)))
+    calc(100vw * (35 / var(--width_base)))
+    calc(100vw * (30 / var(--width_base)))
+    calc(100vw * (15 / var(--width_base)));
 }
 
 .vi-wcaio-sidebar-cart-content-wrap1,
@@ -188,4 +188,8 @@ max-height: calculate(150) !important;
   .vi-wcaio-sidebar-cart-footer-pd-desc {
     flex: 1;
   }
+}
+
+.vi-wcaio-sidebar-cart-close-wrap{
+  top:calculate(45)!important;
 }
