@@ -8,7 +8,6 @@ import "jquery-modal/jquery.modal.min.css";
 import "jquery-modal/jquery.modal.min.js";
 import "@splidejs/splide/css";
 import "./scripts/index.js";
-import "./scripts/only_cart.js";
 
 //@ts-ignore
 
