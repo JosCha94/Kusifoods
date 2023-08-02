@@ -42,7 +42,9 @@ $link_whatsapp = get_field("link_whatsapp", 5);
         'menu' => 'Principal',
       ));
       ?>
-
+<div class="div-idiomas">
+  <p class="estilo-idiomas"><a href="">ES</a>/<a href="">EN</a></p>
+</div>
       <div class="d-flex" id="carPlusNum">
         <div class="carro-icon">
 
