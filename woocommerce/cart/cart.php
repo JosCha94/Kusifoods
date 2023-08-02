@@ -171,7 +171,7 @@ do_action('woocommerce_before_cart'); ?>
 	<div id="your_cart">
 		<h2>Your Cart</h2>
 		<a class="btn-yellow" href="#" target="_blank">
-			FREE SHIPPING on orders over $50!
+		<?= __("FREE SHIPPING on orders over $50!","kusi")?>			
 			&nbsp;
 			<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<mask id="mask0_255_1710" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
@@ -185,7 +185,7 @@ do_action('woocommerce_before_cart'); ?>
 		</a>
 	</div>
 	<a href="#" onclick="return false" class="btn-slider-cart desk-hidden">
-		<span class="ptitle-simple-5 btn-center">Show order summary</span>
+		<span class="ptitle-simple-5 btn-center"><?= __("Show order summary","kusi")?></span>
 		<div class="btn-center">
 			<svg class="arrow-cart" width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<mask id="mask0_311_2672" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="15">
@@ -304,7 +304,9 @@ do_action('woocommerce_before_cart'); ?>
 </script>";
 				}
 			} else {
-				echo 'No hay productos en el carrito.';
+
+				// echo 'No hay productos en el carrito.';
+				__("There are no products in the cart.","kusi");
 			}
 			?>
 			<div class="div_kep-chk">
@@ -334,7 +336,7 @@ do_action('woocommerce_before_cart'); ?>
 
 
 		<div class="mov-hidden">
-			<p class="p-titulo_box">Products Recommended for you</p>
+			<p class="p-titulo_box"><?= __("Products Recommended for you","kusi")?></p>
 			<div class="divider_cart-3"></div>
 
 			<?php
@@ -390,8 +392,8 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy">Keep buying</a>
-				<a href="#" onclick="return false" class="btn-dark btn-chk-cart">Checkout</a>
+				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
+				<a href="#" onclick="return false" class="btn-dark btn-chk-cart"><?= __("Checkout","kusi")?></a>
 			</div>
 		</div>
 	</div>

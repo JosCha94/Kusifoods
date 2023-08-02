@@ -374,7 +374,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 
 					?>
 
-					<h2 class="title-coments">All reviews</h2>
+					<h2 class="title-coments"><?= __("All reviews","kusi")?></h2>
 					<a href="#modal_review" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
 				<div class="header_modal">
@@ -399,12 +399,12 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						<span class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</span>
 					</div>
 
-					<p class="mrg-l-17 p-parraf red">*Indicates a required field</p>
+					<p class="mrg-l-17 p-parraf red"><?= __("*Indicates a required field","kusi")?></p>
 				</div>
 			</div>
 
 			<div class="divider"></div>
-			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review</span>
+			<span id="reply-title" class="comment-reply-title p-titulo_box"><?= __("Write a review","kusi")?></span>
 			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
 				<div id="respond" class="comment-respond warp_modal">
 					<div class="form_modal_div">
@@ -463,7 +463,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div>
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
-									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;Review</label>
+									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;<?= __("Review","kusi")?></label>
 									<p class="p-parraf red" style="display:none;" id="msj_comment"></p>
 								</div>
 
@@ -472,7 +472,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 								<div class="div_name">
 									<div class="floating-label">
 										<input id="author" name="author" type="text" value="" size="30" class="campoName" required="">
-										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label>
+										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;<?= __("Your Name","kusi")?></label>
 										<p class="p-parraf red" style="display:none;" id="msj_author"></p>
 									</div>
 								</div>
@@ -553,7 +553,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 <section class="supermarkets supermarkets_pdt_detail">
 	<div class="container-lg">
 		<div class="column-recipes">
-			<h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
+			<h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets","kusi")?></h2>
 			<img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 		</div>
 		<?php
@@ -662,7 +662,7 @@ $imagen_ = get_field('imagen_happy');
 			echo '</div>';
 			?>
 
-			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
+			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> <?= __("reviews","kusi")?></p>
 			<img class="desk-hidden" src="<?php echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<a class="desk-hidden mov-d-flex btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 
@@ -716,7 +716,7 @@ $imagen_ = get_field('imagen_happy');
 						</g>
 					</g>
 				</svg>
-				See More</a>
+				<?= __("See More","kusi")?></a>
 		</div>
 </section>
 

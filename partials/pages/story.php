@@ -44,7 +44,7 @@ $url_red_2 = get_field("network_url_2");
 <section class="our-chef" id="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef","kusi")?></p>
             <?php if ($titulo_chef) : ?>
                 <h2 class="color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
@@ -115,7 +115,7 @@ $url_red_4 = get_field("network_url_4");
 <section class="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30">Our chef</p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef","kusi")?></p>
             <?php if ($titulo_chef) : ?>
                 <h2 class="w-h2 color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
