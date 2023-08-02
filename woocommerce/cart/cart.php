@@ -376,9 +376,7 @@ do_action('woocommerce_before_cart'); ?>
 					if ($status != 'outofstock'){
 					echo '<a href="?add-to-cart=' . $product->id . '" data-quantity="1" class="btn-dark w-button wp-element-button product_type_simple add_to_cart_button" data-product_id="' . $product->id . '" data-product_sku="" aria-label="Add “' . $product->name . '” to cart" rel="nofollow">Add to cart</a>';
 				} else {
-					echo '<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">';
-					__("Out of Stock","kusi");
-					echo '</a>';
+					echo '<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">'. __("Out of Stock","kusi") .'</a>';
 				}
 					echo '</div>';
 
