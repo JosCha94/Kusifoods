@@ -1,6 +1,6 @@
 <section class="more-products more-story" style="background-color:#EAD2AA">
   <div class="container-lg">
-    <h2 class="color-negro">More Products</h2>
+    <h2 class="color-negro"><?= __("More Products","kusi")?></h2>
     <div class="row-more-products">
       <?php
       $args = array(
@@ -29,7 +29,7 @@
                 woocommerce_template_loop_add_to_cart($loop->post, $product);
               } else {
               ?>
-                <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+                <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock","kusi")?></a>
               <?php
               }; ?>
             </div>

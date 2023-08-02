@@ -70,7 +70,7 @@ $color = get_field("color_principal_receta");
 <section class="steps">
 
 	<div class="container-lg_2">
-		<h2 class="color-negro">Steps.</h2>
+		<h2 class="color-negro"><?= __("Steps","kusi")?>.</h2>
 		<?php if (have_rows('lista_de_pasos')) : ?>
 			<div class="slider-steps">
 				<?php while (have_rows('lista_de_pasos')) : the_row();
@@ -118,7 +118,7 @@ if ($featured_posts) :
 
 			<div class="part-presentation mov-flex-wrap">
 				<div class="w-415 mov-w-100">
-					<h2 class="colo-negro">Best Sellers</h2>
+					<h2 class="colo-negro"><?= __("Best Sellers","kusi")?></h2>
 					<svg class="mrg-b-152 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
 						<path d="M24.5 9L25.9593 13.4914L30.6819 13.4914L26.8613 16.2672L28.3206 20.7586L24.5 17.9828L20.6794 20.7586L22.1387 16.2672L18.3181 13.4914H23.0407L24.5 9Z" fill="#262323" />
@@ -148,7 +148,7 @@ if ($featured_posts) :
 										<?php echo "Add to cart"; ?>
 									</a>
 								<?php else : ?>
-									<a class="btn-negro w-button btn-r mt-10" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+									<a class="btn-negro w-button btn-r mt-10" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock","kusi")?></a>
 								<?php endif ?>
 							</div>
 						</div>
@@ -157,7 +157,7 @@ if ($featured_posts) :
 					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
 					<p class="p-titulo_box mov-hidden"><?php echo $product->get_price_html(); ?></p>
 					<div class="d-flex mrg-b-35 mov-hidden">
-						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
+						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>"><?= __("See detail","kusi")?></a>
 						<?php if ($status != 'outofstock') : ?>
 							<div id="row-cart-response">
 								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
@@ -165,7 +165,7 @@ if ($featured_posts) :
 								</a>
 							</div>
 						<?php else : ?>
-							<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+							<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock","kusi")?></a>
 						<?php endif ?>
 
 					</div>
@@ -188,8 +188,8 @@ if ($featured_posts) :
 <section class="recipes pdg-top-55">
 	<div class="container-lg">
 		<div class="column-recipes">
-			<h2 class="color-negro">More recipes</h2>
-			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
+			<h2 class="color-negro"><?= __("More recipes","kusi")?></h2>
+			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
 		</div>
 		<?php
 		$id = get_the_ID();
@@ -228,7 +228,7 @@ if ($featured_posts) :
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
+		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
 	</div>
 </section>
 

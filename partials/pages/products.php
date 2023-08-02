@@ -17,7 +17,7 @@ $texto_color_5 = get_field("texto_color_5");
         <span class="color-4"><?= $texto_color_4; ?></span>
         <span class="color-5"><?= $texto_color_5; ?></span>
     </p>
-    <a class="scroll-down" href="#lista-categorias"">
+    <a class="scroll-down" href="#lista-categorias">
         <img src=" <?php echo home_url(); ?>/wp-content/uploads/2023/05/SCROLL.png" alt="">
     </a>
     <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="">
@@ -67,12 +67,12 @@ $texto_color_5 = get_field("texto_color_5");
                             <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                         </a>
                         <div class="col-links-prod d-flex">
-                            <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0">See detail</a>
+                            <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0"><?= __("See detail","kusi")?></a>
                             <?php if($product->get_stock_status() != 'outofstock'){
                                 woocommerce_template_loop_add_to_cart($loop->post, $product);
                             }else{
                                 ?>
-                                <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+                                <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock","kusi")?></a>
                                 <?php
                             } ; ?>
                         </div>
@@ -105,8 +105,8 @@ $texto_movil = get_field("texto_movil");
 <section class="recipes pdg-top-55">
     <div class="container-lg">
         <div class="column-recipes">
-            <h2 class="color-negro">Recipes</h2>
-            <a class="btn-dark pdt-btn mov-hidden w-button" href="<?php echo home_url(); ?>/recipes">Read more</a>
+            <h2 class="color-negro"><?= __("Recipes","kusi")?></h2>
+            <a class="btn-dark pdt-btn mov-hidden w-button" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
         </div>
         <?php
         $args_posts = array(
@@ -143,6 +143,6 @@ $texto_movil = get_field("texto_movil");
                 </a>
             <?php endforeach; ?>
         </div>
-        <a class="btn-dark pdt-btn desk-hidden mov-d-flex w-button" href="<?php echo home_url(); ?>/recipes">Read more</a>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex w-button" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
     </div>
 </section>

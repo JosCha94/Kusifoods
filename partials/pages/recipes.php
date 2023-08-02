@@ -24,7 +24,7 @@ $listado_de_tips = get_field("listado_de_tips");
 ?>
 <section class="chef-tips bg-beige">
     <div class="container-lg">
-        <p class="color-negro p-titulo_box">Chef's tips:</p>
+        <p class="color-negro p-titulo_box"><?= __("Chef's tips","kusi")?>:</p>
     </div>
     <div class="container-lg">
         <div class="row-caract mrg-top-55">
@@ -62,7 +62,7 @@ $listado_de_tips = get_field("listado_de_tips");
 <section class="finder-recipes bg-beige">
     <div class="container-lg d-flex-space-b mov-flex-wrap">
         <select class="input-b changeRecipe" type="text">
-            <option selected="selected" value="all">All recipes</option>
+            <option selected="selected" value="all"><?= __("All recipes","kusi")?></option>
             <?php
             $args_posts = array(
                 'post_type' => 'recipes',
@@ -82,7 +82,7 @@ $listado_de_tips = get_field("listado_de_tips");
             <?php endforeach; ?>
         </select>
         <select class="input-b changeProduct" type="text">
-            <option selected="selected" value="all">All products</option>
+            <option selected="selected" value="all"><?= __("All products","kusi")?></option>
             <?php
             $args_posts = array(
                 'post_type' => 'product',
