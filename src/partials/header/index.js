@@ -26,3 +26,36 @@ export function initMenu() {
   })
 }
 
+jQuery(document).ready(function () {
+  if (
+    window.location.pathname.indexOf("/products/") > -1 ||
+    window.location.pathname.indexOf("/checkout/") > -1 ||
+    window.location.pathname.indexOf("/recipes/") > -1 ||
+    window.location.pathname.indexOf("/legales/") > -1
+  ) {
+    $(".estilo-idiomas").css("color", "#262323");
+    $(".estilo-idiomas a").css("color", "#262323");
+  }
+
+  $(window).scroll(scrollFunction);
+  function scrollFunction() {
+    if ($(document).scrollTop() > 80) {
+      $(".estilo-idiomas").css("color", "#262323");
+      $(".estilo-idiomas a").css("color", "#262323");
+    } else {
+      if (
+        window.location.pathname.indexOf("/products/") > -1 ||
+        window.location.pathname.indexOf("/checkout/") > -1 ||
+        window.location.pathname.indexOf("/recipes/") > -1 ||
+        window.location.pathname.indexOf("/legales/") > -1
+      ) {
+        $(".estilo-idiomas").css("color", "#262323");
+        $(".estilo-idiomas a").css("color", "#262323");
+      } else {
+        $(".estilo-idiomas").css("color", "#EAD2AA");
+        $(".estilo-idiomas a").css("color", "#EAD2AA");
+      }
+    }
+  }
+});
+
