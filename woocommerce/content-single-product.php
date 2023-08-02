@@ -210,7 +210,7 @@ if (post_password_required()) {
 						foreach ($product_categories as $category) {
 							$Categoria = $category->name;
 							$category_url = get_term_link($category);
-							echo '<span class="posted_in">Category: <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
+							echo '<span class="posted_in">'. __("Category","kusi") .': <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
 							echo '<br>';
 						}
 						echo '<br>';
