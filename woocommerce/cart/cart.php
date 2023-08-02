@@ -247,9 +247,7 @@ do_action('woocommerce_before_cart'); ?>
 
 					echo '<div class="div_cantidad_dad" >';
 					echo '<div class="div_cantidad_child">';
-					echo '	<span class="p-parraf">';
-					__("Quantity","kusi");
-					echo '</span>';
+					echo '<span class="p-parraf">'.	__("Quantity","kusi") .'</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical"></div>';
 
