@@ -154,7 +154,9 @@ if (post_password_required()) {
 					echo '<div class="div_cantidad_dad_pdt quantity" >';
 
 					echo '<div class="div_cantidad_child_pdt mov-hidden ">';
-					echo '	<span class="p-parraf">Quantity</span>';
+					echo '	<span class="p-parraf">';
+					__("Quantity","kusi");
+					echo '</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical mov-hidden "></div>';
 

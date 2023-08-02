@@ -157,7 +157,7 @@ if ($featured_posts) :
 					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
 					<p class="p-titulo_box mov-hidden"><?php echo $product->get_price_html(); ?></p>
 					<div class="d-flex mrg-b-35 mov-hidden">
-						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>">See detail</a>
+						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>"><?= __("See detail","kusi")?></a>
 						<?php if ($status != 'outofstock') : ?>
 							<div id="row-cart-response">
 								<a href="<?php echo esc_url($product_->add_to_cart_url()); ?>" data-quantity="1" data-product_id="<?php echo $product->get_id(); ?>" data-product_sku="<?php echo $product->get_sku(); ?>" rel="nofollow" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart">
@@ -165,7 +165,7 @@ if ($featured_posts) :
 								</a>
 							</div>
 						<?php else : ?>
-							<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>
+							<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock","kusi")?></a>
 						<?php endif ?>
 
 					</div>
@@ -188,8 +188,8 @@ if ($featured_posts) :
 <section class="recipes pdg-top-55">
 	<div class="container-lg">
 		<div class="column-recipes">
-			<h2 class="color-negro">More recipes</h2>
-			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes">Read more</a>
+			<h2 class="color-negro"><?= __("More recipes","kusi")?></h2>
+			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
 		</div>
 		<?php
 		$id = get_the_ID();
@@ -228,7 +228,7 @@ if ($featured_posts) :
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
+		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
 	</div>
 </section>
 

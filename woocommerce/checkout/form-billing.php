@@ -47,7 +47,9 @@ defined('ABSPATH') || exit;
 	$fields = $checkout->get_checkout_fields('billing');
 
 	echo '<div class="custom-form-wrapper">';
-	echo '<p class="p-titulo_box color-beige">Shipping addres</p>';
+	echo '<p class="p-titulo_box color-beige">';
+	__("Shipping addres","kusi");
+	echo '</p>';
 	// Primera fila
 	echo '<div class="row">';
 	echo '<div class="column">';
