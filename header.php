@@ -97,7 +97,7 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       </div>
       <div class="copyright">
         <p>
-          Copyright © 2023 - Kusi Foods. All rights reserved.
+        <?= __("Copyright © 2023 - Kusi Foods. All rights reserved.","kusi")?>
         </p>
       </div>
     </div>

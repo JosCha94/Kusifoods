@@ -82,7 +82,7 @@ $tamanio= count($telefonos);
                         <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
                     <?php endif; ?>
                 </div> -->
-                <p class="p-parraf color-beige-web">Copyright © 2023 - Kusi Foods. All rights reserved. </p>
+                <p class="p-parraf color-beige-web"><?= __("Copyright © 2023 - Kusi Foods. All rights reserved.","kusi")?></p>
             </div>
         </div>
     </div>
