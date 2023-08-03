@@ -15,12 +15,21 @@ $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
 $tamanio= count($telefonos);
 ?>
-
+<?php 
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
 <footer>
     <div class="container-lg">
         <div class="head-footer">
-            <a href="<?php echo home_url(); ?>" title="Logo KusiFoods">
-            <img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food"></a>
+            <a href="<?= home_url(); ?>" title="Logo KusiFoods">
+            <img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food"></a>
             <div class="sub-footer">
                 <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20">Stay Update</p>
                 <p class="p-parraf color-beige"><?= $text_suscribite; ?></p>

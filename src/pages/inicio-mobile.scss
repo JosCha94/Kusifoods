@@ -18,7 +18,7 @@
   }
 
   .bg-main-banner {
-    height: calc(100vw * (687 / var(--width_base)));
+    height: 100vh;
     padding-top: calc(100vw * (164 / var(--width_base)));
     padding-bottom: calc(100vw * (22 / var(--width_base)));
 
@@ -27,11 +27,11 @@
     }
   }
 
-  .bg-main-banner {
-    height: calc(100vw * 667 / var(--width_base));
-    padding-top: calc(100vw * 164 / var(--width_base));
-    padding-bottom: calc(100vw * 22 / var(--width_base));
-  }
+  // .bg-main-banner {
+  //   height: calc(100vw * 667 / var(--width_base));
+  //   padding-top: calc(100vw * 164 / var(--width_base));
+  //   padding-bottom: calc(100vw * 22 / var(--width_base));
+  // }
 
   .title-banner {
     width: calc(100vw * 315 / var(--width_base));
