@@ -135,11 +135,22 @@ $slider_vertical = get_field('slider_vertical');
             <a class="btn-dark large-bottom-dark btn-desk" href="<?php echo home_url(); ?>/recipes">Read more</a>
         </div>
         <?php
+
+
+        function obtenerIdioma(){
+            $idioma = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"],0,2);
+            return $idioma;
+        }
+        $idioma_usuario = obtenerIdioma();
+
+        echo $idioma_usuario;
+
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => 4,
             'post_status' => 'publish',
             'order' => 'desc',
+            'suppress_filters' => false,
         );
 
         $posts = get_posts($args_posts);
