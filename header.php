@@ -40,11 +40,13 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       <?php
       wp_nav_menu(array(
         'menu' => 'Principal',
+        // 'menu_class' => "",
+        'container_class' => "header-menu-list-container",
       ));
       ?>
-<div class="div-idiomas">
-  <p class="estilo-idiomas"><a href="">ES</a>/<a href="">EN</a></p>
-</div>
+      <div class="div-idiomas">
+        <p class="estilo-idiomas"><a href="">ES</a>/<a href="">EN</a></p>
+      </div>
       <div class="d-flex" id="carPlusNum">
         <div class="carro-icon">
 
@@ -99,7 +101,7 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       </div>
       <div class="copyright">
         <p>
-        <?= __("Copyright © 2023 - Kusi Foods. All rights reserved.","kusi")?>
+          <?= __("Copyright © 2023 - Kusi Foods. All rights reserved.", "kusi") ?>
         </p>
       </div>
     </div>
