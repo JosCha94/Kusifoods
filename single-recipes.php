@@ -135,7 +135,7 @@ if ($featured_posts) :
 							<div class="flex-center">
 								<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
 								<a href="<?= get_permalink($product->id) ?>">
-									<img class="img-more-products mrg-b-39" src="<?= $imgBest['url']; ?>">
+									<img class="img-product mrg-b-39" src="<?= $imgBest['url']; ?>">
 								</a>
 							</div>
 						</div>
