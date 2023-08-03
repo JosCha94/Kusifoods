@@ -161,6 +161,7 @@
   position: absolute;
   top: 0;
   right: 0;
+  transform: rotateZ(90deg);
 }
 
 .img-izq {
@@ -213,10 +214,10 @@
   margin-top: 3em;
 }
 
-.fw-400{
+.fw-400 {
   font-weight: 400;
 }
 
-.fz-19{
+.fz-19 {
   font-size: calc(100vw * (19 / var(--width_base)));
 }

@@ -8,7 +8,7 @@ $titulo = get_field("titulo");
     <?php if ($titulo) : ?>
         <h1 class="h1-other mt-5em"><?= $titulo; ?></h1>
         <a class="mov-hidden mt-3em " href="#our-chef">
-            <img class="mrg-btn-123 img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+            <img class="mrg-btn-123 img-scroll-down" src="<?= get_public_asset('/icons/expand_circle_down.png') ?>" alt="Icono scroll down">
         </a>
     <?php endif; ?>
 </section>
@@ -18,8 +18,10 @@ $titulo_story = get_field("titulo_story");
 $descripcion_story = get_field("descripcion_story");
 ?>
 <section class="our-story-2">
-    <img class="img-der" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-left.png" alt="Logo banner">
-    <img class="img-izq mov-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/bottom-right.png" alt="Logo banner">
+    <img class="img-der" src="<?= get_public_asset('/img/story/our-story.svg') ?>" alt="story decoration rigth">
+    <img class="img-izq mov-hidden" src="<?= get_public_asset('/img/story/our-story.svg') ?>" alt="story decoration left">
+
+
     <p class="p-titulo_box color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
     <?php if ($titulo_story) : ?>
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
@@ -27,7 +29,7 @@ $descripcion_story = get_field("descripcion_story");
     <?php if ($descripcion_story) : ?>
         <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19"><?= $descripcion_story; ?></p>
     <?php endif; ?>
-    <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+    <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?= get_public_asset('/img/story/deco-bottom.png') ?>" alt="Decoration">
 </section>
 <?php
 $titulo_chef = get_field("titulo_chef");
@@ -44,7 +46,7 @@ $url_red_2 = get_field("network_url_2");
 <section class="our-chef" id="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef","kusi")?></p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef", "kusi") ?></p>
             <?php if ($titulo_chef) : ?>
                 <h2 class="color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
@@ -94,7 +96,8 @@ $titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
         <?php if ($titulo_banner_parte_1) : ?>
             <p class="text-one-exp p-titulo_producto_2 color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
         <?php endif; ?>
-        <img class="img-exp" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-119.png" alt="Imagen cetrada">
+        <img class="img-exp" src="<?= get_public_asset('/img/story/circle.svg') ?>" alt="Imagen cetrada">
+
         <?php if ($titulo_banner_parte_2) : ?>
             <p class="text-one-exp p-titulo_producto_2 color-beige mov-p-titulo_producto-3"><?= $titulo_banner_parte_2; ?></p>
         <?php endif; ?>
@@ -115,7 +118,7 @@ $url_red_4 = get_field("network_url_4");
 <section class="our-chef">
     <div class="container-lg content-our-chef">
         <div class="part-one">
-            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef","kusi")?></p>
+            <p class="color-negro p-titulo_box mrg-b-35-2 mov-mrg-b-30"><?= __("Our chef", "kusi") ?></p>
             <?php if ($titulo_chef) : ?>
                 <h2 class="w-h2 color-negro title-p mrg-b-35-2 mov-mrg-b-30"><?= $titulo_chef; ?></h2>
             <?php endif; ?>
