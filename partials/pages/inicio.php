@@ -1,3 +1,14 @@
+<?php 
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
+
 <?php
 $slider_banner = get_field("imagenes_slider");
 ?>
@@ -27,7 +38,7 @@ $slider_banner = get_field("imagenes_slider");
                                 <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
                             <?php endif; ?>
                             <a class="mov-hidden" href="#best-sellers">
-                                <img class="img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                                <img class="img-scroll-down" src="<?= $ruta ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
                             </a>
                         </div>
 
@@ -86,8 +97,6 @@ $descripcion_best = get_field("descripcion_best");
     echo do_shortcode('[products class="slider-productos"]');
     ?>
 </section>
-
-
 <?php
 $subtitulo_story = get_field("subtitulo_story");
 $titulo_story = get_field("titulo_story");
@@ -97,7 +106,7 @@ $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story inicio-our-story">
-    <img class="img-ornament" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
+    <img class="img-ornament" src="<?= $ruta ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
     <div class=" container-lg d-flex h-100-complete mov-flex-wrap ">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
@@ -134,7 +143,7 @@ $slider_vertical = get_field('slider_vertical');
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro"><?= __("Recipes","kusi")?></h2>
-            <a class="btn-dark large-bottom-dark btn-desk" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
+            <a class="btn-dark large-bottom-dark btn-desk" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
         </div>
         <?php
         $args_posts = array(
@@ -171,14 +180,14 @@ $slider_vertical = get_field('slider_vertical');
                 </a>
             <?php endforeach; ?>
         </div>
-        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
     </div>
 </section>
 <section class="supermarkets">
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets","kusi")?></h2>
-            <img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
         </div>
         <?php
         $slider_markets = get_field("lista");
