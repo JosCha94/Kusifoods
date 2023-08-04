@@ -47,6 +47,7 @@
         width: calc(100vw*(50/var(--width_base)));
         height: calc(100vw*(77/var(--width_base)));
     }
+
     .steps h2{
         margin-bottom: calc(100vw*(37/var(--width_base)));
     }
@@ -71,6 +72,8 @@
     .steps{
         background: var(--color-beige-web);
         padding-bottom:  0;
+        padding-left: calculate(30);
+        padding-right: calculate(30);
     }
     .best-sellers-2{
         padding-top: calc(100vw * 58 / var(--width_base));
@@ -91,6 +94,23 @@
     .img-receta-p svg{
         width: calc(100vw * (70 / var(--width_base))) !important;
         height: calc(100vw * (97 / var(--width_base))) !important;
+    }
+
+    .container-lg_2{
+        width: 100%;
+        margin-left: calculate(0);
+        .slider-steps{
+            .slick-prev{
+                left: calculate(0);
+            }
+            .slick-next{
+                right: calculate(200);
+            }
+        }
+    }
+
+    a .img-more-products{
+        width:calculate(100) !important;
     }
 }
 

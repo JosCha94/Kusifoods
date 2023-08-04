@@ -18,7 +18,7 @@
   }
 
   .bg-main-banner {
-    height: calc(100vw * (667 / var(--width_base)));
+    height: 100vh;
     padding-top: calc(100vw * (164 / var(--width_base)));
     padding-bottom: calc(100vw * (22 / var(--width_base)));
 
@@ -27,11 +27,11 @@
     }
   }
 
-  .bg-main-banner {
-    height: calc(100vw * 667 / var(--width_base));
-    padding-top: calc(100vw * 164 / var(--width_base));
-    padding-bottom: calc(100vw * 22 / var(--width_base));
-  }
+  // .bg-main-banner {
+  //   height: calc(100vw * 667 / var(--width_base));
+  //   padding-top: calc(100vw * 164 / var(--width_base));
+  //   padding-bottom: calc(100vw * 22 / var(--width_base));
+  // }
 
   .title-banner {
     width: calc(100vw * 315 / var(--width_base));
@@ -133,7 +133,7 @@
   }
 
   .card-receta .p-titulo_box {
-    height: calc(10000vw / var(--width_base));
+    height: calculate(70);
   }
 
   .img-box-receta {
@@ -150,11 +150,11 @@
   }
 
   .slider-productos .slick-next {
-    right: calc(3000vw / var(--width_base));
+    right: calculate(3);
   }
 
   .slider-productos .slick-prev {
-    left: calc(3000vw / var(--width_base));
+    left: calculate(3);
     z-index: 1000;
   }
 
@@ -242,6 +242,7 @@
 
   .col-links-prod {
     visibility: visible;
+    justify-content: center;
   }
 
   .w-button {
@@ -315,4 +316,9 @@
   .insta-btns{
     margin-top:calculate(34);
   }
+
+  .redondeado{
+  border-radius: calculate(10);
+  height: 100% !important;
+}
 }

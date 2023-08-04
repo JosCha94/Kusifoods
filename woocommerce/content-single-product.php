@@ -154,7 +154,7 @@ if (post_password_required()) {
 					echo '<div class="div_cantidad_dad_pdt quantity" >';
 
 					echo '<div class="div_cantidad_child_pdt mov-hidden ">';
-					echo '	<span class="p-parraf">Quantity</span>';
+					echo '<span class="p-parraf">'. __("Quantity","kusi") .'</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical mov-hidden "></div>';
 
@@ -175,9 +175,16 @@ if (post_password_required()) {
 					echo '</div>';
 					echo '</div>';
 
-					echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
+					// echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
 					// echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" id="add-al-car' . $product_id . '">Add to cart2</button>';
 
+					if($product->get_stock_status() != 'outofstock'){
+						echo '<button type="submit" name="add-to-cart" value="' . $product_id . '" class="single_add_to_cart_button button alt wp-element-button ajax_add_to_cart add_pdt">Add to cart</button>';
+					}else{
+						echo'
+						<a class="single_add_to_cart_button w-button btn-r" href="#" onclick="return false;" tabindex="0">Out of Stock</a>';
+		
+					} ;
 					echo '</form>';
 					echo "<script>		
 
@@ -203,7 +210,7 @@ if (post_password_required()) {
 						foreach ($product_categories as $category) {
 							$Categoria = $category->name;
 							$category_url = get_term_link($category);
-							echo '<span class="posted_in">Category: <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
+							echo '<span class="posted_in">'. __("Category","kusi") .': <a href="' . $category_url . '" rel="tag">' . $Categoria . '</a></span>';
 							echo '<br>';
 						}
 						echo '<br>';
@@ -367,7 +374,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 
 					?>
 
-					<h2 class="title-coments">All reviews</h2>
+					<h2 class="title-coments"><?= __("All reviews","kusi")?></h2>
 					<a href="#modal_review" rel="modal:close" class="cerrar_modal">&times;</a>
 				</div>
 				<div class="header_modal">
@@ -392,12 +399,12 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 						<span class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</span>
 					</div>
 
-					<p class="mrg-l-17 p-parraf red">*Indicates a required field</p>
+					<p class="mrg-l-17 p-parraf red"><?= __("*Indicates a required field","kusi")?></p>
 				</div>
 			</div>
 
 			<div class="divider"></div>
-			<span id="reply-title" class="comment-reply-title p-titulo_box">Write a review</span>
+			<span id="reply-title" class="comment-reply-title p-titulo_box"><?= __("Write a review","kusi")?></span>
 			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
 				<div id="respond" class="comment-respond warp_modal">
 					<div class="form_modal_div">
@@ -456,7 +463,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div>
 								<div class="floating-label">
 									<textarea id="comment" name="comment" cols="45" rows="8" required=""></textarea>
-									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;Review</label>
+									<label for="comment" class="p-parraf"><span class="required red">*</span>&nbsp;<?= __("Review","kusi")?></label>
 									<p class="p-parraf red" style="display:none;" id="msj_comment"></p>
 								</div>
 
@@ -464,14 +471,14 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 							<div class="caja_flex">
 								<div class="div_name">
 									<div class="floating-label">
-										<input id="author" name="author" type="text" value="" size="30" required="">
-										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;Your Name</label>
+										<input id="author" name="author" type="text" value="" size="30" class="campoName" required="">
+										<label for="author" class="p-parraf"><span class="required red">*</span>&nbsp;<?= __("Your Name","kusi")?></label>
 										<p class="p-parraf red" style="display:none;" id="msj_author"></p>
 									</div>
 								</div>
 								<div class="div_email">
 									<div class="floating-label">
-										<input id="email" name="email" type="email" value="" size="30" required="">
+										<input id="email" name="email" type="text" value="" size="30" required="">
 										<label for="email" class="p-parraf"><span class="required red">*</span>&nbsp;Email</label>
 										<p class="p-parraf red" style="display:none;" id="msj_email"></p>
 									</div>
@@ -546,7 +553,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 <section class="supermarkets supermarkets_pdt_detail">
 	<div class="container-lg">
 		<div class="column-recipes">
-			<h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
+			<h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets","kusi")?></h2>
 			<img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 		</div>
 		<?php
@@ -569,9 +576,9 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 		</div>
 	</div>
 </section>
-<section class="banner-logo">
+<!-- <section class="banner-logo">
 	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/LOGO-KUSIFOODS.png" alt="">
-</section>
+</section> -->
 <?php
 $titulo_happy = get_field("titulo_happy");
 $titulo_leave_a_comment = get_field("titulo_leave_a_comment");
@@ -655,7 +662,7 @@ $imagen_ = get_field('imagen_happy');
 			echo '</div>';
 			?>
 
-			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> reviews</p>
+			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> <?= __("reviews","kusi")?></p>
 			<img class="desk-hidden" src="<?php echo $imagen_['url']; ?>" alt="Imagen happy customers">
 			<a class="desk-hidden mov-d-flex btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 
@@ -669,7 +676,7 @@ $imagen_ = get_field('imagen_happy');
 					'status' => 'approve',
 					'orderby' => 'comment_date_gmt',
 					'order' => 'DESC',
-					'number' => 4
+					'number' => 3
 				));
 				foreach ($comments3 as $comment) {
 					echo '<div class="card-comment" >';
@@ -709,7 +716,7 @@ $imagen_ = get_field('imagen_happy');
 						</g>
 					</g>
 				</svg>
-				See More</a>
+				<?= __("See More","kusi")?></a>
 		</div>
 </section>
 
@@ -717,39 +724,9 @@ $imagen_ = get_field('imagen_happy');
 $id = get_the_ID();
 $color = get_field("color_principal", $id);
 ?>
-<section class="more-products" style="background-color:#EAD2AA">
-	<div class="container-lg">
-		<h2 class="color-black">More Products</h2>
-		<div class="row-more-products">
-			<?php
-			$args = array(
-				'post_type' => 'product',
-				'posts_per_page' => 10,
-			);
-			$loop = new WP_Query($args);
-			if ($loop->have_posts()) {
-				while ($loop->have_posts()) : $loop->the_post();
-					global $product;
-			?>
-					<div class="card-more-products">
 
-						<?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->ID), 'single-post-thumbnail'); ?>
+<!-- Begind: More products section -->
+<?php get_template_part('partials/more-products'); ?>
+<!-- End: More products section -->
 
-						<img class="img-more-products" src="<?php echo $image[0]; ?>" data-id="<?php echo $loop->post->ID; ?>">
-						<div class="part-desc">
-							<p class="title_more mrg-b-13"><?php echo get_the_title() ?></p>
-							<p class="price_more mrg-b-30"><?php echo $product->get_price_html(); ?></p>
-							<?php woocommerce_template_loop_add_to_cart($loop->post, $product); ?>
-						</div>
-					</div>
-			<?php
-				endwhile;
-			} else {
-				echo __('No products found');
-			}
-			wp_reset_postdata();
-			?>
-		</div>
-	</div>
-</section>
 <?php do_action('woocommerce_after_single_product'); ?>

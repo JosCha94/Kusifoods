@@ -171,7 +171,7 @@ do_action('woocommerce_before_cart'); ?>
 	<div id="your_cart">
 		<h2>Your Cart</h2>
 		<a class="btn-yellow" href="#" target="_blank">
-			FREE SHIPPING on orders over $50!
+		<?= __("FREE SHIPPING on orders over $50!","kusi")?>			
 			&nbsp;
 			<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<mask id="mask0_255_1710" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
@@ -185,7 +185,7 @@ do_action('woocommerce_before_cart'); ?>
 		</a>
 	</div>
 	<a href="#" onclick="return false" class="btn-slider-cart desk-hidden">
-		<span class="ptitle-simple-5 btn-center">Show order summary</span>
+		<span class="ptitle-simple-5 btn-center"><?= __("Show order summary","kusi")?></span>
 		<div class="btn-center">
 			<svg class="arrow-cart" width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<mask id="mask0_311_2672" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="15">
@@ -247,7 +247,7 @@ do_action('woocommerce_before_cart'); ?>
 
 					echo '<div class="div_cantidad_dad" >';
 					echo '<div class="div_cantidad_child">';
-					echo '	<span class="p-parraf">Quantity</span>';
+					echo '<span class="p-parraf">'.	__("Quantity","kusi") .'</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical"></div>';
 
@@ -304,7 +304,9 @@ do_action('woocommerce_before_cart'); ?>
 </script>";
 				}
 			} else {
-				echo 'No hay productos en el carrito.';
+
+				// echo 'No hay productos en el carrito.';
+				__("There are no products in the cart.","kusi");
 			}
 			?>
 			<div class="div_kep-chk">
@@ -334,7 +336,7 @@ do_action('woocommerce_before_cart'); ?>
 
 
 		<div class="mov-hidden">
-			<p class="p-titulo_box">Products Recommended for you</p>
+			<p class="p-titulo_box"><?= __("Products Recommended for you","kusi")?></p>
 			<div class="divider_cart-3"></div>
 
 			<?php
@@ -359,6 +361,7 @@ do_action('woocommerce_before_cart'); ?>
 					$imagen_url = get_the_post_thumbnail_url($post->ID, 'full');
 					$product = wc_get_product($post->ID);
 					$price = $product->get_price();
+					$status = $product->get_stock_status();
 
 					echo '<div class="w-100_mb-50 d-flex">';
 					echo '<div class="cart_product center">
@@ -367,12 +370,14 @@ do_action('woocommerce_before_cart'); ?>
 					echo '<div class="cart_product">';
 
 					echo '<p class="p-titulo_box">' . $product->name . '</p>';
-					echo '<p class="p-parraf">TextoTextoTexto</p>';
+					// echo '<p class="p-parraf">TextoTextoTexto</p>';
 					// echo '<p class="p-parraf">' . $descrip . '</p>';
 					echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
+					if ($status != 'outofstock'){
 					echo '<a href="?add-to-cart=' . $product->id . '" data-quantity="1" class="btn-dark w-button wp-element-button product_type_simple add_to_cart_button" data-product_id="' . $product->id . '" data-product_sku="" aria-label="Add “' . $product->name . '” to cart" rel="nofollow">Add to cart</a>';
-
-
+				} else {
+					echo '<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">'. __("Out of Stock","kusi") .'</a>';
+				}
 					echo '</div>';
 
 					echo '</div>';
@@ -387,8 +392,8 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy">Keep buying</a>
-				<a href="#" onclick="return false" class="btn-dark btn-chk-cart">Checkout</a>
+				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
+				<a href="#" onclick="return false" class="btn-dark btn-chk-cart"><?= __("Checkout","kusi")?></a>
 			</div>
 		</div>
 	</div>

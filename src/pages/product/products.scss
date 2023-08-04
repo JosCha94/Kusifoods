@@ -1,5 +1,5 @@
 .titulo-colors {
-  font-family: "Larken";
+  font-family: 'DM_Serif_Display';
   font-style: normal;
   font-weight: 900;
   font-size: calc(100vw * (125 / var(--width_base)));
@@ -69,14 +69,14 @@
   margin: auto;
   width: calc(100vw * (1429 / var(--width_base)));
   display: flex;
-  justify-content: center;
+  justify-content: space-evenly;
 }
 .container-list-cat-2 {
   margin: auto;
   width: calc(100vw * (1429 / var(--width_base)));
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  justify-content: space-evenly;
+  // align-items: flex-end;
 }
 .card-list-cat {
   width: calc(100vw * (415 / var(--width_base)));

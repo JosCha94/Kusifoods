@@ -92,9 +92,7 @@
 
 .combo-products {
   margin-top: calc(100vw * (28 / var(--width_base)));
-  background: #fff
-    url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png")
-    no-repeat;
+  background: #fff url("https://apros-qa.net.pe/kusi-foods/wp-content/uploads/2023/05/line_start_arrow_notch.png") no-repeat;
   background-position: right calc(100vw * (15 / var(--width_base))) top 50%;
   width: calc(100vw * (583 / var(--width_base))) !important;
   height: calc(100vw * (50 / var(--width_base))) !important;
@@ -133,9 +131,9 @@
   background-repeat: no-repeat !important;
 }
 
-.parent-producto{
-  .slider-productos-2{
-    .slick-list{
+.parent-producto {
+  .slider-productos-2 {
+    .slick-list {
       width: 100% !important;
     }
   }
@@ -328,19 +326,41 @@
 }
 
 .card-more-products {
-  width: calc(100vw * (415 / var(--width_base))) !important;
-  height: calc(100vw * (259 / var(--width_base)));
+  width: calc(100vw * (406 / var(--width_base))) !important;
+  height: calc(100vw * (289 / var(--width_base)));
   display: flex !important;
   justify-content: space-evenly;
   align-items: center;
   margin-right: calc(100vw * (22 / var(--width_base)));
 }
 
+// .img-more-products {
+//   width: calc(100vw * (110 / var(--width_base)));
+//   height: auto;
+
+//   &.product-image {
+//     width: calculate(200);
+//   }
+// }
+
+// .best-sellers-2 {
+//   .img-more-products {
+//     width: 100%;
+//     height: auto;
+//   }
+// }
+
 .img-more-products {
-  width: calc(100vw * (110 / var(--width_base)));
+  width: 100%;
   height: auto;
+  object-fit: contain;
+
+  &.product-image {
+   width: auto;
+  }
 }
-.best-sellers-2{
+
+.best-sellers-2 {
   .img-more-products {
     width: 100%;
     height: auto;
@@ -348,7 +368,7 @@
 }
 
 .title_more {
-  font-family: "Larken";
+  font-family: 'DM_Serif_Display';
   font-style: normal;
   font-weight: 900;
   font-size: calc(100vw * (35 / var(--width_base)));
@@ -407,7 +427,7 @@
 
 .more-products {
   width: 100%;
-  height: calc(100vw * (531 / var(--width_base)));
+  height: calc(100vw * (561 / var(--width_base)));
   padding-top: calc(100vw * (54 / var(--width_base)));
 }
 
@@ -441,7 +461,7 @@
 }
 
 .added_to_cart.wc-forward {
-  display: none;
+  display: none ;
 }
 
 .div_cantidad_dad_pdt {
@@ -491,6 +511,7 @@
   // position: absolute;
   display: flex;
   align-items: center;
+
   svg {
     width: calculate(12);
     height: auto;
@@ -508,4 +529,17 @@
 
 .supermarkets_pdt_detail {
   display: none;
+}
+
+.img-container{
+  width: 100%;
+  height: calculate(475);
+  display: flex;
+  justify-content: center;
+  align-items:flex-end;
+  img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }

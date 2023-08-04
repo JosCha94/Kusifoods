@@ -11,6 +11,7 @@
         padding: 0px !important;
     }
 }
+
 html {
     scroll-behavior: smooth;
 }
@@ -18,6 +19,7 @@ html {
 body {
     margin: 0px;
     padding: 0px;
+    @include scrollbar;
 }
 
 a,
@@ -66,7 +68,7 @@ footer form input[type=email] {
     line-height: calc(100vw*(25/var(--width_base)));
 }
 
-.p-parraf{
+.p-parraf {
     font-family: 'Inter';
     font-style: normal;
     font-weight: 400;
@@ -85,11 +87,19 @@ footer form input[type=email] {
 
 /*TITULO PRODUCTO*/
 .p-titulo_producto {
-    font-family: 'Larken';
+    font-family: 'DM_Serif_Display';
     font-style: normal;
     font-weight: 900;
     font-size: calc(100vw*(35/var(--width_base)));
     line-height: calc(100vw*(40/var(--width_base)));
+}
+
+.p-titulo_producto_2 {
+    font-family: 'DM_Serif_Display';
+    font-style: normal;
+    font-weight: 400;
+    font-size: calc(100vw*(35/var(--width_base)));
+    line-height: calc(100vw*(119/var(--width_base)));
 }
 
 /*texto simple*/
@@ -126,6 +136,7 @@ footer form input[type=email] {
     color: var(--color-beige) !important;
 }
 
+
 .btn-trans {
     font-family: 'Inter';
     font-style: normal;
@@ -141,6 +152,28 @@ footer form input[type=email] {
     height: calc(100vw*(40/var(--width_base)));
     width: fit-content;
     text-align: center;
+}
+
+.btn-negro {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(25/var(--width_base)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-beige-web);
+    background-color: var(--color-negro) !important;
+    border-radius: calc(100vw*(5/var(--width_base)));
+    height: calc(100vw*(40/var(--width_base)));
+    width: fit-content;
+    text-align: center;
+    border: 1px solid var(--color-negro);
+}
+
+.btn-negro:focus{
+    color: var(--color-beige-web);
 }
 
 .btn-dark,
@@ -163,22 +196,27 @@ footer form input[type=email] {
     text-align: center;
     border: 1px solid var(--color-negro);
 }
-.card-more-products .add_to_cart_button{
+
+.card-more-products .add_to_cart_button {
     background-color: transparent !important;
 }
+
 .part-presentation .add_to_cart_button {
     color: var(--color-negro);
     background-color: transparent !important;
     border: 1px solid var(--color-negro);
 }
 
-.btn-dark svg, .btn-dark svg path{
+.btn-dark svg,
+.btn-dark svg path {
     fill: var(--color-negro);
 }
-.btn-dark:hover svg,.btn-dark:hover svg path {
+
+.btn-dark:hover svg,
+.btn-dark:hover svg path {
     fill: var(--color-beige-web);
 }
-
+.btn-negro:hover,
 .btn-dark:hover,
 .card-more-products .add_to_cart_button:hover,
 .card-list-cat .add_to_cart_button:hover,
@@ -209,7 +247,8 @@ footer form input[type=email] {
     width: calc(100vw*(178/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
 }
-.btn-beige:hover{
+
+.btn-beige:hover {
     color: var(--color-negro);
     background: var(--color-beige-web);
 }
@@ -230,16 +269,23 @@ footer form input[type=email] {
     height: calculate(40);
     padding: calculate(20) calculate(30);
     border: 1px solid var(--color-yellow);
-    svg, svg path, svg rect{
+
+    svg,
+    svg path,
+    svg rect {
         fill: var(--color-yellow);
 
     }
-    &:hover{
+
+    &:hover {
         background-color: var(--color-yellow);
         color: var(--color-negro);
-        svg, svg path, svg rect{
+
+        svg,
+        svg path,
+        svg rect {
             fill: var(--color-negro);
-    
+
         }
     }
 }
@@ -250,8 +296,7 @@ footer form input[type=email] {
 }
 
 .btn-dark:hover,
-.btn-trans:hover,
-.btn-beige:hover {
+.btn-trans:hover {
     text-decoration: none !important;
     background-color: var(--color-negro);
     color: var(--color-beige-web);
@@ -327,7 +372,7 @@ footer form input[type=email] {
     margin-bottom: calc(100vw*(17/var(--width_base))) !important;
 }
 
-.title-extra{
+.title-extra {
     font-size: calc(100vw*(115/var(--width_base)));
     line-height: calc(100vw*(119/var(--width_base)));
     color: var(--color-negro);
@@ -381,10 +426,15 @@ footer form input[type=email] {
 .vi-wcaio-sidebar-cart-footer-pd.vi-wcaio-sidebar-cart-footer-pd-type-1 .vi-wcaio-sidebar-cart-footer-pd-img img {
     max-width: calc(100vw*(50/var(--width_base))) !important;
 }
-.FeedLayout__wrapper{
+
+.FeedLayout__wrapper {
     background-color: var(--color-beige-web) !important;
 }
 
-.ct-toast{
+.ct-toast {
     visibility: hidden !important;
+}
+.otgs-development-site-front-end,
+.wpml-ls-statics-footer{
+    display: none;
 }

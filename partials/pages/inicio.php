@@ -1,3 +1,14 @@
+<?php 
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
+
 <?php
 $slider_banner = get_field("imagenes_slider");
 ?>
@@ -15,6 +26,7 @@ $slider_banner = get_field("imagenes_slider");
                     $item_text = $item["descripcion"];
                     $item_button_text = $item["texto_boton"];
                     $item_button_url = $item["link_boton"];
+                    $num_slides_inicio = $num_slides_inicio + 1;
                     ?>
                     <li class="splide__slide container-main bg-main-banner" style="background-image:linear-gradient(0deg, rgb(2 2 2 / 0.60), rgb(2 2 2 / 0.85)),url(<?= $item_image_url; ?>)">
                         <div class="bg-main-banner-inner">
@@ -26,7 +38,7 @@ $slider_banner = get_field("imagenes_slider");
                                 <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
                             <?php endif; ?>
                             <a class="mov-hidden" href="#best-sellers">
-                                <img class="img-scroll-down" src="<?php echo home_url(); ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                                <img class="img-scroll-down" src="<?= $ruta ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
                             </a>
                         </div>
 
@@ -50,20 +62,21 @@ $slider_banner = get_field("imagenes_slider");
                 <?php endforeach; ?>
             </ul>
         </div>
-        
-        <div class="splide__arrows splide__arrows--ltr">
-            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
+
+        <div class="splide__arrows splide__arrows--ltr" style="display:none;">
+            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
                 <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA" />
                 </svg>
-
             </button>
-            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track">
+
+            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
                 <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path id="line_start_arrow_notch" d="M27.2094 -1.34631e-06L42.6094 11L27.2094 22L32.0044 12.5714L-9.07285e-05 12.5714L-9.04537e-05 9.42858L32.0044 9.42857L27.2094 -1.34631e-06Z" fill="#EAD2AA" />
                 </svg>
             </button>
         </div>
+
     </section>
 <?php endif; ?>
 
@@ -84,8 +97,6 @@ $descripcion_best = get_field("descripcion_best");
     echo do_shortcode('[products class="slider-productos"]');
     ?>
 </section>
-
-
 <?php
 $subtitulo_story = get_field("subtitulo_story");
 $titulo_story = get_field("titulo_story");
@@ -95,7 +106,7 @@ $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story inicio-our-story">
-    <img class="img-ornament" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
+    <img class="img-ornament" src="<?= $ruta ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
     <div class=" container-lg d-flex h-100-complete mov-flex-wrap ">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
@@ -108,7 +119,7 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
-                <a class="btn-beige" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
+                <a class="btn-beige btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
             <?php endif; ?>
         </div>
         <div class="splide part-slider our-story-slide">
@@ -119,7 +130,7 @@ $slider_vertical = get_field('slider_vertical');
                             $image = get_sub_field('imagen_vertical');
                         ?>
                             <li class="splide__slide">
-                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs">
+                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs" class="redondeado">
                             </li>
                         <?php endwhile; ?>
                     </ul>
@@ -131,8 +142,8 @@ $slider_vertical = get_field('slider_vertical');
 <section class="recipes pdg-top-55">
     <div class="container-lg">
         <div class="column-recipes">
-            <h2 class="color-negro">Recipes</h2>
-            <a class="btn-dark large-bottom-dark btn-desk" href="<?php echo home_url(); ?>/recipes">Read more</a>
+            <h2 class="color-negro"><?= __("Recipes","kusi")?></h2>
+            <a class="btn-dark large-bottom-dark btn-desk" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
         </div>
         <?php
 
@@ -142,9 +153,6 @@ $slider_vertical = get_field('slider_vertical');
             return $idioma;
         }
         $idioma_usuario = obtenerIdioma();
-
-        echo $idioma_usuario;
-
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => 4,
@@ -180,14 +188,14 @@ $slider_vertical = get_field('slider_vertical');
                 </a>
             <?php endforeach; ?>
         </div>
-        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes">Read more</a>
+        <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
     </div>
 </section>
 <section class="supermarkets">
     <div class="container-lg">
         <div class="column-recipes">
-            <h2 class="color-negro p-titulo_producto">Find us in all supermarkets</h2>
-            <img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+            <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets","kusi")?></h2>
+            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
         </div>
         <?php
         $slider_markets = get_field("lista");
@@ -214,7 +222,7 @@ $slider_vertical = get_field('slider_vertical');
 <section class="recipes pdg-top-55">
     <div class="container-lg">
         <div class="column-recipes">
-            <h2 class="color-negro">Happy customers</h2>
+            <h2 class="color-negro"><?= __("Happy customers","kusi")?></h2>
             <div class="btn-desk">
                 <!-- <a class="btn-trans w-button btn-r">Leave a comment</a>-->
                 <a class="btn-dark w-button" style="display:flex; align-items:center; column-gap:10px;">
@@ -222,7 +230,7 @@ $slider_vertical = get_field('slider_vertical');
                         <path d="M17.979 2.00587C19.3079 2.00984 20.5813 2.53953 21.5211 3.47925C22.4608 4.41898 22.9905 5.69238 22.9945 7.02135V17.0512C22.9905 18.3802 22.4608 19.6536 21.5211 20.5933C20.5813 21.5331 19.3079 22.0627 17.979 22.0667H7.94908C6.62012 22.0627 5.34671 21.5331 4.40699 20.5933C3.46726 19.6536 2.93757 18.3802 2.9336 17.0512V7.02135C2.93757 5.69238 3.46726 4.41898 4.40699 3.47925C5.34671 2.53953 6.62012 2.00984 7.94908 2.00587H17.979ZM17.979 0H7.94908C4.08726 0 0.927734 3.15953 0.927734 7.02135V17.0512C0.927734 20.9131 4.08726 24.0726 7.94908 24.0726H17.979C21.8408 24.0726 25.0003 20.9131 25.0003 17.0512V7.02135C25.0003 3.15953 21.8408 0 17.979 0Z" fill="#FAF5E5" />
                         <path d="M19.4831 7.02079C19.1855 7.02079 18.8946 6.93255 18.6472 6.76723C18.3998 6.60191 18.2069 6.36694 18.093 6.09202C17.9792 5.8171 17.9494 5.51459 18.0074 5.22274C18.0655 4.93088 18.2088 4.6628 18.4192 4.45239C18.6296 4.24197 18.8977 4.09868 19.1895 4.04063C19.4814 3.98258 19.7839 4.01237 20.0588 4.12625C20.3337 4.24012 20.5687 4.43296 20.734 4.68038C20.8993 4.9278 20.9876 5.21869 20.9876 5.51626C20.988 5.71395 20.9494 5.90979 20.8739 6.09252C20.7985 6.27525 20.6877 6.44128 20.5479 6.58107C20.4081 6.72087 20.242 6.83167 20.0593 6.90713C19.8766 6.98259 19.6808 7.02122 19.4831 7.02079Z" fill="#FAF5E5" />
                         <path d="M12.9635 8.02442C13.757 8.02442 14.5327 8.25974 15.1926 8.70062C15.8524 9.14149 16.3666 9.76812 16.6703 10.5013C16.974 11.2344 17.0535 12.0412 16.8986 12.8195C16.7438 13.5978 16.3617 14.3127 15.8006 14.8738C15.2394 15.4349 14.5245 15.8171 13.7462 15.9719C12.9679 16.1267 12.1612 16.0472 11.428 15.7436C10.6949 15.4399 10.0683 14.9256 9.62738 14.2658C9.1865 13.606 8.95118 12.8303 8.95118 12.0367C8.95232 10.9729 9.37541 9.95305 10.1276 9.20085C10.8798 8.44865 11.8997 8.02556 12.9635 8.02442ZM12.9635 6.01855C11.7732 6.01855 10.6096 6.37151 9.61996 7.03279C8.63028 7.69408 7.85892 8.63398 7.40342 9.73366C6.94792 10.8333 6.82874 12.0434 7.06095 13.2108C7.29316 14.3782 7.86634 15.4505 8.70799 16.2922C9.54964 17.1338 10.622 17.707 11.7894 17.9392C12.9568 18.1714 14.1668 18.0522 15.2665 17.5967C16.3662 17.1412 17.3061 16.3699 17.9674 15.3802C18.6286 14.3905 18.9816 13.227 18.9816 12.0367C18.9816 10.4406 18.3476 8.90985 17.2189 7.78123C16.0903 6.65261 14.5596 6.01855 12.9635 6.01855Z" fill="#FAF5E5" />
-                    </svg> Go to profile</a>
+                    </svg><?= __("Go to profile","kusi")?></a>
             </div>
         </div>
 
@@ -237,7 +245,7 @@ $slider_vertical = get_field('slider_vertical');
                     <path d="M17.979 2.00587C19.3079 2.00984 20.5813 2.53953 21.5211 3.47925C22.4608 4.41898 22.9905 5.69238 22.9945 7.02135V17.0512C22.9905 18.3802 22.4608 19.6536 21.5211 20.5933C20.5813 21.5331 19.3079 22.0627 17.979 22.0667H7.94908C6.62012 22.0627 5.34671 21.5331 4.40699 20.5933C3.46726 19.6536 2.93757 18.3802 2.9336 17.0512V7.02135C2.93757 5.69238 3.46726 4.41898 4.40699 3.47925C5.34671 2.53953 6.62012 2.00984 7.94908 2.00587H17.979ZM17.979 0H7.94908C4.08726 0 0.927734 3.15953 0.927734 7.02135V17.0512C0.927734 20.9131 4.08726 24.0726 7.94908 24.0726H17.979C21.8408 24.0726 25.0003 20.9131 25.0003 17.0512V7.02135C25.0003 3.15953 21.8408 0 17.979 0Z" fill="#FAF5E5" />
                     <path d="M19.4831 7.02079C19.1855 7.02079 18.8946 6.93255 18.6472 6.76723C18.3998 6.60191 18.2069 6.36694 18.093 6.09202C17.9792 5.8171 17.9494 5.51459 18.0074 5.22274C18.0655 4.93088 18.2088 4.6628 18.4192 4.45239C18.6296 4.24197 18.8977 4.09868 19.1895 4.04063C19.4814 3.98258 19.7839 4.01237 20.0588 4.12625C20.3337 4.24012 20.5687 4.43296 20.734 4.68038C20.8993 4.9278 20.9876 5.21869 20.9876 5.51626C20.988 5.71395 20.9494 5.90979 20.8739 6.09252C20.7985 6.27525 20.6877 6.44128 20.5479 6.58107C20.4081 6.72087 20.242 6.83167 20.0593 6.90713C19.8766 6.98259 19.6808 7.02122 19.4831 7.02079Z" fill="#FAF5E5" />
                     <path d="M12.9635 8.02442C13.757 8.02442 14.5327 8.25974 15.1926 8.70062C15.8524 9.14149 16.3666 9.76812 16.6703 10.5013C16.974 11.2344 17.0535 12.0412 16.8986 12.8195C16.7438 13.5978 16.3617 14.3127 15.8006 14.8738C15.2394 15.4349 14.5245 15.8171 13.7462 15.9719C12.9679 16.1267 12.1612 16.0472 11.428 15.7436C10.6949 15.4399 10.0683 14.9256 9.62738 14.2658C9.1865 13.606 8.95118 12.8303 8.95118 12.0367C8.95232 10.9729 9.37541 9.95305 10.1276 9.20085C10.8798 8.44865 11.8997 8.02556 12.9635 8.02442ZM12.9635 6.01855C11.7732 6.01855 10.6096 6.37151 9.61996 7.03279C8.63028 7.69408 7.85892 8.63398 7.40342 9.73366C6.94792 10.8333 6.82874 12.0434 7.06095 13.2108C7.29316 14.3782 7.86634 15.4505 8.70799 16.2922C9.54964 17.1338 10.622 17.707 11.7894 17.9392C12.9568 18.1714 14.1668 18.0522 15.2665 17.5967C16.3662 17.1412 17.3061 16.3699 17.9674 15.3802C18.6286 14.3905 18.9816 13.227 18.9816 12.0367C18.9816 10.4406 18.3476 8.90985 17.2189 7.78123C16.0903 6.65261 14.5596 6.01855 12.9635 6.01855Z" fill="#FAF5E5" />
-                </svg> Go to profile</a>
+                </svg><?= __("Go to profile","kusi")?></a>
         </div>
     </div>
 </section>

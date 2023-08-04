@@ -29,7 +29,9 @@
         font-size: calc(100vw*(13/var(--width_base)));
     }
     .body-redes{
-        display: none;
+        // display: none;
+        margin-top: calculate(20);
+        row-gap: calculate(20);;
     }
     .body-address{
         width: 100%;
@@ -60,4 +62,7 @@
     // .wpcf7-form-control .has-spinner .wpcf7-submit{
     //     padding: 8px 20px !important;
     // }
+    .sub-footer{
+            width: 100%;
+    }
 }

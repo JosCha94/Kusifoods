@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html <?php language_attributes(); ?>>
 
 <head>
   <?php
@@ -42,7 +42,9 @@ $link_whatsapp = get_field("link_whatsapp", 5);
         'menu' => 'Principal',
       ));
       ?>
-
+<div class="div-idiomas">
+  <p class="estilo-idiomas"><a href="">ES</a>/<a href="">EN</a></p>
+</div>
       <div class="d-flex" id="carPlusNum">
         <div class="carro-icon">
 
@@ -97,7 +99,7 @@ $link_whatsapp = get_field("link_whatsapp", 5);
       </div>
       <div class="copyright">
         <p>
-          Copyright © 2023 - Kusi Foods. All rights reserved.
+        <?= __("Copyright © 2023 - Kusi Foods. All rights reserved.","kusi")?>
         </p>
       </div>
     </div>
