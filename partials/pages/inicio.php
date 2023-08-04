@@ -159,6 +159,7 @@ $slider_vertical = get_field('slider_vertical');
             'post_status' => 'publish',
             'order' => 'desc',
             'suppress_filters' => false,
+            'lang' => $idioma_usuario,
         );
 
         $posts = get_posts($args_posts);
