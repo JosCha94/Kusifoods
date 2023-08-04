@@ -146,11 +146,22 @@ $slider_vertical = get_field('slider_vertical');
             <a class="btn-dark large-bottom-dark btn-desk" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
         </div>
         <?php
+
+
+        function obtenerIdioma(){
+            $idioma = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"],0,2);
+            
+            return $idioma;
+        }
+        $idioma_usuario = obtenerIdioma();
+        $current_language = apply_filters('wpml_current_language', NULL);
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => 4,
             'post_status' => 'publish',
             'order' => 'desc',
+            'suppress_filters' => false,
+            'lang' => $current_language,
         );
 
         $posts = get_posts($args_posts);
