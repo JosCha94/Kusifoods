@@ -50,7 +50,7 @@
   .div_menu_inside {
     height: 100%;
 
-    .menu-principal-container {
+    .header-menu-list-container {
       height: 100%;
       display: none;
 
@@ -129,7 +129,8 @@
 
 #carPlusNum {
   margin-left: 20px;
-  height: calc(100vw * (28 / var(--width_base)));;
+  height: calc(100vw * (28 / var(--width_base)));
+  ;
 }
 
 
@@ -152,38 +153,39 @@
   display: flex;
 }
 
-.text-sps{
+.text-sps {
   font-size: calc(100vw * (14 / var(--width_base))) !important;
-    line-height: calc(100vw * (20 / var(--width_base)));
+  line-height: calc(100vw * (20 / var(--width_base)));
 }
 
-.estilo-idiomas{
+.estilo-idiomas {
   display: block;
+  color: var(--color-beige);
+  text-align: center;
+  text-decoration: none;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(100vw * 15 / var(--width_base));
+  line-height: calc(100vw * 16 / var(--width_base));
+
+  a {
     color: var(--color-beige);
-    text-align: center;
-    text-decoration: none;
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 400;
-    font-size: calc(100vw * 15 / var(--width_base));
-    line-height: calc(100vw * 16 / var(--width_base));
-    a{
-      color: var(--color-beige);
-    }
-    a:hover{
-      text-decoration: underline var(--color-beige) !important;
-    }
+  }
+
+  a:hover {
+    text-decoration: underline var(--color-beige) !important;
+  }
 }
 
-.div-idiomas{
+.div-idiomas {
   height: 100%;
-    width: calc(100vw * 112 / var(--width_base));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  width: calc(100vw * 112 / var(--width_base));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.div-idiomas{
+.div-idiomas {
   visibility: hidden !important;
 }
-
