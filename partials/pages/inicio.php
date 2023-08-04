@@ -150,16 +150,18 @@ $slider_vertical = get_field('slider_vertical');
 
         function obtenerIdioma(){
             $idioma = substr($_SERVER["HTTP_ACCEPT_LANGUAGE"],0,2);
+            
             return $idioma;
         }
         $idioma_usuario = obtenerIdioma();
+        $current_language = apply_filters('wpml_current_language', NULL);
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => 4,
             'post_status' => 'publish',
             'order' => 'desc',
             'suppress_filters' => false,
-            'lang' => $idioma_usuario,
+            'lang' => $current_language,
         );
 
         $posts = get_posts($args_posts);
