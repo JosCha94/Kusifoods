@@ -1,4 +1,15 @@
 <?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
+
+<?php
 
 /**
  * The template for displaying product content in the single-product.php template
@@ -404,7 +415,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 
 			<div class="divider"></div>
 			<span id="reply-title" class="comment-reply-title p-titulo_box"><?= __("Write a review", "kusi") ?></span>
-			<form action="<?php echo home_url(); ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
+			<form action="<?= $ruta ?>/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate="">
 				<div id="respond" class="comment-respond warp_modal">
 					<div class="form_modal_div">
 						<?php
@@ -553,7 +564,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-			<img class="tribal-recipes" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+			<img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
 		</div>
 		<?php
 		$slider_markets = get_field("lista", 5);
@@ -576,7 +587,7 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 	</div>
 </section>
 <!-- <section class="banner-logo">
-	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/LOGO-KUSIFOODS.png" alt="">
+	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/LOGO-KUSIFOODS.png" alt="">
 </section> -->
 <?php
 $titulo_happy = get_field("titulo_happy");

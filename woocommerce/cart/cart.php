@@ -1,4 +1,14 @@
 <?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
+<?php
 
 /**
  * Cart Page
@@ -392,7 +402,7 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
+				<a href="<?= $ruta ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
 				<a href="#" onclick="return false" class="btn-dark btn-chk-cart"><?= __("Checkout","kusi")?></a>
 			</div>
 		</div>
