@@ -84,8 +84,6 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php endif; ?>
 	<div class="div-btn-home"> 
-		<a href="<?php echo home_url(); ?>" class="btn-trans">
-		Return to home
-	</a>
+		<a href="<?= home_url(); ?>" class="btn-trans"><?= __("Return to home", "kusi") ?></a>
 </div>
 </div>
