@@ -37,7 +37,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 			<div class="divider-checkout"></div>
 			<div class="div-contact mb-60 ">
 				<p class="p-titulo_box color-beige"><?= __("Contact Information","kusi")?></p>
-				<input type="text" id="ipt-mailphone" class="p-parraf" placeholder="Email or mobile phone number">
+				<input type="text" id="ipt-mailphone" class="p-parraf" placeholder="<?= __("Email or mobile phone number","kusi")?>">
 				<div class="div-checkbox">
 					<input type="checkbox" checked> <span class="p-parraf color-beige"><?= __("Email me with news and offers","kusi")?></span>
 				</div>

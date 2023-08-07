@@ -116,7 +116,7 @@ $slider_vertical = get_field('slider_vertical');
                 <h2 class="color-beige w-846 mrg-b-40 mov-w-100 mov-mrg-b-57"><?= $titulo_story; ?></h2>
             <?php endif; ?>
             <?php if ($descripcion_story) : ?>
-                <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87"><?= $descripcion_story; ?></p>
+                <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87 justificar"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
                 <a class="btn-beige btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
@@ -186,7 +186,11 @@ $slider_vertical = get_field('slider_vertical');
         <a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?= $ruta ?>/recipes"><?= __("Read more", "kusi") ?></a>
     </div>
 </section>
-<section class="supermarkets">
+<?php
+        $ocultar = get_field("ocultar");
+        echo $ocultar
+        ?>
+<section class="supermarkets" style="display: <?php echo ($ocultar == 1) ? 'none' : 'block'; ?>">">
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
@@ -213,11 +217,6 @@ $slider_vertical = get_field('slider_vertical');
             <?php endforeach; ?>
         </div>        
     </div>
-</section>
-<section class="section-btn-supermarkets">
-<div class="container-lg div-btn-supermarkets">
-  <a class="btn-dark w-button btn-supermarkets">Close Supermarkets </a>  
-</div>
 </section>
 <section class="recipes pdg-top-55">
     <div class="container-lg">

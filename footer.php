@@ -9,6 +9,7 @@ $link_red_2 = get_field("link_red_2", 5);
 $red_3 = get_field("red_3", 5);
 $link_red_3 = get_field("link_red_3", 5);
 $link_direccion = get_field("link_direccion", 5);
+$title_suscribite = get_field("title_suscribite", 5);
 $text_suscribite = get_field("text_suscribite", 5);
 $direccion = get_field("direccion", 5);
 $email = get_field("email", 5);
@@ -31,7 +32,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
             <a href="<?= home_url(); ?>" title="Logo KusiFoods">
             <img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-13.png" alt="Logo Kussi Food"></a>
             <div class="sub-footer">
-                <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20">STAY UPDATED</p>
+                <p class="p-titulo_producto p-titulo_producto-2 color-beige mrg-b-18 mov-mrg-b-20"><?= $title_suscribite; ?></p>
                 <p class="p-parraf color-beige"><?= $text_suscribite; ?></p>
                 <?php echo do_shortcode('[contact-form-7 id="7" title="Contacto"]'); ?>
             </div>
