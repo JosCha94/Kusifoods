@@ -27,7 +27,7 @@ $descripcion_story = get_field("descripcion_story");
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
     <?php if ($descripcion_story) : ?>
-        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19"><?= $descripcion_story; ?></p>
+        <p class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19 justificar"><?= $descripcion_story; ?></p>
     <?php endif; ?>
     <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?= get_public_asset('/img/story/deco-bottom.png') ?>" alt="Decoration">
 </section>
@@ -54,7 +54,7 @@ $url_red_2 = get_field("network_url_2");
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500 justificar"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
                 <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
@@ -66,13 +66,13 @@ $url_red_2 = get_field("network_url_2");
             <?php endif; ?>
             <div class="columns-text">
                 <?php if ($parrafo) : ?>
-                    <p class="color-negro"><?= $parrafo; ?></p>
+                    <p class="color-negro justificar"><?= $parrafo; ?></p>
                 <?php endif; ?>
                 <?php if ($imagen_2) : ?>
                     <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
-                    <p class="color-negro"><?= $parrafo_2; ?></p>
+                    <p class="color-negro justificar"><?= $parrafo_2; ?></p>
                 <?php endif; ?>
             </div>
             <div class="columns-text-2">
@@ -94,7 +94,7 @@ $titulo_banner_parte_2 = get_field("titulo_banner_parte_2");
 <section class="secondary-banner" style="background-image: url(<?= $imagen_de_fondo_2['url']; ?>);">
     <div class="content-text-exp">
         <?php if ($titulo_banner_parte_1) : ?>
-            <p class="text-one-exp p-titulo_producto_2 color-beige text-right mov-text-center mov-p-titulo_producto-3"><?= $titulo_banner_parte_1; ?></p>
+            <p class="text-one-exp p-titulo_producto_2 color-beige text-right mov-text-center mov-p-titulo_producto-3 "><?= $titulo_banner_parte_1; ?></p>
         <?php endif; ?>
         <img class="img-exp" src="<?= get_public_asset('/img/story/circle.svg') ?>" alt="Imagen cetrada">
 
@@ -126,7 +126,7 @@ $url_red_4 = get_field("network_url_4");
                 <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_1['url']; ?>)"></div>
             <?php endif; ?>
             <?php if ($texto_chef) : ?>
-                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500"><?= $texto_chef; ?></P>
+                <P class="color-negro ptext-simple mrg-b-77 mov-mrg-b-60 mov-fw-500 justificar"><?= $texto_chef; ?></P>
             <?php endif; ?>
             <?php if ($imagen_2) : ?>
                 <div class="img-part-one mov-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
@@ -138,13 +138,13 @@ $url_red_4 = get_field("network_url_4");
             <?php endif; ?>
             <div class="columns-text">
                 <?php if ($parrafo) : ?>
-                    <p class="color-negro"><?= $parrafo; ?></p>
+                    <p class="color-negro justificar"><?= $parrafo; ?></p>
                 <?php endif; ?>
                 <?php if ($imagen_2) : ?>
                     <div class="img-part-one desk-hidden" style="background-image: url(<?= $imagen_2['url']; ?>)"></div>
                 <?php endif; ?>
                 <?php if ($parrafo_2) : ?>
-                    <p class="color-negro"><?= $parrafo_2; ?></p>
+                    <p class="color-negro justificar"><?= $parrafo_2; ?></p>
                 <?php endif; ?>
             </div>
             <div class="columns-text-2">

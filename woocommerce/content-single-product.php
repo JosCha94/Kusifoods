@@ -543,10 +543,10 @@ $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
 			</div>
 		</div>
 	</div>
-	<div class="div-after_BP">
+	<!-- <div class="div-after_BP">
 		<span class="p-parraf">#KUSIFOODS</span>
 		<span class="p-parraf">@kusifoods</span>
-	</div>
+	</div> -->
 </section>
 
 <section class="supermarkets supermarkets_pdt_detail">
