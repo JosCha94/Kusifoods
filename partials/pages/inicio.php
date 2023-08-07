@@ -187,9 +187,8 @@ $slider_vertical = get_field('slider_vertical');
     </div>
 </section>
 <?php
-        $ocultar = get_field("ocultar");
-        echo $ocultar
-        ?>
+$ocultar = get_field("ocultar");
+?>
 <section class="supermarkets" style="display: <?php echo ($ocultar == 1) ? 'none' : 'block'; ?>">">
     <div class="container-lg">
         <div class="column-recipes">
@@ -215,7 +214,7 @@ $slider_vertical = get_field('slider_vertical');
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>
-        </div>        
+        </div>
     </div>
 </section>
 <section class="recipes pdg-top-55">
