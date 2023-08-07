@@ -17,7 +17,16 @@ $mensaje = get_field("mensaje");
 $descripcion = get_field("descripcion");
 ?>
 
-
+<?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
 
 <section class="intro-recipes">
 	<div class="container-lg d-flex d-space-b mov-flex-wrap">
@@ -34,7 +43,7 @@ $descripcion = get_field("descripcion");
 	</div>
 </section>
 <section class="message-text">
-	<img src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
+	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
 	<div class="container-lg">
 		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
@@ -189,7 +198,7 @@ if ($featured_posts) :
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro"><?= __("More recipes","kusi")?></h2>
-			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
+			<a class="btn-dark large-bottom-dark btn-desk mov-hidden" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
 		</div>
 		<?php
 		$id = get_the_ID();
@@ -228,7 +237,7 @@ if ($featured_posts) :
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?php echo home_url(); ?>/recipes"><?= __("Read more","kusi")?></a>
+		<a class="btn-dark pdt-btn desk-hidden mov-d-flex" href="<?= $ruta ?>/recipes"><?= __("Read more","kusi")?></a>
 	</div>
 </section>
 
