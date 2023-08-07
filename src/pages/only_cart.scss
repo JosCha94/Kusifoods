@@ -202,3 +202,9 @@ max-height: calculate(150) !important;
 .vi-wcaio-sidebar-cart-pd-name:hover{
   color: #ff9065 !important;
 }
+
+.vi-wcaio-sidebar-cart-footer-pd-control a{
+  border-radius: 50% !important;
+  height: calc(100vw * 60 / var(--width_base)) !important;
+  width: calc(100vw * 60 / var(--width_base)) !important;
+}
