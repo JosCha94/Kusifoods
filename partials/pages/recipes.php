@@ -108,10 +108,6 @@ $listado_de_tips = get_field("listado_de_tips");
     </div>
     <div class="container-lg">
         <?php
-<<<<<<< HEAD
-        $current_language = apply_filters('wpml_current_language', NULL);
-=======
->>>>>>> 9499f5908a5d3fe6862d331c3dd66ed37d950955
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => -1,
