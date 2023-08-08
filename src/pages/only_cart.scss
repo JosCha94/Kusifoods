@@ -101,6 +101,11 @@
   font-weight: 500;
   font-size: calc(100vw * (25 / var(--width_base)));
   line-height: calc(100vw * (30 / var(--width_base)));
+  color: var(--color-negro) !important;
+}
+
+.vi-wcaio-sidebar-cart-pd-name-wrap a:hover{
+  color: #ff9065 !important;
 }
 
 .vi-wcaio-sidebar-cart-pd-info-wrap {
@@ -190,15 +195,6 @@
 
 .vi-wcaio-sidebar-cart-close-wrap {
   top: calculate(45) !important;
-}
-
-.vi-wcaio-sidebar-cart-pd-name {
-  color: var(--color-negro) !important;
-
-}
-
-.vi-wcaio-sidebar-cart-pd-name:hover {
-  color: #ff9065 !important;
 }
 
 .vi-wcaio-sidebar-cart-footer-pd-control {
