@@ -198,10 +198,10 @@
 }
 
 .vi-wcaio-sidebar-cart-footer-pd-control {
-  width: 80px;
+  width: calculate(120);
   a {
-    border-radius: 50% !important;
-    height: calc(100vw * 50 / var(--width_base)) !important;
-    width: calc(100vw * 50 / var(--width_base)) !important;
+    border-radius: 10% !important;
+    // height: calc(100vw * 50 / var(--width_base)) !important;
+    // width: calc(100vw * 50 / var(--width_base)) !important;
   }
 }
