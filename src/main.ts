@@ -252,7 +252,7 @@ jQuery(".carro-icon").on("click", function () {
 jQuery(document).ready(function () {
   jQuery(
     ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
-  ).attr("href", window.location.pathname + "/products/");
+  ).attr("href", window.location.href + "/products/");
 });
 
 
