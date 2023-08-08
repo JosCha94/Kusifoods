@@ -92,7 +92,7 @@ defined('ABSPATH') || exit;
 	echo '<div class="row addressphone">';
 	echo '<div class="column">';
 	$field = $fields['billing_address_2'];
-	$field['placeholder'] = $field['label'];
+	// $field['placeholder'] = $field['label'];
 	$field['placeholder'] = __("Appartment, suite, unit, etc. (optional)", "kusi");
 	$field['label'] = false;
 	woocommerce_form_field('billing_address_2', $fields, $checkout->get_value('billing_address_2'));
