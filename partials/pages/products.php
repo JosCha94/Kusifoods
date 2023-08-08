@@ -116,6 +116,8 @@ $texto_movil = get_field("texto_movil");
             'posts_per_page' => 4,
             'post_status' => 'publish',
             'order' => 'desc',
+            'suppress_filters' => 0,
+            'lang' => apply_filters('wpml_current_language', NULL)
         );
 
         $posts = get_posts($args_posts);
