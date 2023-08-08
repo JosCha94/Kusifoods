@@ -59,29 +59,31 @@ $texto_color_5 = get_field("texto_color_5");
                 'product_cat' =>  $category,
                 'posts_per_page' => -1,
             );
-            $loop = new WP_Query($args);
-            if ($loop->have_posts()) {
-                while ($loop->have_posts()) : $loop->the_post();
+            $loop = get_posts($args);
+           // var_dump($loop);
+            //  if ($loop->have_posts()) {
+            //    while ($loop->have_posts()) : $loop->the_post();
+            foreach ($loop as $myloop): setup_postdata( $myloop );
                     global $product;
             ?>
                     <div class="card-list-cat">
-                        <a class="img-container" href="<?php echo get_permalink($loop->post->ID) ?>">
+                        <a class="img-container" href="<?php echo get_permalink($myloop->ID) ?>">
                             <?= get_image(
-                                get_post_thumbnail_id($product->ID),
+                                get_post_thumbnail_id($product->id),
                                 'single-post-thumbnail',
                                 [
                                     'class' => 'img-more-products product-image mrg-b-39 pdt',
-                                    'data-id' => $loop->post->ID
+                                    'data-id' => $myloop->ID
                                 ]
                             ) ?>
                         </a>
-                        <a href="<?php echo get_permalink($loop->post->ID) ?>">
+                        <a href="<?php echo get_permalink($myloop->ID) ?>">
                             <p class="color-negro p-parraf_pdts mrg-b-44 pdt"><?php echo get_the_title() ?> - <?php echo $product->get_price_html(); ?></p>
                         </a>
                         <div class="col-links-prod d-flex">
-                            <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($loop->post->ID) ?>" tabindex="0"><?= __("See detail", "kusi") ?></a>
+                            <a class="btn-trans w-button btn-r" href="<?php echo get_permalink($myloop->ID) ?>" tabindex="0"><?= __("See detail", "kusi") ?></a>
                             <?php if ($product->get_stock_status() != 'outofstock') {
-                                woocommerce_template_loop_add_to_cart($loop->post, $product);
+                                woocommerce_template_loop_add_to_cart($myloop->post, $product);
                             } else {
                             ?>
                                 <a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0"><?= __("Out of Stock", "kusi") ?></a>
@@ -90,11 +92,11 @@ $texto_color_5 = get_field("texto_color_5");
                         </div>
                     </div>
             <?php
-                endwhile;
-            } else {
-                echo __('No products found');
-            }
-            wp_reset_postdata();
+           endforeach; wp_reset_postdata();
+         //   } else {
+         //       echo __('No products found');
+         //   }
+         //   wp_reset_postdata();
             ?>
         </div>
         <?php if ($cuenta != $total) { ?>
