@@ -38,7 +38,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 		</div>
 		<div class="box-text-851 mov-w-100">
 			<h1 class="title-extra"><?php the_title(); ?></h1>
-			<p class="w-561 ptext-simple-2 color-negro mov-w-100"><?= $descripcion; ?></p>
+			<p class="w-561 ptext-simple-2 color-negro mov-w-100 justificar"><?= $descripcion; ?></p>
 		</div>
 	</div>
 </section>
@@ -163,7 +163,7 @@ if ($featured_posts) :
 						</div>
 					</div>
 					<p class="p-titulo_box mrg-b-21"><?php echo get_the_title($product->id) ?> </p>
-					<p class="p-parraf mrg-b-37"><?php echo $product->description ?></p>
+					<p class="p-parraf mrg-b-37 justificar"><?php echo $product->description ?></p>
 					<p class="p-titulo_box mov-hidden"><?php echo $product->get_price_html(); ?></p>
 					<div class="d-flex mrg-b-35 mov-hidden">
 						<a class="btn-trans w-button btn-r" href="<?php the_permalink($product->id); ?>"><?= __("See detail","kusi")?></a>

@@ -10,7 +10,7 @@ $imagen = get_field("imagen");
                 <h1 class="title-extra"><?= $titulo; ?></h1>
             <?php endif; ?>
             <?php if ($descripcion) : ?>
-                <p class="ptext-simple-2 color-negro w-415 mov-w-100"><?= $descripcion; ?></p>
+                <p class="ptext-simple-2 color-negro w-415 mov-w-100 justificar"><?= $descripcion; ?></p>
             <?php endif; ?>
         </div>
         <?php if ($imagen) : ?>
@@ -53,7 +53,7 @@ $listado_de_tips = get_field("listado_de_tips");
 
                         <p class="p-titulo_box color-negro"><?= $titulo; ?></p>
                     </div>
-                    <p class="p-parraf color-negro"><?= $descripcion; ?></p>
+                    <p class="p-parraf color-negro justificar"><?= $descripcion; ?></p>
                 </div>
             <?php endforeach; ?>
         </div>
