@@ -193,7 +193,9 @@
 .row-more-products .slick-next:before {
   display: none;
 }
-
+.row-more-products .add_to_cart_button{
+  margin-right: calc(100vw * 10.38 / var(--width_base));
+}
 .enjoy-meals {
   padding-top: calc(100vw * (69 / var(--width_base)));
   padding-bottom: calc(100vw * (149 / var(--width_base)));
