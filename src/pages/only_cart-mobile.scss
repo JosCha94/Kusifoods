@@ -73,4 +73,17 @@
         row-gap: calculate(10);
         padding-bottom: calculate(10);
     }
+
+    .vi-wcaio-sidebar-cart-footer-pd-control {
+        width: auto;
+        a {
+          border-radius: 50% !important;
+          height: calc(100vw * 30 / var(--width_base)) !important;
+          width: calc(100vw * 30 / var(--width_base)) !important;
+        }
+      }
+
+    //   .vi-wcaio-sidebar-cart-wrap .button{
+    //     width: calc(100vw * 30 / var(--width_base)) !important;
+    //   }
 }

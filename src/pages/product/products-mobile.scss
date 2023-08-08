@@ -77,4 +77,8 @@
     font-size: calc(100vw * 35 / var(--width_base));
     line-height: calc(100vw * 55 / var(--width_base));
   }
+
+  .part-desc .title-pdct{
+    height: auto;
+  }
 }
