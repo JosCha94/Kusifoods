@@ -10,7 +10,7 @@ $imagen = get_field("imagen");
                 <h1 class="title-extra"><?= $titulo; ?></h1>
             <?php endif; ?>
             <?php if ($descripcion) : ?>
-                <p class="ptext-simple-2 color-negro w-415 mov-w-100 justificar"><?= $descripcion; ?></p>
+                <p class="ptext-simple-2 color-negro w-715 mov-w-100 justificar"><?= $descripcion; ?></p>
             <?php endif; ?>
         </div>
         <?php if ($imagen) : ?>
