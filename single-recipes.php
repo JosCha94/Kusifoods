@@ -208,6 +208,8 @@ if ($featured_posts) :
 			'post_status' => 'publish',
 			'post__not_in' => array($id),
 			'order' => 'desc',
+			'suppress_filters' => 0,
+            'lang' => apply_filters('wpml_current_language', NULL)
 		);
 
 		$posts = get_posts($args_posts);
