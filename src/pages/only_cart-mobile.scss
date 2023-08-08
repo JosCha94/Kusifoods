@@ -78,8 +78,12 @@
         width: auto;
         a {
           border-radius: 50% !important;
-          height: calc(100vw * 20 / var(--width_base)) !important;
-          width: calc(100vw * 20 / var(--width_base)) !important;
+          height: calc(100vw * 30 / var(--width_base)) !important;
+          width: calc(100vw * 30 / var(--width_base)) !important;
         }
       }
+
+    //   .vi-wcaio-sidebar-cart-wrap .button{
+    //     width: calc(100vw * 30 / var(--width_base)) !important;
+    //   }
 }

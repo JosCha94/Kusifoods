@@ -145,7 +145,7 @@ if (post_password_required()) {
 
 
 					echo '<h1 class=" p-titulo_producto color-beige-web product_title entry-title mrg-b-29">' . $product_name . '</h1>';
-					echo '<div class="woocommerce-product-details__short-description">
+					echo '<div class="woocommerce-product-details__short-description justificar">
 					<p>' . $product_desrip . '</p></div>';
 
 					echo '<p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">$</span>' . $product_price . '</bdi></span></p>';
