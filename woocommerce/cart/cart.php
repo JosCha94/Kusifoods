@@ -1,4 +1,14 @@
 <?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
+<?php
 
 /**
  * Cart Page
@@ -169,7 +179,7 @@ do_action('woocommerce_before_cart'); ?>
 <div class="div_inside-modalCar">
 
 	<div id="your_cart">
-		<h2>Your Cart</h2>
+		<h2><?= __("Your Cart", "kusi") ?></h2>
 		<a class="btn-yellow" href="#" target="_blank">
 		<?= __("FREE SHIPPING on orders over $50!","kusi")?>			
 			&nbsp;
@@ -311,7 +321,7 @@ do_action('woocommerce_before_cart'); ?>
 			?>
 			<div class="div_kep-chk">
 
-				<button type="submit" class="btn-dark w-button btn_update-cart" name="update_cart" value="Update Cart" aria-disabled="false">Update Cart</button>
+				<button type="submit" class="btn-dark w-button btn_update-cart w-extra" name="update_cart" value="Update Cart" aria-disabled="false"><?= __("Update Cart","kusi")?></button>
 				<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
 				<input type="hidden" name="_wp_http_referer" value="">
 			</div>
@@ -374,7 +384,7 @@ do_action('woocommerce_before_cart'); ?>
 					// echo '<p class="p-parraf">' . $descrip . '</p>';
 					echo '<p class="p-titulo_box">' . wc_price($price) . '</p>';
 					if ($status != 'outofstock'){
-					echo '<a href="?add-to-cart=' . $product->id . '" data-quantity="1" class="btn-dark w-button wp-element-button product_type_simple add_to_cart_button" data-product_id="' . $product->id . '" data-product_sku="" aria-label="Add “' . $product->name . '” to cart" rel="nofollow">Add to cart</a>';
+					echo '<a href="?add-to-cart=' . $product->id . '" data-quantity="1" class="btn-dark w-button wp-element-button product_type_simple add_to_cart_button" data-product_id="' . $product->id . '" data-product_sku="" aria-label="Add “' . $product->name . '” to cart" rel="nofollow">'. __("Add to cart","kusi") .'</a>';
 				} else {
 					echo '<a class="btn-negro w-button btn-r" href="#" onclick="return false;" tabindex="0">'. __("Out of Stock","kusi") .'</a>';
 				}
@@ -392,7 +402,7 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="<?php echo home_url(); ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
+				<a href="<?= $ruta ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying","kusi")?></a>
 				<a href="#" onclick="return false" class="btn-dark btn-chk-cart"><?= __("Checkout","kusi")?></a>
 			</div>
 		</div>

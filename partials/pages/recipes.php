@@ -24,7 +24,7 @@ $listado_de_tips = get_field("listado_de_tips");
 ?>
 <section class="chef-tips bg-beige">
     <div class="container-lg">
-        <p class="color-negro p-titulo_box"><?= __("Chef's tips","kusi")?>:</p>
+        <p class="color-negro p-titulo_box"><?= __("Chef's tips", "kusi") ?>:</p>
     </div>
     <div class="container-lg">
         <div class="row-caract mrg-top-55">
@@ -62,13 +62,15 @@ $listado_de_tips = get_field("listado_de_tips");
 <section class="finder-recipes bg-beige">
     <div class="container-lg d-flex-space-b mov-flex-wrap">
         <select class="input-b changeRecipe" type="text">
-            <option selected="selected" value="all"><?= __("All recipes","kusi")?></option>
+            <option selected="selected" value="all"><?= __("All recipes", "kusi") ?></option>
             <?php
             $args_posts = array(
                 'post_type' => 'recipes',
                 'posts_per_page' => -1,
                 'post_status' => 'publish',
                 'order' => 'desc',
+                'suppress_filters' => 0,
+                'lang' => apply_filters('wpml_current_language', NULL)
             );
             $posts_recetas = get_posts($args_posts);
             ?>
@@ -82,7 +84,7 @@ $listado_de_tips = get_field("listado_de_tips");
             <?php endforeach; ?>
         </select>
         <select class="input-b changeProduct" type="text">
-            <option selected="selected" value="all"><?= __("All products","kusi")?></option>
+            <option selected="selected" value="all"><?= __("All products", "kusi") ?></option>
             <?php
 
             $args_posts = array(
@@ -106,14 +108,17 @@ $listado_de_tips = get_field("listado_de_tips");
     </div>
     <div class="container-lg">
         <?php
+<<<<<<< HEAD
         $current_language = apply_filters('wpml_current_language', NULL);
+=======
+>>>>>>> 9499f5908a5d3fe6862d331c3dd66ed37d950955
         $args_posts = array(
             'post_type' => 'recipes',
             'posts_per_page' => -1,
             'post_status' => 'publish',
             'order' => 'desc',
-            'suppress_filters' => false,
-            'lang' =>  $current_language,
+            'suppress_filters' => 0,
+            'lang' => apply_filters('wpml_current_language', NULL)
         );
 
         $posts = get_posts($args_posts);
