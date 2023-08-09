@@ -13,6 +13,19 @@ jQuery(document).ready(function ($) {
     if (espanol == 1) {
         $('.vi-wcaio-sidebar-cart-header-title-wrap').text('Tu carrito');
         $('.vi-wcaio-sidebar-cart-bt-nav-checkout').text('Comprar');
-        $('.vi-wcaio-sidebar-cart-footer-pd-plus-title').text('PRODUCTOS MÁS VENDIDOS')
+        $('.vi-wcaio-sidebar-cart-footer-pd-plus-title').text('PRODUCTOS MÁS VENDIDOS');
+
+    // Change inpts placeholder
+    var input = $("#billing_address_1");
+    var Placeholder = "Dirección";
+    input.attr("placeholder", Placeholder);
+
+    var input = $("#billing_city");
+    var Placeholder = "Ciudad";
+    input.attr("placeholder", Placeholder);
+
+    var input = $("#billing_postcode");
+    var Placeholder = "Código postal";
+    input.attr("placeholder", Placeholder);    
     }
 });
