@@ -1,7 +1,6 @@
 import $ from "jquery"
 jQuery(document).ready(function ($) {
-    // var ruta_actual = window.location.href;
-    var ruta_actual = 'https://apros-qa.net.pe/kusi-foods/es/';
+    var ruta_actual = window.location.href;
     var patron = "es/";
 
     if (ruta_actual.endsWith(patron)) {
