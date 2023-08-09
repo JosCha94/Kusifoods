@@ -6,7 +6,7 @@ export function initHomeSlider() {
 	if (!banner) return;
 	const slides = banner.querySelectorAll(".splide__slide");
     const cantSlides = slides.length;
-	console.log(cantSlides);
+	// console.log(cantSlides);
 	const splide = new Splide(banner, {
 		type: "loop",
 		speed: 2000,
