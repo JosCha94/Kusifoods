@@ -13,18 +13,21 @@
 </head>
 
 <?php
-$link_instagram = get_field("link_instagram", 5);
-$link_facebook = get_field("link_facebook", 5);
-$link_whatsapp = get_field("link_whatsapp", 5);
+$red_1 = get_field("red_1", 5);
+$link_red_1 = get_field("link_red_1", 5);
+$red_2 = get_field("red_2", 5);
+$link_red_2 = get_field("link_red_2", 5);
+$red_3 = get_field("red_3", 5);
+$link_red_3 = get_field("link_red_3", 5);
 ?>
 <?php
 $ruta_actual = home_url();
 $patron = "es/";
 if (substr($ruta_actual, -strlen($patron)) === $patron) {
-    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
-    $ruta = $nuevaRuta;
+  $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+  $ruta = $nuevaRuta;
 } else {
-    $ruta = $ruta_actual;
+  $ruta = $ruta_actual;
 }
 ?>
 
@@ -105,9 +108,15 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
     </nav>
     <div class="">
       <div class="redes">
-        <a href="<?= $link_instagram; ?>" target="_blank">Instagram</a>
-        <a href="<?= $link_facebook; ?>" target="_blank">Facebook</a>
-        <a href="<?= $link_whatsapp; ?>" target="_blank">Whatsapp</a>
+        <?php if ($link_red_1) : ?>
+          <a href="<?= $link_red_1; ?>" target="_blank"><?= $red_1; ?></a>
+        <?php endif; ?>
+        <?php if ($link_red_2) : ?>
+          <a href="<?= $link_red_2; ?>" target="_blank"><?= $red_2; ?></a>
+        <?php endif; ?>
+        <?php if ($link_red_3) : ?>
+          <a href="<?= $link_red_3; ?>" target="_blank"><?= $red_3; ?></a>
+        <?php endif; ?>
       </div>
       <div class="copyright">
         <p>
