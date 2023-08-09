@@ -48,6 +48,8 @@ $texto_color_5 = get_field("texto_color_5");
                 'post_type' => 'product',
                 'product_cat' =>  $category,
                 'posts_per_page' => -1,
+                'suppress_filters' => 0,
+                'lang' => apply_filters('wpml_current_language', NULL)
             );
             $loop = new WP_Query($args);
             if ($loop->have_posts()) {
