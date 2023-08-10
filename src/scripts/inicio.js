@@ -14,6 +14,8 @@ jQuery(document).ready(function ($) {
         $('.vi-wcaio-sidebar-cart-header-title-wrap').text('Tu carrito');
         $('.vi-wcaio-sidebar-cart-bt-nav-checkout').text('Comprar');
         $('.vi-wcaio-sidebar-cart-footer-pd-plus-title').text('PRODUCTOS RECOMENDADOS PARA TI');
+        $('.woocommerce-order-overview__payment-method').html('Método de pago:<br><strong>Tarjetas de crédito/débito</strong>');
+        $(".woocommerce-table--order-details tfoot tr:eq(1) td").text('Tarjetas de crédito/débito');
 
         // Change inpts placeholder
         var input = $("#billing_address_1");
