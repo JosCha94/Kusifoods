@@ -197,7 +197,7 @@ $Boton_recipes = get_field("boton_recipes");
 <?php
 $ocultar = get_field("ocultar");
 ?>
-<section class="supermarkets" style="display: <?php echo ($ocultar == 1) ? 'none' : 'block'; ?>">">
+<section class="supermarkets" style="display: <?php echo ($ocultar == 1) ? 'none' : 'block'; ?>">
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
