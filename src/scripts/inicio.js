@@ -13,7 +13,7 @@ jQuery(document).ready(function ($) {
     if (espanol == 1) {
         $('.vi-wcaio-sidebar-cart-header-title-wrap').text('Tu carrito');
         $('.vi-wcaio-sidebar-cart-bt-nav-checkout').text('Comprar');
-        $('.vi-wcaio-sidebar-cart-footer-pd-plus-title').text('PRODUCTOS MÁS VENDIDOS');
+        $('.vi-wcaio-sidebar-cart-footer-pd-plus-title').text('PRODUCTOS RECOMENDADOS PARA TI');
 
         // Change inpts placeholder
         var input = $("#billing_address_1");
