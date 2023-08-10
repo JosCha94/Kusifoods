@@ -92,6 +92,8 @@ $listado_de_tips = get_field("listado_de_tips");
                 'posts_per_page' => -1,
                 'post_status' => 'publish',
                 'order' => 'desc',
+                'suppress_filters' => 0,
+                'lang' => apply_filters('wpml_current_language', NULL)
             );
             $posts_productos = get_posts($args_posts);
             ?>
