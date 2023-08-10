@@ -338,19 +338,20 @@ do_action('woocommerce_before_cart'); ?>
 				<p><?php wc_cart_totals_subtotal_html(); ?></p>
 			</div>
 			<div>
-				<p>Inpuesto</p>
+				<p><?= __("Tax", "kusi") ?></p>
 				<p>
 					<?php
 					// Obtener impuestos del carrito
 					$taxes = $woocommerce->cart->get_taxes();
 
-					// Mostrar el inpuesto
+					// Mostrar el impuesto
 					if (empty($taxes)) {
 						echo '$ 0.00';
 					} else {
 					
 						foreach ($taxes as $tax_id => $tax_amount) {
-							echo 'Impuesto ID: ' . $tax_id . ', Importe: ' . wc_price($tax_amount) . '<br>';
+							// echo 'Impuesto ID: ' . $tax_id . ', Importe: ' . wc_price($tax_amount) . '<br>';
+							echo  wc_price($tax_amount) ;
 						}
 					}
 					?>
