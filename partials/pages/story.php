@@ -16,13 +16,14 @@ $titulo = get_field("titulo");
 <?php
 $titulo_story = get_field("titulo_story");
 $descripcion_story = get_field("descripcion_story");
+$titulo_ourStory = get_field("titulo_ourstory");
 ?>
 <section class="our-story-2">
     <img class="img-der" src="<?= get_public_asset('/img/story/our-story.svg') ?>" alt="story decoration rigth">
     <img class="img-izq mov-hidden" src="<?= get_public_asset('/img/story/our-story.svg') ?>" alt="story decoration left">
 
 
-    <p class="p-titulo_box color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33">Our story</p>
+    <p class="p-titulo_box color-negro mrg-top-20 mov-mrg-top-0 mov-mrg-b-33"><?= $titulo_ourStory; ?></p>
     <?php if ($titulo_story) : ?>
         <h2 class="color-negro p-w-1285"><?= $titulo_story; ?></h2>
     <?php endif; ?>
