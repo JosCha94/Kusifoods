@@ -64,6 +64,10 @@
     color: var(--color-negro) !important;
     background: var(--color-beige-web) !important;
   }
+  &:focus{
+    color: var(--color-beige-web) !important;
+    background: var(--color-negro) !important;
+  }
 }
 
 .pl-15 {
