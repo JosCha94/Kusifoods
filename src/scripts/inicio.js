@@ -32,3 +32,6 @@ jQuery(document).ready(function ($) {
 
     }
 });
+$('#billing_state').on('change', function() {
+    location.reload();
+})
