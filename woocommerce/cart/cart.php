@@ -372,7 +372,7 @@ do_action('woocommerce_before_cart'); ?>
 				<p>Subtotal</p>
 				<p><?php wc_cart_totals_subtotal_html(); ?></p>
 			</div>
-			<!-- <?php
+			<?php
 			$applied_coupons = WC()->cart->get_applied_coupons();
 			if (!empty($applied_coupons)) :
 				foreach ($applied_coupons as $index => $coupon_code) :
@@ -381,17 +381,17 @@ do_action('woocommerce_before_cart'); ?>
 					<div>
 						<p><?php echo __('Coupon', 'kusi') . ': ' . $coupon->get_code(); ?></p>
 						<p>
-						<a href="<?php echo esc_url(wc_get_cart_url()) . '?remove_coupon=' . urlencode($coupon_code); ?>" class="remove-coupon-link">
+							<a href="<?php echo esc_url(wc_get_checkout_url()) . '?remove_coupon=' . urlencode($coupon_code); ?>" class="remove-coupon-link">
 								<?php echo __('Remove Coupon', 'kusi'); ?>
-							</a>							
+							</a>
 						</p>
 						<p>
-						<?php echo __('Discount', 'kusi') . ': ' . wc_price($coupon->get_amount()); ?>
+							<?php echo __('Discount', 'kusi') . ': ' . wc_price($coupon->get_amount()); ?>
 						</p>
 					</div>
 				<?php endforeach; ?>
 			<?php else : ?>
-			<?php endif; ?> -->
+			<?php endif; ?>
 			<div>
 				<p><?= __("Tax", "kusi") ?></p>
 				<p>
@@ -410,10 +410,10 @@ do_action('woocommerce_before_cart'); ?>
 					?>
 				</p>
 			</div>
-			<!-- <div>
+			<div>
 				<p>Shipping</p>
 				<p><?php echo wc_price(WC()->cart->get_shipping_total()); ?></p>
-			</div> -->
+			</div>
 			<div class="divider_cart-2 mov-hidden"></div>
 			<div>
 				<p>Total</p>

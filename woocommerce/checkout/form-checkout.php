@@ -79,9 +79,6 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 					<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart","kusi")?></button>
 					<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay","kusi")?></a>
 				</div>
-<div>
-	<button id="fresh">Refresh</button>
-</div>
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
 			<?php endif; ?>
