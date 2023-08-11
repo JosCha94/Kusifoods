@@ -331,7 +331,7 @@ do_action('woocommerce_before_cart'); ?>
 			</div>
 		</form>
 
-		<div id="divTotal-Subt" class="mb-60">
+		<!-- <div id="divTotal-Subt" class="mb-60">
 
 			<div>
 				<p>Subtotal</p>
@@ -348,14 +348,71 @@ do_action('woocommerce_before_cart'); ?>
 					if (empty($taxes)) {
 						echo '$ 0.00';
 					} else {
-					
+
 						foreach ($taxes as $tax_id => $tax_amount) {
 							// echo 'Impuesto ID: ' . $tax_id . ', Importe: ' . wc_price($tax_amount) . '<br>';
-							echo  wc_price($tax_amount) ;
+							echo  wc_price($tax_amount);
 						}
 					}
 					?>
 				</p>
+			</div>
+			<div>
+				<p>Cupon</p>
+				<p></p>
+			</div>
+			<div class="divider_cart-2 mov-hidden"></div>
+			<div>
+				<p>Total</p>
+				<p><?php wc_cart_totals_order_total_html(); ?></p>
+			</div>
+		</div> -->
+		<div id="divTotal-Subt" class="mb-60">
+			<div>
+				<p>Subtotal</p>
+				<p><?php wc_cart_totals_subtotal_html(); ?></p>
+			</div>
+			<?php
+			$applied_coupons = WC()->cart->get_applied_coupons();
+			if (!empty($applied_coupons)) :
+				foreach ($applied_coupons as $index => $coupon_code) :
+					$coupon = new WC_Coupon($coupon_code);
+			?>
+					<div>
+						<p><?php echo __('Coupon', 'kusi') . ': ' . $coupon->get_code(); ?></p>
+						<p>
+							<a href="<?php echo esc_url(wc_get_checkout_url()) . '?remove_coupon=' . urlencode($coupon_code); ?>" class="remove-coupon-link">
+								<?php echo __('Remove Coupon', 'kusi'); ?>
+							</a>
+						</p>
+						<p>
+							<?php echo __('Discount', 'kusi') . ': ' . wc_price($coupon->get_amount()); ?>
+						</p>
+					</div>
+				<?php endforeach; ?>
+			<?php else : ?>
+			<?php endif; ?>
+			<div>
+				<p><?= __("Tax", "kusi") ?></p>
+				<p>
+					<?php
+					// Obtener impuestos del carrito
+					$taxes = $woocommerce->cart->get_taxes();
+
+					// Mostrar el impuesto
+					if (empty($taxes)) {
+						echo '$ 0.00';
+					} else {
+						foreach ($taxes as $tax_id => $tax_amount) {
+							echo wc_price($tax_amount);
+						}
+					}
+					?>
+				</p>
+			</div>
+			<div>
+				<p>Shipping</p>
+				<p><?php echo wc_price(WC()->cart->get_shipping_total()); ?></p>
 			</div>
 			<div class="divider_cart-2 mov-hidden"></div>
 			<div>
@@ -363,6 +420,7 @@ do_action('woocommerce_before_cart'); ?>
 				<p><?php wc_cart_totals_order_total_html(); ?></p>
 			</div>
 		</div>
+
 
 
 		<div class="mov-hidden">
