@@ -182,9 +182,9 @@
   margin-top: 20px;
 }
 
-.shop_table {
-  display: none;
-}
+// .shop_table {
+//   display: none;
+// }
 
 .custom-form-wrapper {
   margin-bottom: 30px;
@@ -194,6 +194,11 @@
   display: none;
 }
 
+.chk-checkout-section{
+  .shop_table{
+    display: none;
+  }
+}
 
 .woocommerce a.remove {
   display: block;
@@ -212,4 +217,23 @@
 .woocommerce a.remove:hover {
   color: #A52312 !important;
   background-color: transparent;
+}
+
+.section-chk-1{
+  margin-top: calculate(40);
+  background: var(--color-negro);
+  padding: calculate(40) calculate(93);
+    width: calculate(825);
+  
+}
+
+.section-chk-2{
+  margin-top: calculate(40);
+  padding: calculate(40) calculate(119);
+  width: calculate(1095);
+  
+}
+
+.w-100{
+  width: 100% !important;
 }
