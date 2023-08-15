@@ -17,18 +17,5 @@ jQuery(document).ready(function ($) {
         $('.woocommerce-order-overview__payment-method').html('Método de pago:<br><strong>Tarjetas de crédito/débito</strong>');
         $(".woocommerce-table--order-details tfoot tr:eq(1) td").text('Tarjetas de crédito/débito');
 
-        // Change inpts placeholder
-        var input = $("#billing_address_1");
-        var Placeholder = "Dirección";
-        input.attr("placeholder", Placeholder);
-
-        var input = $("#billing_city");
-        var Placeholder = "Ciudad";
-        input.attr("placeholder", Placeholder);
-
-        var input = $("#billing_postcode");
-        var Placeholder = "Código postal";
-        input.attr("placeholder", Placeholder);
-
     }
 });
