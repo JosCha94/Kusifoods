@@ -39,7 +39,26 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 				<div class="col2-set" id="customer_details">
 					<div class="col-1 w-100">
+						<h2 class="color-beige"><?= __("¡Pay your", "kusi") ?> <br /> <?= __("product and", "kusi") ?> <br /> <?= __("enjoy!", "kusi") ?></h2>
+						<div class="divider-checkout"></div>
+						<div class="div-contact mb-60 ">
+							<p class="p-titulo_box color-beige"><?= __("Contact Information", "kusi") ?></p>
+							<div class="div-checkbox">
+								<input type="checkbox" checked> <span class="p-parraf color-beige"><?= __("Email me with news and offers", "kusi") ?></span>
+							</div>
+						</div>
 						<?php do_action('woocommerce_checkout_billing'); ?>
+						<!-- ERRORES DEL FORM -->
+				<div id="div_errores_chk">
+					<p class="ptext-simple red"><?= __("Mistakes","kusi")?></p>
+					<p id="p_errores" class="p-parraf red"></p>
+				</div>
+
+				<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
+				<div class="div-btn-chk" style="margin-bottom:30px">
+					<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart","kusi")?></button>
+					<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay","kusi")?></a>
+				</div>
 						<div class="chk-checkout-section">
 							<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 

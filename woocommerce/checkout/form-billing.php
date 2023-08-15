@@ -19,161 +19,144 @@
 
 defined('ABSPATH') || exit;
 ?>
-<section>
-	<div class="woocommerce-billing-fields">
-		<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
+<div class="woocommerce-billing-fields">
+	<?php if (wc_ship_to_billing_address_only() && WC()->cart->needs_shipping()) : ?>
 
-			<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
+		<!-- <h3><?php esc_html_e('Billing &amp; Shipping', 'woocommerce'); ?></h3> -->
 
-		<?php else : ?>
+	<?php else : ?>
 
-			<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
-			<h2 class="color-beige"><?= __("¡Pay your", "kusi") ?> <br /> <?= __("product and", "kusi") ?> <br /> <?= __("enjoy!", "kusi") ?></h2>
-			<div class="divider-checkout"></div>
-			<div class="div-contact mb-60 ">
-				<p class="p-titulo_box color-beige"><?= __("Contact Information", "kusi") ?></p>
-				<div class="div-checkbox">
-					<input type="checkbox" checked> <span class="p-parraf color-beige"><?= __("Email me with news and offers", "kusi") ?></span>
-				</div>
-			</div>
-		<?php endif; ?>
+		<!-- <h3><?php esc_html_e('Billing details', 'woocommerce'); ?></h3> -->
 
-		<?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>
+	<?php endif; ?>
 
-		<div class="woocommerce-billing-fields__field-wrapper">
-			<!-- <?php
-					$fields = $checkout->get_checkout_fields('billing');
+	<?php do_action('woocommerce_before_checkout_billing_form', $checkout); ?>
 
-					foreach ($fields as $key => $field) {
-						woocommerce_form_field($key, $field, $checkout->get_value($key));
-					}
-					?> -->
-			<!-- FORM -->
-			<?php
-			$fields = $checkout->get_checkout_fields('billing');
+	<!-- <div class="woocommerce-billing-fields__field-wrapper">
+		<?php
+		$fields = $checkout->get_checkout_fields('billing');
 
-			echo '<div class="custom-form-wrapper">';
-			echo '<p class="p-titulo_box color-beige">' . __("Shipping address", "kusi") . '</p>';
-			// Primera fila
-			echo '<div class="row">';
-			echo '<div class="column">';
-			$field = $fields['billing_country'];
-			$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
-			$field['label'] = false; // Eliminar el label
-			woocommerce_form_field('billing_country', $field, $checkout->get_value('billing_country'));
-			echo '</div>';
-			echo '</div>';
+		foreach ($fields as $key => $field) {
+			woocommerce_form_field($key, $field, $checkout->get_value($key));
+		}
+		?>
+	</div> -->
 
-			// Segunda fila
-			echo '<div class="row" id="name">';
-			echo '<div class="column">';
-			$field = $fields['billing_first_name'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("First name", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_first_name', $field, $checkout->get_value('billing_first_name'));
-			echo '</div>';
-			echo '<div class="column">';
-			$field = $fields['billing_last_name'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Last name", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_last_name', $field, $checkout->get_value('billing_last_name'));
-			echo '</div>';
-			echo '</div>';
+	<!-- FORM -->
+	<?php
+	$fields = $checkout->get_checkout_fields('billing');
+
+	echo '<div class="custom-form-wrapper">';
+	echo '<p class="p-titulo_box color-beige">' . __("Shipping address", "kusi") . '</p>';
+	// Primera fila
+	echo '<div class="row">';
+	echo '<div class="column">';
+	$field = $fields['billing_country'];
+	$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
+	$field['label'] = false; // Eliminar el label
+	woocommerce_form_field('billing_country', $field, $checkout->get_value('billing_country'));
+	echo '</div>';
+	echo '</div>';
+
+	// Segunda fila
+	echo '<div class="row" id="name">';
+	echo '<div class="column">';
+	$field = $fields['billing_first_name'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("First name", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_first_name', $field, $checkout->get_value('billing_first_name'));
+	echo '</div>';
+	echo '<div class="column">';
+	$field = $fields['billing_last_name'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Last name", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_last_name', $field, $checkout->get_value('billing_last_name'));
+	echo '</div>';
+	echo '</div>';
 
 
-			// Tercera fila
-			echo '<div class="row addressphone">';
-			echo '<div class="column">';
-			$field = $fields['billing_address_1'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Address", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_address_1', $field, $checkout->get_value('billing_address_1'));
-			echo '</div>';
-			echo '</div>';
+	// Tercera fila
+	echo '<div class="row addressphone">';
+	echo '<div class="column">';
+	$field = $fields['billing_address_1'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Address", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_address_1', $field, $checkout->get_value('billing_address_1'));
+	echo '</div>';
+	echo '</div>';
 
-			// Cuarta fila
-			echo '<div class="row addressphone">';
-			echo '<div class="column">';
-			$field = $fields['billing_address_2'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Appartment, suite, unit, etc. (optional)", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_address_2', $fields, $checkout->get_value('billing_address_2'));
-			echo '</div>';
-			echo '</div>';
+	// Cuarta fila
+	echo '<div class="row addressphone">';
+	echo '<div class="column">';
+	$field = $fields['billing_address_2'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Appartment, suite, unit, etc. (optional)", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_address_2', $fields, $checkout->get_value('billing_address_2'));
+	echo '</div>';
+	echo '</div>';
 
-			// Quinta fila
-			echo '<div class="row div-city">';
-			echo '<div class="column">';
-			$field = $fields['billing_city'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("City", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_city', $fields, $checkout->get_value('billing_city'));
-			echo '</div>';
-			echo '<div class="column">';
-			$field = $fields['billing_state'];
-			$field['placeholder'] = $field['label'];
-			$field['label'] = false;
-			woocommerce_form_field('billing_state', $fields, $checkout->get_value('billing_state'));
-			echo '</div>';
-			echo '<div class="column">';
-			$field = $fields['billing_postcode'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Zip code", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_postcode', $fields, $checkout->get_value('billing_postcode'));
-			echo '</div>';
-			echo '</div>';
+	// Quinta fila
+	echo '<div class="row div-city">';
+	echo '<div class="column">';
+	$field = $fields['billing_city'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("City", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_city', $fields, $checkout->get_value('billing_city'));
+	echo '</div>';
+	echo '<div class="column">';
+	$field = $fields['billing_state'];
+	$field['placeholder'] = $field['label'];
+	$field['label'] = false;
+	woocommerce_form_field('billing_state', $fields, $checkout->get_value('billing_state'));
+	echo '</div>';
+	echo '<div class="column">';
+	$field = $fields['billing_postcode'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Zip code", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_postcode', $fields, $checkout->get_value('billing_postcode'));
+	echo '</div>';
+	echo '</div>';
 
 
-			// Sexta fila
+	// Sexta fila
 
-			echo '<div class="row addressphone">';
-			echo '<div class="column">';
-			$field = $fields['billing_phone'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Phone", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_phone', $field, $checkout->get_value('billing_phone'));
-			echo '</div>';
-			echo '</div>';
+	echo '<div class="row addressphone">';
+	echo '<div class="column">';
+	$field = $fields['billing_phone'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Phone", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_phone', $field, $checkout->get_value('billing_phone'));
+	echo '</div>';
+	echo '</div>';
 
-			// Septima fila
+	// Septima fila
 
-			echo '<div class="row addressphone">';
-			echo '<div class="column">';
-			$field = $fields['billing_email'];
-			// $field['placeholder'] = $field['label'];
-			$field['placeholder'] = __("Email address", "kusi");
-			$field['label'] = false;
-			woocommerce_form_field('billing_email', $field, $checkout->get_value('billing_email'));
-			echo '</div>';
-			echo '</div>';
+	echo '<div class="row addressphone">';
+	echo '<div class="column">';
+	$field = $fields['billing_email'];
+	// $field['placeholder'] = $field['label'];
+	$field['placeholder'] = __("Email address", "kusi");
+	$field['label'] = false;
+	woocommerce_form_field('billing_email', $field, $checkout->get_value('billing_email'));
+	echo '</div>';
+	echo '</div>';
 
-			echo '</div>';
+	echo '</div>';
 
-			?>
-			<!-- END FORM -->
-		</div>
-		<!-- ERRORES DEL FORM -->
-		<div id="div_errores_chk">
-			<p class="ptext-simple red"><?= __("Mistakes", "kusi") ?></p>
-			<p id="p_errores" class="p-parraf red"></p>
-		</div>
+	?>
+	<!-- END FORM -->
 
-		<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
-		<div class="div-btn-chk" style="margin-bottom:30px">
-			<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart", "kusi") ?></button>
-			<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay", "kusi") ?></a>
-		</div>
-		<?php do_action('woocommerce_after_checkout_billing_form', $checkout); ?>
-	</div>
-	<!-- END ERRORES -->
-</section>
+
+	<?php do_action('woocommerce_after_checkout_billing_form', $checkout); ?>
+</div>
+
 <?php if (!is_user_logged_in() && $checkout->is_registration_enabled()) : ?>
 	<div class="woocommerce-account-fields">
 		<?php if (!$checkout->is_registration_required()) : ?>
