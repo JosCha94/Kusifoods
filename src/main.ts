@@ -22,7 +22,7 @@ import "./pages";
 import { initMenu } from "./partials";
 
 $(document).ready(function () {
-  console.log('asdasdsa');
+  // console.log('asdasdsa');
   // changeArrows();
   if (window.location.pathname.indexOf("/order-received/") > -1) {
     bloquearNavegacion();

@@ -2,6 +2,13 @@
 wp_footer();
 ?>
 <?php
+$id_actual = null;
+if(function_exists('icl_object_id')){
+    $default_home_id =get_option('page_on_front');
+    $id_actual=icl_object_id($default_home_id, 'page', true);
+}
+
+
 $red_1 = get_field("red_1", 5);
 $link_red_1 = get_field("link_red_1", 5);
 $red_2 = get_field("red_2", 5);
@@ -9,9 +16,9 @@ $link_red_2 = get_field("link_red_2", 5);
 $red_3 = get_field("red_3", 5);
 $link_red_3 = get_field("link_red_3", 5);
 $link_direccion = get_field("link_direccion", 5);
-$title_suscribite = get_field("title_suscribite", 5);
-$text_suscribite = get_field("text_suscribite", 5);
-$copyright = get_field("copyright", 5);
+$title_suscribite = get_field("title_suscribite", $id_actual);
+$text_suscribite = get_field("text_suscribite", $id_actual);
+$copyright = get_field("copyright", $id_actual);
 $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
 $tamanio= count($telefonos);
