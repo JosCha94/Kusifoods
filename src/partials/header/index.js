@@ -59,18 +59,6 @@ jQuery(document).ready(function () {
   }
 });
 
-// jQuery(document).ready(function ($) {
-//   let ruta_nueva ="";
-//   let ruta_actual = window.location.href;
-//   let patron = "http://kusifoods.local/es";
-//   if (ruta_actual.startsWith(patron)) {
-//     let nuevo_valor = "http://kusifoods.local"; // Reemplaza esto con el valor que deseas
-//     ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
-//   }
-// // console.log(ruta_nueva);
-//   window.location.href = ruta_nueva;
-// })
-
 $('.btn-en').on('click', function() {
   let ruta_nueva ="";
   let ruta_actual = window.location.href;
