@@ -96,7 +96,7 @@ $color = get_field("color_principal_receta");
 								</svg>
 								<p class="p-titulo_box color-negro"><?= $titulo; ?></p>
 							</div>
-							<p class="p-parraf-2 color-negro"><?= $descripcion; ?></p>
+							<div class="p-parraf-2 color-negro"><?= $descripcion; ?></div>
 						</div>
 					</div>
 				<?php endwhile; ?>
@@ -121,14 +121,16 @@ if ($featured_posts) :
 	$status = $product->get_stock_status();
 	$color_principal = get_field('color_principal', $product->id);
 	$imagen_relacionada = get_field('imagen_relacionada');
+	$image_url = $imagen_relacionada ? $imagen_relacionada['url'] : 'null';
 	$size = 'large';
 ?>
 	<section class="best-sellers-2" style="background:#EAD2AA !important;">
-		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
-			<div class="img-presentation mov-hidden" style="background: url('<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?>')"></div>
+		<div class="container-lg d-flex space-a mov-flex-wrap">
+			<div class="img-presentation mov-hidden" style="background: url('<?php echo $image_url; ?>')"></div>
+			<!--<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?> -->
 
 			<div class="part-presentation mov-flex-wrap">
-				<div class="w-415 mov-w-100">
+				<div class="w-415 mov-w-100 bt-best">
 					<h2 class="colo-negro"><?= __("Best Sellers","kusi")?></h2>
 					<svg class="mrg-b-152 mov-mrg-b-26" width="109" height="30" viewBox="0 0 109 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<rect x="0.5" y="0.5" width="108" height="29" rx="14.5" stroke="#262323" />
@@ -181,7 +183,7 @@ if ($featured_posts) :
 
 					</div>
 				</div>
-				<div class="w-322 mov-w-100 mov-hidden">
+				<div class="w-322 mov-w-100 mov-hidden pb-best">
 
 					<a href="<?= get_permalink($product->id) ?>">
 						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
