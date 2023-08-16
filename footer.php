@@ -8,7 +8,6 @@ if(function_exists('icl_object_id')){
     $id_actual=icl_object_id($default_home_id, 'page', true);
 }
 
-
 $red_1 = get_field("red_1", 5);
 $link_red_1 = get_field("link_red_1", 5);
 $red_2 = get_field("red_2", 5);
