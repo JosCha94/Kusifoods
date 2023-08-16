@@ -59,3 +59,48 @@ jQuery(document).ready(function () {
   }
 });
 
+// jQuery(document).ready(function ($) {
+//   let ruta_nueva ="";
+//   let ruta_actual = window.location.href;
+//   let patron = "http://kusifoods.local/es";
+//   if (ruta_actual.startsWith(patron)) {
+//     let nuevo_valor = "http://kusifoods.local"; // Reemplaza esto con el valor que deseas
+//     ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+//   }
+// // console.log(ruta_nueva);
+//   window.location.href = ruta_nueva;
+// })
+
+$('.btn-en').on('click', function() {
+  let ruta_nueva ="";
+  let ruta_actual = window.location.href;
+  // let patron = "https://kusifoods.com/es";
+  // let patron = "https://apros-qa.net.pe/kusi-foods/es/";
+  let patron = "http://kusifoods.local/es";
+  if (ruta_actual.startsWith(patron)) {
+      // let nuevo_valor = "https://kusifoods.com";
+      // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/"; 
+    let nuevo_valor = "http://kusifoods.local"; // Reemplaza esto con el valor que deseas
+    
+  
+    ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+  }
+  // console.log(ruta_nueva);
+  window.location.href = ruta_nueva;
+})
+
+$('.btn-es').on('click', function() {
+  let ruta_nueva ="";
+  let ruta_actual = window.location.href;
+  // let patron = "https://kusifoods.com";
+  // let patron = "https://apros-qa.net.pe/kusi-foods/";
+  let patron = "http://kusifoods.local";
+  if (ruta_actual.startsWith(patron)) {
+    // let nuevo_valor = "https://kusifoods.com/es";
+    // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; // Reemplaza esto con el valor que deseas
+    let nuevo_valor = "http://kusifoods.local/es";
+    ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+  }
+  // console.log(ruta_nueva);
+  window.location.href = ruta_nueva;
+})

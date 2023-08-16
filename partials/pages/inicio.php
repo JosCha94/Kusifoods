@@ -43,7 +43,7 @@ $slider_banner = get_field("imagenes_slider");
                         </div>
 
 
-                        <?php if ($item_button_text) : ?>
+                        <?php if ($item_button_text && $item_button_url) : ?>
                             <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank" id="btn-slide-home">
                                 <?= $item_button_text; ?>
                                 &nbsp;

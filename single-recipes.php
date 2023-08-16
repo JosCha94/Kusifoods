@@ -125,7 +125,7 @@ if ($featured_posts) :
 	$size = 'large';
 ?>
 	<section class="best-sellers-2" style="background:#EAD2AA !important;">
-		<div class="container-lg d-flex space-a mov-flex-wrap">
+		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
 			<div class="img-presentation mov-hidden" style="background: url('<?php echo $image_url; ?>')"></div>
 			<!--<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?> -->
 
@@ -183,7 +183,7 @@ if ($featured_posts) :
 
 					</div>
 				</div>
-				<div class="w-322 mov-w-100 mov-hidden pb-best">
+				<div class="w-322 mov-w-100 mov-hidden ml-best">
 
 					<a href="<?= get_permalink($product->id) ?>">
 						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">

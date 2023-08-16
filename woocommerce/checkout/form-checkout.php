@@ -39,7 +39,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 				<div class="col2-set" id="customer_details">
 					<div class="col-1 w-100">
-						<h2 class="color-beige"><?= __("¡Pay your", "kusi") ?> <br /> <?= __("product and", "kusi") ?> <br /> <?= __("enjoy!", "kusi") ?></h2>
+						<h2 class="color-beige">Checkout</h2>
 						<div class="divider-checkout"></div>
 						<div class="div-contact mb-60 ">
 							<p class="p-titulo_box color-beige"><?= __("Contact Information", "kusi") ?></p>

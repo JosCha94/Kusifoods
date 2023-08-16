@@ -222,3 +222,4 @@ jQuery(document).ready(function ($) {
     input.attr("placeholder", Placeholder);
   }
 })
+

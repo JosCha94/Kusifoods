@@ -310,8 +310,9 @@ $titulo_presentaciones = get_field("titulo_presentaciones", $id);
 $id = get_the_ID();
 $titulo_slider = get_field('titulo_slider', $id);
 $galeria_de_imagenes = get_field('galeria_de_imagenes', $id);
+$ocultar = get_field('ocultar_slider', $id);
 ?>
-<section class="best-premium">
+<section class="best-premium" style="display:<?php echo ($ocultar == 1) ? 'none' : 'block'; ?>">
 	<?php if ($titulo_slider) : ?>
 		<h2 class="color-negro w-1281"><?= $titulo_slider; ?></h2>
 	<?php endif; ?>
