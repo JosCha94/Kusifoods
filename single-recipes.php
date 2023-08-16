@@ -121,11 +121,13 @@ if ($featured_posts) :
 	$status = $product->get_stock_status();
 	$color_principal = get_field('color_principal', $product->id);
 	$imagen_relacionada = get_field('imagen_relacionada');
+	$image_url = $imagen_relacionada ? $imagen_relacionada['url'] : 'null';
 	$size = 'large';
 ?>
 	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
-			<div class="img-presentation mov-hidden" style="background: url('<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?>')"></div>
+			<div class="img-presentation mov-hidden" style="background: url('<?php echo $image_url; ?>')"></div>
+			<!--<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?> -->
 
 			<div class="part-presentation mov-flex-wrap">
 				<div class="w-415 mov-w-100">

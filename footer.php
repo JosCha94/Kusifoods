@@ -11,7 +11,7 @@ $link_red_3 = get_field("link_red_3", 5);
 $link_direccion = get_field("link_direccion", 5);
 $title_suscribite = get_field("title_suscribite", 5);
 $text_suscribite = get_field("text_suscribite", 5);
-$direccion = get_field("direccion", 5);
+$copyright = get_field("copyright", 5);
 $email = get_field("email", 5);
 $telefonos = get_field("telefonos", 5);
 $tamanio= count($telefonos);
@@ -92,7 +92,9 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
                         <a class="p-dir p-dir-bold" href="mailto:<?= $email; ?>"><?= $email; ?></a>
                     <?php endif; ?>
                 </div> -->
-                <p class="p-parraf color-beige-web"><?= __("Copyright © 2023 - Kusi Foods. All rights reserved.","kusi")?></p>
+                <?php if ($copyright) : ?>
+                <p class="p-parraf color-beige-web"><?= $copyright; ?></p>
+                <?php endif; ?>
             </div>
         </div>
     </div>
