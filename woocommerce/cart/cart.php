@@ -330,7 +330,6 @@ do_action('woocommerce_before_cart'); ?>
 				<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
 			</div>
 		</form>
-
 		<div id="divTotal-Subt" class="mb-60">
 			<!-- <div>
 				<p>Subtotal</p>
