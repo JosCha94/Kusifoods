@@ -5,16 +5,28 @@
   margin-top: 30px;
   margin-bottom: 0px;
 
-  .div_checkout-child-1 {
+  // .div_checkout-child-1 {
+  //   background: var(--color-negro);
+  //   padding: calculate(30) calc(100vw * (93 / var(--width_base)));
+  //   width: calculate(825);
+  // }
+  .section-chk-1{
     background: var(--color-negro);
-    padding: calculate(30) calc(100vw * (93 / var(--width_base)));
-    width: calculate(825);
+    padding: calculate(40) calculate(93);
+      width: calculate(825);
+    
   }
 
-  .div_checkout-child-2 {
-    background: var(--color-beige-web);
-    padding: calc(100vw * (30 / var(--width_base))) calc(100vw * (119 / var(--width_base)));
-    width: calc(100vw * (1095 / var(--width_base)));
+  // .div_checkout-child-2 {
+  //   background: var(--color-beige-web);
+  //   padding: calc(100vw * (30 / var(--width_base))) calc(100vw * (119 / var(--width_base)));
+  //   width: calc(100vw * (1095 / var(--width_base)));
+  // }
+  .section-chk-2{
+    padding: calculate(40) calculate(119);
+    width: calculate(1095);
+    background-color: var(--color-beige-web);
+    
   }
 }
 
@@ -195,6 +207,7 @@
 }
 
 .chk-checkout-section{
+  #order_review_heading,
   .shop_table{
     display: none;
   }
@@ -219,21 +232,21 @@
   background-color: transparent;
 }
 
-.section-chk-1{
-  margin-top: calculate(40);
-  background: var(--color-negro);
-  padding: calculate(40) calculate(93);
-    width: calculate(825);
+// .section-chk-1{
+//   margin-top: calculate(40);
+//   background: var(--color-negro);
+//   padding: calculate(40) calculate(93);
+//     width: calculate(825);
   
-}
+// }
 
-.section-chk-2{
-  margin-top: calculate(40);
-  padding: calculate(40) calculate(119);
-  width: calculate(1095);
-  background-color: var(--color-beige-web);
+// .section-chk-2{
+//   margin-top: calculate(40);
+//   padding: calculate(40) calculate(119);
+//   width: calculate(1095);
+//   background-color: var(--color-beige-web);
   
-}
+// }
 
 .w-100{
   width: 100% !important;

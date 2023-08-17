@@ -2,12 +2,12 @@
 
   .div_checkout-dad {
     flex-direction: column-reverse;
-    .div_checkout-child-1 {
+    .section-chk-1{
       width: 100%;
       padding: calculate(20);
     }
 
-    .div_checkout-child-2 {
+    .section-chk-2 {
       width: 100%;
       padding: calculate(20);
       z-index: 900;
@@ -38,6 +38,16 @@
           }
         }
       }
+    }
+  }
+  .chk-checkout-section{
+    background-color: var(--color-beige-web);
+    #order_review_heading{
+      display: block;
+    }
+    .shop_table{
+      display: block;
+      margin-bottom: calculate(30) !important;
     }
   }
 }

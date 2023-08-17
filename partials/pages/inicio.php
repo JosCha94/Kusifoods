@@ -43,8 +43,8 @@ $slider_banner = get_field("imagenes_slider");
                         </div>
 
 
-                        <?php if ($item_button_text && $item_button_url) : ?>
-                            <a class="btn-yellow" href="<?= $item_button_url; ?>" target="_blank" id="btn-slide-home">
+                        <?php if ($item_button_text) : ?>
+                            <a class="btn-yellow" href="<?= ($item_button_url)? $item_button_url :'#'; ?>" onclick="return <?= ($item_button_url)? '' :'false'; ?>;" target="_blank" id="btn-slide-home">
                                 <?= $item_button_text; ?>
                                 &nbsp;
                                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -119,7 +119,7 @@ $slider_vertical = get_field('slider_vertical');
                 <p class="p-parraf color-beige-web w-415 mrg-b-40 mov-w-100 mov-mrg-b-87 justificar"><?= $descripcion_story; ?></p>
             <?php endif; ?>
             <?php if ($texto_boton_story) : ?>
-                <a class="btn-beige btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
+                <a class="btn-ourStory" href="<?= $url_boton_story; ?>"><?= $texto_boton_story; ?></a>
             <?php endif; ?>
         </div>
         <div class="splide part-slider our-story-slide">
