@@ -1,7 +1,7 @@
 @media (max-width: 768px) {
     #contact-page{
         position: relative;
-        height: calc(100vw*(694/var(--width_base)));
+        height: 100vh;
         img{
             object-fit: cover;
             object-position: center;

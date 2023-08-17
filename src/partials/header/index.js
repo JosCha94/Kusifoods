@@ -1,4 +1,11 @@
 import $ from "jquery"
+let ruta_actual = window.location.href;
+// let patron = "https://kusifoods.com";
+// let patron = "https://apros-qa.net.pe/kusi-foods/";
+let patron = "http://kusifoods.local";
+  // let patron2 = "https://kusifoods.com/es";
+// let patron2 = "https://apros-qa.net.pe/kusi-foods/es/";
+let patron2 = "http://kusifoods.local/es";
 
 export function initMenu() {
 
@@ -12,11 +19,11 @@ export function initMenu() {
   if (isNotNavbarTranparent.length > 0) $('.navbar').addClass('is-not-transparent')
 
   if (window.location.href.indexOf("/order-received/") > -1 ||
-    window.location.href.indexOf("/recipes/") > -1) {
+    window.location.href.indexOf("/recipes/") > -1 || window.location.href.indexOf("/checkout/") > -1) {
     $('.navbar').addClass('is-not-transparent');
   }
 
-
+  
   $(window).on('scroll', _ => {
     if ($(document).scrollTop() > 80) {
       $('.navbar').addClass('scrolled')
@@ -26,7 +33,8 @@ export function initMenu() {
   })
 }
 
-jQuery(document).ready(function () {
+// cambiar colores btns ES / ES
+jQuery(document).ready(function () { 
   if (
     window.location.pathname.indexOf("/products/") > -1 ||
     window.location.pathname.indexOf("/checkout/") > -1 ||
@@ -42,6 +50,7 @@ jQuery(document).ready(function () {
     if ($(document).scrollTop() > 80) {
       $(".estilo-idiomas").css("color", "#262323");
       $(".estilo-idiomas a").css("color", "#262323");
+      
     } else {
       if (
         window.location.pathname.indexOf("/products/") > -1 ||
@@ -59,6 +68,7 @@ jQuery(document).ready(function () {
   }
 });
 
+// cambiar ruta btn ingles
 $('.btn-en').on('click', function() {
   let ruta_nueva ="";
   let ruta_actual = window.location.href;
@@ -73,10 +83,10 @@ $('.btn-en').on('click', function() {
   
     ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
   }
-  // console.log(ruta_nueva);
   window.location.href = ruta_nueva;
 })
 
+// cambiar ruta btn español
 $('.btn-es').on('click', function() {
   let ruta_nueva ="";
   let ruta_actual = window.location.href;
@@ -84,11 +94,122 @@ $('.btn-es').on('click', function() {
   // let patron = "https://apros-qa.net.pe/kusi-foods/";
   let patron = "http://kusifoods.local";
   if (ruta_actual.startsWith(patron)) {
+
     // let nuevo_valor = "https://kusifoods.com/es";
     // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; // Reemplaza esto con el valor que deseas
     let nuevo_valor = "http://kusifoods.local/es";
     ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
   }
-  // console.log(ruta_nueva);
   window.location.href = ruta_nueva;
+})
+
+
+// borde botones idiomas
+jQuery(document).ready(function () { 
+  // let ruta_actual = window.location.href;
+  // // let patron = "https://kusifoods.com";
+  // // let patron = "https://apros-qa.net.pe/kusi-foods/";
+  // let patron = "http://kusifoods.local";
+  //   // let patron2 = "https://kusifoods.com/es";
+  // // let patron2 = "https://apros-qa.net.pe/kusi-foods/es/";
+  // let patron2 = "http://kusifoods.local/es";
+  if(ruta_actual.startsWith(patron2)){
+    if (
+      window.location.pathname.indexOf("/products/") > -1 ||
+      window.location.pathname.indexOf("/checkout/") > -1 ||
+      window.location.pathname.indexOf("/recipes/") > -1 ||
+      window.location.pathname.indexOf("/legales/") > -1
+    ) {
+      $('.btn-es').css("border-bottom-color", "#262323")
+      $('.btn-es').css("border-bottom-width", "1px")
+    } else {
+      $('.btn-es').css("border-bottom-color", "#EAD2AA")
+      $('.btn-es').css("border-bottom-width", "1px")
+    }
+
+  } else
+  if (ruta_actual.startsWith(patron)) {
+    if (
+      window.location.pathname.indexOf("/products/") > -1 ||
+      window.location.pathname.indexOf("/checkout/") > -1 ||
+      window.location.pathname.indexOf("/recipes/") > -1 ||
+      window.location.pathname.indexOf("/legales/") > -1
+    ) {
+      $('.btn-en').css("border-bottom-color", "#262323")
+      $('.btn-en').css("border-bottom-width", "1px")
+    } else {
+      $('.btn-en').css("border-bottom-color", "#EAD2AA")
+      $('.btn-en').css("border-bottom-width", "1px")
+    }
+  }
+
+})
+
+// cambiar color de borde btns idiomas con scroll
+$(window).on('scroll', _ => {
+  if ($(document).scrollTop() > 80) {
+    if (ruta_actual.startsWith(patron2)) {
+      if (
+        window.location.pathname.indexOf("/products/") > -1 ||
+        window.location.pathname.indexOf("/checkout/") > -1 ||
+        window.location.pathname.indexOf("/recipes/") > -1 ||
+        window.location.pathname.indexOf("/legales/") > -1
+      ) {
+        $('.btn-es').css("border-bottom-color", "#262323")
+        $('.btn-es').css("border-bottom-width", "1px")
+      }
+      else{
+        $('.btn-es').css("border-bottom-color", "#262323")
+        $('.btn-es').css("border-bottom-width", "1px")
+      }
+    }else
+    if (ruta_actual.startsWith(patron)) {
+      if (
+        window.location.pathname.indexOf("/products/") > -1 ||
+        window.location.pathname.indexOf("/checkout/") > -1 ||
+        window.location.pathname.indexOf("/recipes/") > -1 ||
+        window.location.pathname.indexOf("/legales/") > -1
+      ) {
+        $('.btn-en').css("border-bottom-color", "#262323")
+        $('.btn-en').css("border-bottom-width", "1px")
+      }
+      else{
+        $('.btn-en').css("border-bottom-color", "#262323")
+        $('.btn-en').css("border-bottom-width", "1px")
+      }
+    }
+
+  } 
+  else {
+    if (ruta_actual.startsWith(patron2)) {
+      if (
+        window.location.pathname.indexOf("/products/") > -1 ||
+        window.location.pathname.indexOf("/checkout/") > -1 ||
+        window.location.pathname.indexOf("/recipes/") > -1 ||
+        window.location.pathname.indexOf("/legales/") > -1
+      ) {
+        $('.btn-es').css("border-bottom-color", "#262323")
+        $('.btn-es').css("border-bottom-width", "1px")
+      }
+      else{
+        $('.btn-es').css("border-bottom-color", "#EAD2AA")
+        $('.btn-es').css("border-bottom-width", "1px")
+      }
+    }else
+    if (ruta_actual.startsWith(patron)) {
+      if (
+        window.location.pathname.indexOf("/products/") > -1 ||
+        window.location.pathname.indexOf("/checkout/") > -1 ||
+        window.location.pathname.indexOf("/recipes/") > -1 ||
+        window.location.pathname.indexOf("/legales/") > -1
+      ) {
+        $('.btn-en').css("border-bottom-color", "#262323")
+        $('.btn-en').css("border-bottom-width", "1px")
+      }
+      else{
+        $('.btn-en').css("border-bottom-color", "#EAD2AA")
+        $('.btn-en').css("border-bottom-width", "1px")
+      }
+    }
+  }
 })

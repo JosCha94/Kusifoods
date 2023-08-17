@@ -336,7 +336,7 @@ do_action('woocommerce_before_cart'); ?>
 				<p>Subtotal</p>
 				<p><?php wc_cart_totals_subtotal_html(); ?></p>
 			</div> -->
-			<?php
+			<!-- <?php
 			$applied_coupons = WC()->cart->get_applied_coupons();
 			if (!empty($applied_coupons)) :
 				foreach ($applied_coupons as $index => $coupon_code) :
@@ -355,7 +355,7 @@ do_action('woocommerce_before_cart'); ?>
 					</div>
 				<?php endforeach; ?>
 			<?php else : ?>
-			<?php endif; ?>
+			<?php endif; ?> -->
 			<!-- <div>
 				<p><?= __("Tax", "kusi") ?></p>
 				<p>
