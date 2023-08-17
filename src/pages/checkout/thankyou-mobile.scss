@@ -24,8 +24,16 @@
   }
 
   .woocommerce-order {
-    height: 100vh;
-    padding-top: calculate(180);
 
+    padding-top: calculate(90) !important;
+
+  }
+  .thankyou-2 {
+    width: 100%;
+    flex-direction: column
+  }
+  .w-50thanks{
+    width: 100%;
+    margin-bottom: calculate(10);
   }
 }
