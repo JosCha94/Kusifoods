@@ -90,6 +90,8 @@ $('.btn-en').on('click', function () {
 
 // cambiar ruta btn español
 $('.btn-es').on('click', function () {
+  if (ruta_actual.startsWith(patron2)) {
+  }else
   if (ruta_actual.startsWith(patron)) {
     // let nuevo_valor = "https://kusifoods.com/es";
     // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; 

@@ -29,7 +29,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 }
 
 ?>
-<div style="display:flex">
+<div class="div_checkout-dad ">
 	<section class="section-chk-1">
 		<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
 
@@ -49,20 +49,20 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 						</div>
 						<?php do_action('woocommerce_checkout_billing'); ?>
 						<!-- ERRORES DEL FORM -->
-				<div id="div_errores_chk">
-					<p class="ptext-simple red"><?= __("Mistakes","kusi")?></p>
-					<p id="p_errores" class="p-parraf red"></p>
-				</div>
+						<div id="div_errores_chk">
+							<p class="ptext-simple red"><?= __("Mistakes", "kusi") ?></p>
+							<p id="p_errores" class="p-parraf red"></p>
+						</div>
 
-				<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
-				<div class="div-btn-chk" style="margin-bottom:30px">
-					<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart","kusi")?></button>
-					<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay","kusi")?></a>
-				</div>
+						<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
+						<div class="div-btn-chk" style="margin-bottom:30px">
+							<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart", "kusi") ?></button>
+							<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay", "kusi") ?></a>
+						</div>
 						<div class="chk-checkout-section">
 							<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
-							<!-- <h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3> -->
+							<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
 
 							<?php do_action('woocommerce_checkout_before_order_review'); ?>
 

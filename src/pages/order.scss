@@ -1,5 +1,5 @@
 .woocommerce-order{
-    margin-top: calc(100vw*(150/var(--width_base)));
+    padding-top: calculate(140) !important;
     text-align: center;
     display: flex;
     justify-content: center;
@@ -7,6 +7,7 @@
     align-items: center;
     font-family: 'DM_Serif_Display';
     padding-bottom: calc(100vw*(100/var(--width_base)));
+    background-color: var(--color-beige-web);
 }
 .woocommerce-thankyou-order-received{
     font-family: 'DM_Serif_Display';

@@ -16,9 +16,16 @@
       }
     }
   }
-  .div-btn-home{
-    a{
+
+  .div-btn-home {
+    a {
       padding: calculate(0) calculate(0);
     }
+  }
+
+  .woocommerce-order {
+    height: 100vh;
+    padding-top: calculate(180);
+
   }
 }
