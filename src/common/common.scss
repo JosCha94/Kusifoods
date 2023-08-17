@@ -450,9 +450,11 @@ footer form input[type=email] {
     width: 100vw;
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--color-beige-web);
+    row-gap: calculate(50);
 }
 
 .parent-producto .woocommerce-product-rating {
