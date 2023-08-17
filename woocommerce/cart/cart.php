@@ -250,7 +250,7 @@ do_action('woocommerce_before_cart'); ?>
 					echo '<p class="p-titulo_box">' . wc_price($product->price) . '</p>';
 					echo '<p id="precio' . $product_id . '" class="d-none">' . $product->price . '</p>';
 
-					echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none sub_t">Subtotal: S/<span id="subtotal' . $product_id . '" class="sub_c">' . $subtotal . '</span></p>';
+					echo '<p id="p_subtotal' . $product_id . '" class="p-parraf d-none sub_t">Subtotal: $<span id="subtotal' . $product_id . '" class="sub_c">' . $subtotal . '</span></p>';
 
 
 
@@ -326,7 +326,7 @@ do_action('woocommerce_before_cart'); ?>
 				<input type="hidden" name="_wp_http_referer" value="">
 			</div>
 			<div class="div_kep-chk coupon">
-				<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="Gift card or discount code">
+				<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="<?= __("Gift card or discount code", "kusi") ?>">
 				<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
 			</div>
 		</form>
@@ -337,11 +337,11 @@ do_action('woocommerce_before_cart'); ?>
 				<p><?php wc_cart_totals_subtotal_html(); ?></p>
 			</div> -->
 			<!-- <?php
-			$applied_coupons = WC()->cart->get_applied_coupons();
-			if (!empty($applied_coupons)) :
-				foreach ($applied_coupons as $index => $coupon_code) :
-					$coupon = new WC_Coupon($coupon_code);
-			?>
+					$applied_coupons = WC()->cart->get_applied_coupons();
+					if (!empty($applied_coupons)) :
+						foreach ($applied_coupons as $index => $coupon_code) :
+							$coupon = new WC_Coupon($coupon_code);
+					?>
 					<div>
 						<p><?php echo __('Coupon', 'kusi') . ': ' . $coupon->get_code(); ?></p>
 						<p>
@@ -384,17 +384,17 @@ do_action('woocommerce_before_cart'); ?>
 				<p id="first_total"><?php wc_cart_totals_order_total_html(); ?></p>
 			</div> -->
 			<div class="div-shipping-cart">
-			<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
-				<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
+				<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+					<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
-				<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
+					<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
 
-				<?php do_action('woocommerce_checkout_before_order_review'); ?>
+					<?php do_action('woocommerce_checkout_before_order_review'); ?>
 
-				<div id="order_review" class="woocommerce-checkout-review-order">
-					<?php do_action('woocommerce_checkout_order_review'); ?>
-				</div>
-			</form>
+					<div id="order_review" class="woocommerce-checkout-review-order">
+						<?php do_action('woocommerce_checkout_order_review'); ?>
+					</div>
+				</form>
 			</div>
 
 		</div>
