@@ -11,16 +11,17 @@
 }
 .woocommerce-thankyou-order-received{
     font-family: 'DM_Serif_Display';
-    font-size: calc(100vw*(24/var(--width_base)));
+    font-size: calc(100vw*(30/var(--width_base)));
     padding-bottom:  calc(100vw*(45/var(--width_base)));
     font-weight: 700;
 }
 .woocommerce-order-details__title{
     font-style: normal;
     font-weight: 700;
-    font-size: calc(100vw * 24 / var(--width_base)) !important;
+    font-size: calc(100vw * 30 / var(--width_base)) !important;
     line-height: calc(100vw * 25 / var(--width_base)) !important;
     font-family: 'DM_Serif_Display';
+    margin-bottom: calculate(30);
 }
 .woocommerce ul.order_details, .shop_table{
     font-family: 'Inter';
@@ -32,17 +33,62 @@
 .woocommerce-order-details{
     margin-bottom: calc(100vw*(150/var(--width_base)));
 }
+
+.woocommerce table.shop_table thead th {
+    font-weight: 700;
+    border-top: 1px solid rgba(0,0,0,.1);
+    font-size: calculate(24);
+    color: var(--color-negro);
+    font-family: "DM_Serif_Display";
+    padding-top:calculate(20) ;
+    padding-bottom: calculate(20) ;
+}
 .woocommerce table.shop_table tfoot th {
     font-weight: 700;
     border-top: 1px solid rgba(0,0,0,.1);
-    font-size: calc(100vw * 14 / var(--width_base));
+    font-size: calculate(24);
     color: var(--color-negro);
+    font-family: "DM_Serif_Display";
+    width: calculate(500);
+    padding-top:calculate(20) ;
+    padding-bottom: calculate(20) ;
 }
 .woocommerce table.shop_table td{
-    font-size: calc(100vw * 14 / var(--width_base));
+    font-size: calculate(20);
+    font-family: "DM_Serif_Display";
+    width: calculate(500);
+    padding-top:calculate(20) ;
+    padding-bottom: calculate(20) ;
 }
 .woocommerce table.shop_table td a{
     color: var(--color-negro) !important;
     text-decoration: underline;
 } 
 
+.w-50thanks{
+    width: 50%;
+    h2{
+      font-size: calculate(24);
+      font-weight: 700;
+      padding-top:calculate(20) ;
+      padding-bottom: calculate(20) ;
+      margin-bottom: 0px;
+      line-height: 0px;
+      text-align: left;
+      margin-left: calculate(7) ;
+    }
+    p{
+      font-size: calculate(20);
+      text-align: left;
+      margin-left: calculate(7) ;
+    }
+  }
+  
+  .thankyou-2{
+    display: flex;
+    width: calculate(1500);
+    margin-bottom: calculate(30);
+    padding-left:calculate(250) ;
+    padding-right: calculate(250) ;
+  }
+  

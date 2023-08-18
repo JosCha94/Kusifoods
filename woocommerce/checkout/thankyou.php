@@ -86,7 +86,7 @@ defined('ABSPATH') || exit;
 
 		<div class="thankyou-2">
 			<div class="w-50thanks">
-				<?php
+				<!-- <?php
 				// Obtiene la información del pedido actual
 				$order_id = absint(get_query_var('order-received'));
 				$order = wc_get_order($order_id);
@@ -97,24 +97,51 @@ defined('ABSPATH') || exit;
 					echo '<h2>' . __("Billing Address", "kusi") . '</h2>';
 					echo '<p>' . $billing_address . '</p>';
 				}
-				?>
-
+				?> -->
+		<table class="default">
+			<?php
+			if ($order) {
+				$billing_address = $order->get_formatted_billing_address();
+				echo '<tr>';
+				echo '<th><h2>' . __("Billing Address", "kusi") . '</h2></th>';
+				echo '</tr>';
+				echo '<tr>';
+				echo '<td><p>' . $billing_address . '</p></td>';
+				echo '</tr>';
+			}
+			?>
+		</table>
 			</div>
 			<div class="w-50thanks">
-				<?php
+				<!-- <?php
 				// Obtiene la información del pedido actual
 				$order_id = absint(get_query_var('order-received'));
-				$order = wc_get_order($order_id);
+				$order2 = wc_get_order($order_id);
 
 				// Muestra la dirección de envío si existe
-				if ($order) {
+				if ($order2) {
 					$shipping_address = $order->get_formatted_shipping_address();
 					echo '<h2>' . __("Shipping Address", "kusi") . '</h2>';
 					echo '<p>' . $shipping_address . '</p>';
 				}
-				?>
+				?> -->
+						<table class="default">
+			<?php
+			if ($order2) {
+				$shipping_address = $order->get_formatted_shipping_address();
+				echo '<tr>';
+				echo '<th><h2>' . __("Shipping Address", "kusi") . '</th></h2>';
+				echo '</tr>';
+				echo '<tr>';
+				echo '<td><p>' . $shipping_address . '</p></td>';
+				echo '</tr>';
+			}
+			?>
+		</table>
 			</div>
 		</div>
+
+
 
 	<?php else : ?>
 
