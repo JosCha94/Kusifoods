@@ -201,7 +201,12 @@ input[type="number"] {
     display:flex;
   flex-direction: column;
   }
+
   #payment {
     display: none;
   }
+  .woocommerce-error{
+    display: none;
+  }
+
 }
