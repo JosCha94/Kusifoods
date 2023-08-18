@@ -29,11 +29,14 @@
 
   }
   .thankyou-2 {
-    width: 100%;
-    flex-direction: column
+    width: 100% !important;
+    flex-direction: column;
+    padding-left:calculate(0) !important;
+    padding-right: calculate(0) !important;
   }
   .w-50thanks{
-    width: 100%;
-    margin-bottom: calculate(10);
+    width: 100% !important;
+    margin-bottom: calculate(10) !important;;
   }
+
 }
