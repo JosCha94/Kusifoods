@@ -35,9 +35,11 @@ get_header(); ?>
 		<div class="div-404">
 			<div style="text-align:center;">
 				<h1>WE'RE SORRY!</h1>
-				<p class="ptext-simple">This page is not available.</p>
+				<p class="ptext-simple">This page is not available.</p>				
 			</div>
-
+<a href="<?php echo home_url(); ?>" class="btn-trans w-button btn-r">
+<?= __("Return to home", "kusi") ?>
+</a>
 		</div>
 
 	</main>

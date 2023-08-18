@@ -38,6 +38,7 @@
     "partials/**/*",
     "templates/**/*",
     "footer.php",
+    "404.php",
     "functions.php",
     "header.php",
     "page.php",
