@@ -91,13 +91,13 @@ $('.btn-en').on('click', function () {
 // cambiar ruta btn español
 $('.btn-es').on('click', function () {
   if (ruta_actual.startsWith(patron2)) {
-  }else
-  if (ruta_actual.startsWith(patron)) {
-    // let nuevo_valor = "https://kusifoods.com/es";
-    // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; 
-    let nuevo_valor = "http://kusifoods.local/es";
-    ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
-  }
+  } else
+    if (ruta_actual.startsWith(patron)) {
+      // let nuevo_valor = "https://kusifoods.com/es";
+      // let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; 
+      let nuevo_valor = "http://kusifoods.local/es";
+      ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+    }
   window.location.href = ruta_nueva;
 })
 
@@ -138,7 +138,7 @@ jQuery(document).ready(function () {
 
 })
 
-// cambiar color de borde btns idiomas con scroll
+// cambiar color de borde botons idiomas con scroll
 $(window).on('scroll', _ => {
   if ($(document).scrollTop() > 80) {
     if (ruta_actual.startsWith(patron2)) {
@@ -210,3 +210,69 @@ $(window).on('scroll', _ => {
       }
   }
 })
+
+// $(document).ready(function () {
+//   if (
+//     window.location.pathname.indexOf("/products/") > -1 ||
+//     window.location.pathname.indexOf("/checkout/") > -1 ||
+//     window.location.pathname.indexOf("/recipes/") > -1 ||
+//     window.location.pathname.indexOf("/legales/") > -1 ||
+//     window.location.pathname.indexOf("/confirmar/") > -1
+//   ) {
+//     $(".estilo-idiomas a").hover(function () {
+//       $(this).css("border-bottom", "1px solid var(--color-negro)");
+//     }, function () {
+//       $(this).css("border-bottom", "none");
+//     });
+//   } else {
+//     $(window).scroll(scrollFunction);
+//     function scrollFunction() {
+//       if ($(document).scrollTop() > 80) {
+//         $(".estilo-idiomas a").hover(function () {
+//           $(this).css("border-bottom", "1px solid var(--color-negro)");
+//         }, function () {
+//           $(this).css("border-bottom", "none");
+//         });
+//       } else {
+//         $(".estilo-idiomas a").hover(function () {
+//           $(this).css("border-bottom", "1px solid var(--color-beige)");
+//         }, function () {
+//           $(this).css("border-bottom", "none");
+//         });
+//       }
+//     }
+//   }
+// });
+
+$(document).ready(function () {
+  if (
+    window.location.pathname.indexOf("/products/") > -1 ||
+    window.location.pathname.indexOf("/checkout/") > -1 ||
+    window.location.pathname.indexOf("/recipes/") > -1 ||
+    window.location.pathname.indexOf("/legales/") > -1 ||
+    window.location.pathname.indexOf("/confirmar/") > -1
+  ) {
+    $(".estilo-idiomas a").hover(function () {
+      $(this).css("color", "var(--color-yellow)");
+    }, function () {
+      $(this).css("color", "var(--color-negro)");
+    });
+  } else {
+    $(window).scroll(scrollFunction);
+    function scrollFunction() {
+      if ($(document).scrollTop() > 80) {
+        $(".estilo-idiomas a").hover(function () {
+          $(this).css("color", "var(--color-yellow)");
+        }, function () {
+          $(this).css("color", "var(--color-negro)");
+        });
+      } else {
+        $(".estilo-idiomas a").hover(function () {
+          $(this).css("color", "#FFF");
+        }, function () {
+          $(this).css("color", "var(--color-beige)");
+        });
+      }
+    }
+  }
+});
