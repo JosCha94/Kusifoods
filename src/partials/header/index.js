@@ -15,6 +15,8 @@ export function initMenu() {
     $("#slideoutmenu").toggleClass("active-menu")
     $('.navbar').toggleClass('is-open')
     $(this).toggleClass("active-svg")
+    $(".estilo-idiomas").css("color", "#FAF5E5");
+    $(".estilo-idiomas a").css("color", "#FAF5E5");
   })
 
   const isNotNavbarTranparent = $(document).find('.is-not-navbar-transparent')
@@ -253,22 +255,22 @@ $(document).ready(function () {
     window.location.pathname.indexOf("/confirmar/") > -1
   ) {
     $(".estilo-idiomas a").hover(function () {
-      $(this).css("color", "var(--color-yellow)");
+      $(this).css("color", "var(--color-beige)");
     }, function () {
-      $(this).css("color", "var(--color-negro)");
+      $(this).css("color", "var(--color-beige)");
     });
   } else {
     $(window).scroll(scrollFunction);
     function scrollFunction() {
       if ($(document).scrollTop() > 80) {
         $(".estilo-idiomas a").hover(function () {
-          $(this).css("color", "var(--color-yellow)");
+          $(this).css("color", "var(--color-beige)");
         }, function () {
           $(this).css("color", "var(--color-negro)");
         });
       } else {
         $(".estilo-idiomas a").hover(function () {
-          $(this).css("color", "#FFF");
+          $(this).css("color", "var(--color-beige-web)");
         }, function () {
           $(this).css("color", "var(--color-beige)");
         });
