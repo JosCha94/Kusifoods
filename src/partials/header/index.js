@@ -163,7 +163,7 @@ $(window).on('scroll', _ => {
           window.location.pathname.indexOf("/checkout/") > -1 ||
           window.location.pathname.indexOf("/recipes/") > -1 ||
           window.location.pathname.indexOf("/legales/") > -1 ||
-    
+          window.location.pathname.indexOf("/confirmar/") > -1
         ) {
           $('.btn-en').css("border-bottom-color", "#262323")
           $('.btn-en').css("border-bottom-width", "1px")
