@@ -201,7 +201,7 @@ $ocultar = get_field("ocultar");
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="">
+            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="tribal recipes">
         </div>
         <?php
         $slider_markets = get_field("lista");
@@ -216,7 +216,7 @@ $ocultar = get_field("ocultar");
                 <?php if ($item_image) : ?>
                     <div class="card-maket">
                         <a <?= $item_image_url ? 'href="' . $item_image_url . '"' : '' ?> target="_blank" rel="noopener noreferrer">
-                            <img src="<?php echo $item_image['url'] ?>" alt="">
+                            <img src="<?php echo $item_image['url'] ?>" alt="supermarkets">
                             <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
                         </a>
                     </div>

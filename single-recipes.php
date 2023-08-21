@@ -43,7 +43,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 	</div>
 </section>
 <section class="message-text">
-	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="">
+	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="adorno">
 	<div class="container-lg">
 		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
@@ -148,7 +148,7 @@ if ($featured_posts) :
 							<div class="flex-center">
 								<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
 								<a href="<?= get_permalink($product->id) ?>">
-									<img class="img-product mrg-b-39" src="<?= $imgBest['url']; ?>">
+									<img class="img-product mrg-b-39" src="<?= $imgBest['url']; ?>" alt="<?= $imgBest['title']; ?>">
 								</a>
 							</div>
 						</div>
@@ -186,9 +186,9 @@ if ($featured_posts) :
 				<div class="w-322 mov-w-100 mov-hidden ml-best">
 
 					<a href="<?= get_permalink($product->id) ?>">
-						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>">
+						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>" alt="<?= $imgBest['title']; ?>">
 					</a>
-
+					
 					<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
 					<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>"> -->
 				</div>
