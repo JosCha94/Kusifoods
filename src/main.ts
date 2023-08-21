@@ -254,6 +254,11 @@ jQuery(document).ready(function () {
   jQuery(
     ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
   ).attr("href", window.location.href + "/products/");
+
+  jQuery(
+    ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product a img"
+  ).attr("alt", "best selling product in kusi foods");
+
 });
 
 
