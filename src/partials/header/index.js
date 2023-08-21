@@ -51,15 +51,15 @@ jQuery(document).ready(function () {
     window.location.pathname.indexOf("/legales/") > -1 ||
     window.location.pathname.indexOf("/confirmar/") > -1
   ) {
-    $(".estilo-idiomas").css("color", "#262323");
-    $(".estilo-idiomas a").css("color", "#262323");
+    $(".estilo-idiomas").css("color", "var(--color-negro)");
+    $(".estilo-idiomas a").css("color", "var(--color-negro)");
   }
 
   $(window).scroll(scrollFunction);
   function scrollFunction() {
     if ($(document).scrollTop() > 80) {
-      $(".estilo-idiomas").css("color", "#262323");
-      $(".estilo-idiomas a").css("color", "#262323");
+      $(".estilo-idiomas").css("color", "var(--color-negro)");
+      $(".estilo-idiomas a").css("color", "var(--color-negro)");
 
     } else {
       if (
@@ -69,11 +69,11 @@ jQuery(document).ready(function () {
         window.location.pathname.indexOf("/legales/") > -1 ||
         window.location.pathname.indexOf("/confirmar/") > -1
       ) {
-        $(".estilo-idiomas").css("color", "#262323");
-        $(".estilo-idiomas a").css("color", "#262323");
+        $(".estilo-idiomas").css("color", "var(--color-negro)");
+        $(".estilo-idiomas a").css("color", "var(--color-negro)");
       } else {
-        $(".estilo-idiomas").css("color", "#EAD2AA");
-        $(".estilo-idiomas a").css("color", "#EAD2AA");
+        $(".estilo-idiomas").css("color", "var(--color-beige)");
+        $(".estilo-idiomas a").css("color", "var(--color-beige)");
       }
     }
   }
@@ -114,11 +114,9 @@ jQuery(document).ready(function () {
       window.location.pathname.indexOf("/legales/") > -1 ||
       window.location.pathname.indexOf("/confirmar/") > -1
     ) {
-      $('.btn-es').css("border-bottom-color", "#262323")
-      $('.btn-es').css("border-bottom-width", "1px")
+      $('.btn-es').css("border-bottom", "1px solid var(--color-negro)")
     } else {
-      $('.btn-es').css("border-bottom-color", "#EAD2AA")
-      $('.btn-es').css("border-bottom-width", "1px")
+      $('.btn-es').css("border-bottom", "1px solid var(--color-beige)")
     }
 
   } else
@@ -130,17 +128,15 @@ jQuery(document).ready(function () {
         window.location.pathname.indexOf("/legales/") > -1 ||
         window.location.pathname.indexOf("/confirmar/") > -1
       ) {
-        $('.btn-en').css("border-bottom-color", "#262323")
-        $('.btn-en').css("border-bottom-width", "1px")
+        $('.btn-en').css("border-bottom", "1px solid var(--color-negro)")
       } else {
-        $('.btn-en').css("border-bottom-color", "#EAD2AA")
-        $('.btn-en').css("border-bottom-width", "1px")
+        $('.btn-en').css("border-bottom", "1px solid var(--color-beige)")
       }
     }
 
 })
 
-// cambiar color de borde botons idiomas con scroll
+// cambiar color de borde botons idiomas al hacer scroll
 $(window).on('scroll', _ => {
   if ($(document).scrollTop() > 80) {
     if (ruta_actual.startsWith(patron2)) {
@@ -151,12 +147,10 @@ $(window).on('scroll', _ => {
         window.location.pathname.indexOf("/legales/") > -1 ||
         window.location.pathname.indexOf("/confirmar/") > -1
       ) {
-        $('.btn-es').css("border-bottom-color", "#262323")
-        $('.btn-es').css("border-bottom-width", "1px")
+        $('.btn-es').css("border-bottom", "1px solid var(--color-negro)")
       }
       else {
-        $('.btn-es').css("border-bottom-color", "#262323")
-        $('.btn-es').css("border-bottom-width", "1px")
+        $('.btn-es').css("border-bottom", "1px solid var(--color-negro)")
       }
     } else
       if (ruta_actual.startsWith(patron)) {
@@ -167,12 +161,10 @@ $(window).on('scroll', _ => {
           window.location.pathname.indexOf("/legales/") > -1 ||
           window.location.pathname.indexOf("/confirmar/") > -1
         ) {
-          $('.btn-en').css("border-bottom-color", "#262323")
-          $('.btn-en').css("border-bottom-width", "1px")
+          $('.btn-en').css("border-bottom", "1px solid var(--color-negro)")
         }
         else {
-          $('.btn-en').css("border-bottom-color", "#262323")
-          $('.btn-en').css("border-bottom-width", "1px")
+          $('.btn-en').css("border-bottom", "1px solid var(--color-negro)")
         }
       }
 
@@ -186,12 +178,10 @@ $(window).on('scroll', _ => {
         window.location.pathname.indexOf("/legales/") > -1 ||
         window.location.pathname.indexOf("/confirmar/") > -1
       ) {
-        $('.btn-es').css("border-bottom-color", "#262323")
-        $('.btn-es').css("border-bottom-width", "1px")
+        $('.btn-es').css("border-bottom", "1px solid var(--color-negro)")
       }
       else {
-        $('.btn-es').css("border-bottom-color", "#EAD2AA")
-        $('.btn-es').css("border-bottom-width", "1px")
+        $('.btn-es').css("border-bottom", "1px solid var(--color-beige)")
       }
     } else
       if (ruta_actual.startsWith(patron)) {
@@ -202,16 +192,49 @@ $(window).on('scroll', _ => {
           window.location.pathname.indexOf("/legales/") > -1 ||
           window.location.pathname.indexOf("/confirmar/") > -1
         ) {
-          $('.btn-en').css("border-bottom-color", "#262323")
-          $('.btn-en').css("border-bottom-width", "1px")
+          $('.btn-en').css("border-bottom", "1px solid var(--color-negro)")
         }
         else {
-          $('.btn-en').css("border-bottom-color", "#EAD2AA")
-          $('.btn-en').css("border-bottom-width", "1px")
+          $('.btn-en').css("border-bottom", "1px solid var(--color-beige)")
         }
       }
   }
 })
+
+// Borde de btn idiomas con hover
+$(document).ready(function () {
+  if (
+    window.location.pathname.indexOf("/products/") > -1 ||
+    window.location.pathname.indexOf("/checkout/") > -1 ||
+    window.location.pathname.indexOf("/recipes/") > -1 ||
+    window.location.pathname.indexOf("/legales/") > -1 ||
+    window.location.pathname.indexOf("/confirmar/") > -1
+  ) {
+      $(".estilo-idiomas a").hover(function () {
+        $(this).css("border-bottom", "1px solid var(--color-negro)");
+      }, function () {
+        $(this).css("border-bottom", "none");
+      });
+  } else {
+    $(window).scroll(scrollFunction);
+    function scrollFunction() {
+
+      if ($(document).scrollTop() > 80) {
+        $(".estilo-idiomas a").hover(function () {
+          $(this).css("border-bottom", "1px solid var(--color-negro)");
+        }, function () {
+          $(this).css("border-bottom", "none");
+        });
+      } else {
+        $(".estilo-idiomas a").hover(function () {
+          $(this).css("border-bottom", "1px solid var(--color-beige)");
+        }, function () {
+          $(this).css("border-bottom", "none");
+        });
+      }
+    }
+  }
+});
 
 // $(document).ready(function () {
 //   if (
@@ -222,59 +245,26 @@ $(window).on('scroll', _ => {
 //     window.location.pathname.indexOf("/confirmar/") > -1
 //   ) {
 //     $(".estilo-idiomas a").hover(function () {
-//       $(this).css("border-bottom", "1px solid var(--color-negro)");
+//       $(this).css("color", "var(--color-beige)");
 //     }, function () {
-//       $(this).css("border-bottom", "none");
+//       $(this).css("color", "var(--color-beige)");
 //     });
 //   } else {
 //     $(window).scroll(scrollFunction);
 //     function scrollFunction() {
 //       if ($(document).scrollTop() > 80) {
 //         $(".estilo-idiomas a").hover(function () {
-//           $(this).css("border-bottom", "1px solid var(--color-negro)");
+//           $(this).css("color", "var(--color-beige)");
 //         }, function () {
-//           $(this).css("border-bottom", "none");
+//           $(this).css("color", "var(--color-negro)");
 //         });
 //       } else {
 //         $(".estilo-idiomas a").hover(function () {
-//           $(this).css("border-bottom", "1px solid var(--color-beige)");
+//           $(this).css("color", "var(--color-beige-web)");
 //         }, function () {
-//           $(this).css("border-bottom", "none");
+//           $(this).css("color", "var(--color-beige)");
 //         });
 //       }
 //     }
 //   }
 // });
-
-$(document).ready(function () {
-  if (
-    window.location.pathname.indexOf("/products/") > -1 ||
-    window.location.pathname.indexOf("/checkout/") > -1 ||
-    window.location.pathname.indexOf("/recipes/") > -1 ||
-    window.location.pathname.indexOf("/legales/") > -1 ||
-    window.location.pathname.indexOf("/confirmar/") > -1
-  ) {
-    $(".estilo-idiomas a").hover(function () {
-      $(this).css("color", "var(--color-beige)");
-    }, function () {
-      $(this).css("color", "var(--color-beige)");
-    });
-  } else {
-    $(window).scroll(scrollFunction);
-    function scrollFunction() {
-      if ($(document).scrollTop() > 80) {
-        $(".estilo-idiomas a").hover(function () {
-          $(this).css("color", "var(--color-beige)");
-        }, function () {
-          $(this).css("color", "var(--color-negro)");
-        });
-      } else {
-        $(".estilo-idiomas a").hover(function () {
-          $(this).css("color", "var(--color-beige-web)");
-        }, function () {
-          $(this).css("color", "var(--color-beige)");
-        });
-      }
-    }
-  }
-});
