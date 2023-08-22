@@ -8,7 +8,7 @@ export function initHomeSlider() {
     const cantSlides = slides.length;
 	// console.log(cantSlides);
 	const splide = new Splide(banner, {
-		type: "loop",
+		type: "slide",
 		speed: 2000,
 		autoplay: true,
 		interval: 6000,
@@ -32,6 +32,7 @@ export function initHomeSlider() {
 			},
 		},
 	});
+	
 	splide.mount();
 }
 
