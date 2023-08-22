@@ -26,7 +26,6 @@ $slider_banner = get_field("imagenes_slider");
                     $item_text = $item["descripcion"];
                     $item_button_text = $item["texto_boton"];
                     $item_button_url = $item["link_boton"];
-                    $num_slides_inicio = $num_slides_inicio + 1;
                     ?>
                     <li class="splide__slide container-main bg-main-banner" style="background-image:linear-gradient(0deg, rgb(2 2 2 / 0.60), rgb(2 2 2 / 0.85)),url(<?= $item_image_url; ?>)">
                         <div class="bg-main-banner-inner">
@@ -64,13 +63,13 @@ $slider_banner = get_field("imagenes_slider");
         </div>
 
         <div class="splide__arrows splide__arrows--ltr" style="display:none;">
-            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
+            <button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
                 <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path id="line_start_arrow_notch" d="M15.4 22L0 11L15.4 0L10.605 9.42857L42.6095 9.42855V12.5714L10.605 12.5714L15.4 22Z" fill="#EAD2AA" />
                 </svg>
             </button>
 
-            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track" style="display:<?= ($num_slides_inicio > 1) ? 'block' : 'none'; ?>;">
+            <button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track">
                 <svg width="43" height="22" viewBox="0 0 43 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path id="line_start_arrow_notch" d="M27.2094 -1.34631e-06L42.6094 11L27.2094 22L32.0044 12.5714L-9.07285e-05 12.5714L-9.04537e-05 9.42858L32.0044 9.42857L27.2094 -1.34631e-06Z" fill="#EAD2AA" />
                 </svg>
