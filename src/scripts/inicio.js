@@ -18,4 +18,19 @@ jQuery(document).ready(function ($) {
         $(".woocommerce-table--order-details tfoot tr:eq(1) td").text('Tarjetas de crédito/débito');
 
     }
+
+
+    $('.slider-productos ul .slick-list .slick-track .slick-slide div li a img').each(function () {
+        let misrc = $(this).attr('src');
+        let actualsrc = '.png';
+        let newsrc = ".webp";
+    
+        if (misrc.endsWith(actualsrc)) {
+            let newSrc = misrc.replace(actualsrc, newsrc);
+            $(this).attr('src', newSrc);
+        }
+    });
 });
+
+
+

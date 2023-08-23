@@ -7,7 +7,7 @@ $correo_2 = get_field('correo_2');
 $telefono = get_field('telefono');
 $link_instagram = get_field('link_instagram');
 ?>
-<section id="contact-page" style="background: linear-gradient(0deg, rgba(2, 2, 2, 0.6), rgba(2, 2, 2, 0.70)), url('<?= $imagen_fondo['url'] ?>')">
+<section id="contact-page" style="background: linear-gradient(0deg, rgba(2, 2, 2, 0.6), rgba(2, 2, 2, 0.70)), url('<?= to_webp_image($imagen_fondo['url']) ?>')">
    <!-- <img src="<?= $imagen_fondo['url'] ?>" alt=""">-->
     <div class="titulo">
         <h1 class="color-beige"><?= $titulo ?></h1>

@@ -30,7 +30,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 
 <section class="intro-recipes">
 	<div class="container-lg d-flex d-space-b mov-flex-wrap">
-		<div class="img-receta-p" style="background: url('<?php echo $imagen_principal['url']; ?>')">
+		<div class="img-receta-p" style="background: url('<?php echo to_webp_image($imagen_principal['url']) ?>')">
 			<svg class="position-b-down" width="191" height="171" viewBox="0 0 191 171" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<path d="M134.009 139.616C128.456 141.935 51.4767 176.847 33.6112 169.509C16.0486 162.295 0.746264 153.886 0.746264 153.886L28.7137 127.154C37.3817 123.282 57.2165 101.703 57.2165 101.703L93.0523 52.3677L119.273 23.856L155.626 37.0187L155.983 37.8731L176.267 0.55264L190.039 10.1024L165.688 59.9081L164.158 61.049L174.404 90.3839C174.404 90.3839 139.136 137.475 134.009 139.616Z" fill="<?= $color; ?>" />
 			</svg>
@@ -43,7 +43,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 	</div>
 </section>
 <section class="message-text">
-	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-101-1.png" alt="adorno">
+	<img src="<?= to_webp_image($ruta.'/wp-content/uploads/2023/05/Group-101-1.png')?>" alt="adorno">
 	<div class="container-lg">
 		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
@@ -64,7 +64,7 @@ $imagen_ingredientes = get_field("imagen_ingredientes");
 			<p class="color-negro ptitle-simple-4"><?= $titulo_ingredientes; ?></p>
 			<div class="color-negro ptitle-simple-5"><?= $ingredientes; ?></div>
 		</div>
-		<div class="img-enjoy-meals" style="background: url('<?php echo $imagen_ingredientes['url']; ?>')">
+		<div class="img-enjoy-meals" style="background: url('<?php echo to_webp_image($imagen_ingredientes['url']) ?>')">
 			<svg class="position-b-down-1" width="190" height="171" viewBox="0 0 190 171" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<path d="M56.2406 139.616C61.794 141.935 138.773 176.847 156.639 169.509C174.201 162.295 189.504 153.886 189.504 153.886L161.536 127.154C152.868 123.282 133.034 101.703 133.034 101.703L97.1977 52.3677L70.9767 23.856L34.624 37.0187L34.2671 37.8731L13.9831 0.55264L0.21107 10.1024L24.5619 59.9081L26.0921 61.049L15.8463 90.3839C15.8463 90.3839 51.1144 137.475 56.2406 139.616Z" fill="<?= $color; ?>" />
 			</svg>
@@ -88,7 +88,7 @@ $color = get_field("color_principal_receta");
 					$descripcion = get_sub_field('descripcion');
 				?>
 					<div class="card-step d-flex d-flex-space-b mov-flex-wrap">
-						<div class="img-step" style="background: url('<?php echo $image['url']; ?>')"></div>
+						<div class="img-step" style="background: url('<?php echo to_webp_image($image['url']) ?>')"></div>
 						<div class="text-step">
 							<div class="parent-tit">
 								<svg width="92" height="62" viewBox="0 0 92 62" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +126,7 @@ if ($featured_posts) :
 ?>
 	<section class="best-sellers-2" style="background:#EAD2AA !important;">
 		<div class="container-lg d-flex d-flex-space-b mov-flex-wrap">
-			<div class="img-presentation mov-hidden" style="background: url('<?php echo $image_url; ?>')"></div>
+			<div class="img-presentation mov-hidden" style="background: url('<?php echo to_webp_image($image_url) ?>')"></div>
 			<!--<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?> -->
 
 			<div class="part-presentation mov-flex-wrap">
@@ -140,7 +140,7 @@ if ($featured_posts) :
 						<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
 						<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
 					</svg>
-					<div class="img-presentation desk-hidden" style="background: url('<?php echo wp_get_attachment_url( $imagen_relacionada, $size ); ?>')"></div>
+					<div class="img-presentation desk-hidden" style="background: url('<?php echo to_webp_image(wp_get_attachment_url( $imagen_relacionada, $size )) ?>')"></div>
 					<div class="w-322 mov-w-100 flex-row">
 
 						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
@@ -148,7 +148,7 @@ if ($featured_posts) :
 							<div class="flex-center">
 								<?php $imgBest = get_field("img_best_sellers", $product->id); ?>
 								<a href="<?= get_permalink($product->id) ?>">
-									<img class="img-product mrg-b-39" src="<?= $imgBest['url']; ?>" alt="<?= $imgBest['title']; ?>">
+									<img class="img-product mrg-b-39" src="<?= to_webp_image($imgBest['url']) ?>" alt="<?= $imgBest['title']; ?>">
 								</a>
 							</div>
 						</div>
@@ -186,7 +186,7 @@ if ($featured_posts) :
 				<div class="w-322 mov-w-100 mov-hidden ml-best">
 
 					<a href="<?= get_permalink($product->id) ?>">
-						<img class="mrg-b-39" src="<?= $imgBest['url']; ?>" alt="<?= $imgBest['title']; ?>">
+						<img class="mrg-b-39" src="<?= to_webp_image($imgBest['url']) ?>" alt="<?= $imgBest['title']; ?>">
 					</a>
 					
 					<!-- <?php $image = wp_get_attachment_image_src(get_post_thumbnail_id($product->id), 'single-post-thumbnail'); ?>
@@ -232,7 +232,7 @@ if ($featured_posts) :
 				?>
 				<a class="link-receta" href="<?= $item_url; ?>">
 					<div class="card-receta">
-						<div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
+						<div class="img-box-receta" style="background: url( <?php echo to_webp_image($image['url']) ?>);"></div>
 						<div class="card-receta-text">
 							<?php if ($item_title) : ?>
 								<p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>

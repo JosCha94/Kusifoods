@@ -13,7 +13,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 $slider_banner = get_field("imagenes_slider");
 ?>
 <?php if ($slider_banner) : ?>
-    <section class="splide main-banner img-banner-othe" style="--bg-image: url(<?= get_public_asset('/img/home/slider-decoration.svg') ?>);--bg-mobile-image: url(<?= get_public_asset('/img/home/slider-decoration-mobile.svg') ?>)">
+    <section class="splide main-banner img-banner-othe" style="--bg-image: url(<?= to_webp_image(get_public_asset('/img/home/slider-decoration.svg')) ?>);--bg-mobile-image: url(<?= to_webp_image(get_public_asset('/img/home/slider-decoration-mobile.svg')) ?>)">
 
         <div class="splide__track">
             <ul class="splide__list">
@@ -37,7 +37,7 @@ $slider_banner = get_field("imagenes_slider");
                                 <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
                             <?php endif; ?>
                             <a class="mov-hidden" href="#best-sellers">
-                                <img class="img-scroll-down" src="<?= $ruta ?>/wp-content/uploads/2023/04/expand_circle_down.png" alt="Icono scroll down">
+                                <img class="img-scroll-down" src="<?= to_webp_image($ruta .'/wp-content/uploads/2023/04/expand_circle_down.png')?>" alt="Icono scroll down">
                             </a>
                         </div>
 
@@ -105,7 +105,7 @@ $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story inicio-our-story">
-    <img class="img-ornament" src="<?= $ruta ?>/wp-content/uploads/2023/05/recursos-02.png" alt="tribal adorno">
+    <img class="img-ornament" src="<?= to_webp_image($ruta .'/wp-content/uploads/2023/05/recursos-02.png')?>" alt="tribal adorno">
     <div class=" container-lg d-flex h-100-complete mov-flex-wrap ">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
@@ -129,7 +129,7 @@ $slider_vertical = get_field('slider_vertical');
                             $image = get_sub_field('imagen_vertical');
                         ?>
                             <li class="splide__slide">
-                                <img src="<?php echo $image['url'] ?>" alt="Imagen chefs" class="redondeado">
+                                <img src="<?php echo to_webp_image($image['url']) ?>" alt="Imagen chefs" class="redondeado">
                             </li>
                         <?php endwhile; ?>
                     </ul>
@@ -177,7 +177,7 @@ $Boton_recipes = get_field("boton_recipes");
                 ?>
                 <a class="link-receta" href="<?= $item_url; ?>">
                     <div class="card-receta">
-                        <div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
+                        <div class="img-box-receta" style="background: url( <?php echo to_webp_image($image['url']); ?>);"></div>
                         <div class="card-receta-text">
                             <?php if ($item_title) : ?>
                                 <p class="p-titulo_box color-negro mrg-top-18 mov-mrg-t-12 "><?= $item_title; ?></p>
@@ -200,7 +200,7 @@ $ocultar = get_field("ocultar");
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="tribal recipes">
+            <img class="tribal-recipes" src="<?= to_webp_image($ruta. '/wp-content/uploads/2023/05/VECTOR-03.png')?>" alt="tribal recipes">
         </div>
         <?php
         $slider_markets = get_field("lista");
@@ -214,10 +214,12 @@ $ocultar = get_field("ocultar");
                 ?>
                 <?php if ($item_image) : ?>
                     <div class="card-maket">
-                        <a <?= $item_image_url ? 'href="' . $item_image_url . '"' : '' ?> target="_blank" rel="noopener noreferrer">
-                            <img src="<?php echo $item_image['url'] ?>" alt="supermarkets">
+                        <!-- <a <?= $item_image_url ? 'href="' . $item_image_url . '"' : '' ?> target="_blank" rel="noopener noreferrer"> -->
+                       <div>
+                            <img src="<?php echo to_webp_image($item_image['url']) ?>" alt="supermarkets">
                             <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
-                        </a>
+                      </div>
+                        <!-- </a> -->
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>

@@ -42,3 +42,18 @@ function cambiar_texto_boton_add_to_cart()
 	return 'Add to Cart';
 }
 add_filter('woocommerce_product_add_to_cart_text', 'cambiar_texto_boton_add_to_cart');
+
+
+function to_webp_image($html)
+{
+//   $pattern = '/(.svg|.webp)/';
+//   $svg_exist = preg_match($pattern, $html);
+	
+//   if (!$svg_exist) {
+	$html = str_replace('.png', '.webp', $html);
+    $html = str_replace('.jpg', '.webp', $html);
+    $html = str_replace('.jpeg', '.webp', $html);
+//   }
+
+  return $html;
+}
