@@ -6,6 +6,16 @@ $texto_color_3 = get_field("texto_color_3");
 $texto_color_4 = get_field("texto_color_4");
 $texto_color_5 = get_field("texto_color_5");
 ?>
+<?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+    $ruta = $nuevaRuta;
+} else {
+    $ruta = $ruta_actual;
+}
+?>
 <section class="intro-products is-not-navbar-transparent">
     <p class="p-titulo_box color-negro"><?= $subtitulo; ?></p>
     <img class="img-intro-1 mov-hidden" src="<?= get_public_asset('/img/products/banner-deco-left.svg') ?>" alt="Banner deco left">
@@ -22,7 +32,7 @@ $texto_color_5 = get_field("texto_color_5");
             <path d="M12.0833 16.3125L17.5208 10.875L15.799 9.18333L12.0833 12.899L8.36771 9.18333L6.64583 10.875L12.0833 16.3125ZM12.0833 24.1667C10.4118 24.1667 8.84097 23.8493 7.37083 23.2145C5.9007 22.5805 4.62188 21.7198 3.53438 20.6323C2.44688 19.5448 1.58614 18.266 0.952167 16.7958C0.317389 15.3257 0 13.7549 0 12.0833C0 10.4118 0.317389 8.84097 0.952167 7.37083C1.58614 5.9007 2.44688 4.62188 3.53438 3.53438C4.62188 2.44688 5.9007 1.58574 7.37083 0.950958C8.84097 0.316986 10.4118 0 12.0833 0C13.7549 0 15.3257 0.316986 16.7958 0.950958C18.266 1.58574 19.5448 2.44688 20.6323 3.53438C21.7198 4.62188 22.5805 5.9007 23.2145 7.37083C23.8493 8.84097 24.1667 10.4118 24.1667 12.0833C24.1667 13.7549 23.8493 15.3257 23.2145 16.7958C22.5805 18.266 21.7198 19.5448 20.6323 20.6323C19.5448 21.7198 18.266 22.5805 16.7958 23.2145C15.3257 23.8493 13.7549 24.1667 12.0833 24.1667ZM12.0833 21.75C14.7819 21.75 17.0677 20.8135 18.9406 18.9406C20.8135 17.0677 21.75 14.7819 21.75 12.0833C21.75 9.38472 20.8135 7.09896 18.9406 5.22604C17.0677 3.35313 14.7819 2.41667 12.0833 2.41667C9.38472 2.41667 7.09896 3.35313 5.22604 5.22604C3.35313 7.09896 2.41667 9.38472 2.41667 12.0833C2.41667 14.7819 3.35313 17.0677 5.22604 18.9406C7.09896 20.8135 9.38472 21.75 12.0833 21.75Z" fill="#262323" />
         </svg>
     </a>
-    <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="adorno">
+    <img class="desk-hidden" src="<?php echo to_webp_image($ruta.'/wp-content/uploads/2023/05/Group-63-1.png')?>" alt="adorno">
 </section>
 
 <section class="list-cat" id="lista-categorias">
@@ -95,7 +105,7 @@ $texto_color_5 = get_field("texto_color_5");
         <?php } ?>
     <?php } ?>
 
-    <img class="desk-hidden" src="<?php echo home_url(); ?>/wp-content/uploads/2023/05/Group-63-1.png" alt="decoracion">
+    <img class="desk-hidden" src="<?php echo to_webp_image($ruta.'/wp-content/uploads/2023/05/Group-63-1.png')?>" alt="decoracion">
 
 </section>
 <?php
@@ -103,7 +113,7 @@ $imagen_de_fondo = get_field("imagen_de_fondo");
 $texto = get_field("texto");
 $texto_movil = get_field("texto_movil");
 ?>
-<section class="banner-products" style="background: url(<?php echo $imagen_de_fondo['url']; ?>)">
+<section class="banner-products" style="background: url(<?php echo to_webp_image($imagen_de_fondo['url']) ?>)">
     <h2 class="color-beige w-1720 mov-hidden"><?= $texto; ?></h2>
     <h2 class="color-beige w-1720 desk-hidden"><?= $texto_movil; ?></h2>
 </section>
@@ -139,7 +149,7 @@ $texto_movil = get_field("texto_movil");
                 ?>
                 <a class="link-receta" href="<?= $item_url; ?>">
                     <div class="card-receta">
-                        <div class="img-box-receta" style="background: url( <?php echo $image['url']; ?>);"></div>
+                        <div class="img-box-receta" style="background: url( <?php echo to_webp_image($image['url']) ?>);"></div>
                         <div class="card-receta-text">
                             <?php if ($item_title) : ?>
                                 <p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>

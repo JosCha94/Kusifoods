@@ -31,8 +31,8 @@ export function initHomeSlider() {
 				arrows: false,
 			},
 		},
-	})
-	splide.mount()
+	});	
+	splide.mount();
 }
 
 export function initOurStorySlide() {

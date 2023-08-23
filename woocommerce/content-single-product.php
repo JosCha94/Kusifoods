@@ -266,7 +266,7 @@ $titulo_presentaciones = get_field("titulo_presentaciones", $id);
 			<?php if ($titulo_caracteristicas) : ?>
 				<h2 class="color-negro w-645"><?= $titulo_caracteristicas; ?></h2>
 			<?php endif; ?>
-			<img class="tribal-recipes" src="<?= get_public_asset('/img/story/deco-bottom.png') ?>" alt="">
+			<img class="tribal-recipes" src="<?= to_webp_image(get_public_asset('/img/story/deco-bottom.png')) ?>" alt="">
 		</div>
 		<p class="color-negro p-titulo_box mov-hidden"><?= $subtitulo_caracteristicas; ?></p>
 		<div class="row-caract mrg-top-55">
@@ -322,7 +322,7 @@ $ocultar = get_field('ocultar_slider', $id);
 			<?php while (have_rows('galeria_de_imagenes')) : the_row();
 				$image = get_sub_field('imagen');
 			?>
-				<div class="box-gallery" style="background: url(<?php echo $image['url']; ?>)">
+				<div class="box-gallery" style="background: url(<?php echo to_webp_image($image['url']) ?>)">
 				</div>
 			<?php endwhile; ?>
 		</div>
@@ -432,7 +432,7 @@ $ocultar = get_field('ocultar_slider', $id);
 								$query->the_post();
 								$img_producto = get_the_post_thumbnail_url($id_producto, 'full');
 						?>
-								<img src="<?php echo esc_url($img_producto); ?>" alt="Imagen del producto" class="img_modal">
+								<img src="<?php echo to_webp_image(esc_url($img_producto)) ?>" alt="Imagen del producto" class="img_modal">
 						<?php
 							}
 							wp_reset_postdata();
@@ -565,7 +565,7 @@ $ocultar = get_field('ocultar_slider', $id);
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-			<img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.png" alt="decoración">
+			<img class="tribal-recipes" src="<?= to_webp_image($ruta.'/wp-content/uploads/2023/05/VECTOR-03.png')?>" alt="decoración">
 		</div>
 		<?php
 		$slider_markets = get_field("lista", 5);
@@ -579,7 +579,7 @@ $ocultar = get_field('ocultar_slider', $id);
 				?>
 				<?php if ($item_image) : ?>
 					<div class="card-maket">
-						<img src="<?php echo $item_image['url'] ?>" alt="logo-spermarket">
+						<img src="<?php echo to_webp_image($item_image['url']) ?>" alt="logo-spermarket">
 						<p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
 					</div>
 				<?php endif; ?>
@@ -674,12 +674,12 @@ $imagen_ = get_field('imagen_happy');
 			?>
 
 			<p class="mrg-l-17 p-parraf color-negro"><?php echo $comentarios; ?> <?= __("reviews", "kusi") ?></p>
-			<img class="desk-hidden" src="<?php echo $imagen_['url']; ?>" alt="Imagen happy customers">
+			<img class="desk-hidden" src="<?php echo to_webp_image($imagen_['url']) ?>" alt="Imagen happy customers">
 			<a class="desk-hidden mov-d-flex btn-dark pdt-btn" href="#modal_review" rel="modal:open"><?= $titulo_leave_a_comment; ?></a>
 
 		</div>
 		<div class="column-comments">
-			<img class="mov-hidden" src="<?php echo $imagen_['url'] ?>" alt="Imagen happy customers">
+			<img class="mov-hidden" src="<?php echo to_webp_image($imagen_['url']) ?>" alt="Imagen happy customers">
 			<div class="list-comments">
 				<?php
 				$comments3 = get_comments(array(
