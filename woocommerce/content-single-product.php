@@ -565,7 +565,7 @@ $ocultar = get_field('ocultar_slider', $id);
 	<div class="container-lg">
 		<div class="column-recipes">
 			<h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-			<img class="tribal-recipes" src="<?= to_webp_image($ruta.'/wp-content/uploads/2023/05/VECTOR-03.png')?>" alt="decoración">
+			<img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.webp" alt="decoración">
 		</div>
 		<?php
 		$slider_markets = get_field("lista", 5);

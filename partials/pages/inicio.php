@@ -37,7 +37,7 @@ $slider_banner = get_field("imagenes_slider");
                                 <p class="description-banner p-parraf color-beige fz-19"><?= $item_text; ?></p>
                             <?php endif; ?>
                             <a class="mov-hidden" href="#best-sellers">
-                                <img class="img-scroll-down" src="<?= to_webp_image($ruta .'/wp-content/uploads/2023/04/expand_circle_down.png')?>" alt="Icono scroll down">
+                                <img class="img-scroll-down" src="<?= $ruta ?>/wp-content/uploads/2023/04/expand_circle_down.webp" alt="Icono scroll down">
                             </a>
                         </div>
 
@@ -105,7 +105,7 @@ $url_boton_story = get_field('url_boton_story');
 $slider_vertical = get_field('slider_vertical');
 ?>
 <section class="our-story inicio-our-story">
-    <img class="img-ornament" src="<?= to_webp_image($ruta .'/wp-content/uploads/2023/05/recursos-02.png')?>" alt="tribal adorno">
+    <img class="img-ornament" src="<?= $ruta ?>/wp-content/uploads/2023/05/recursos-02.webp" alt="tribal adorno">
     <div class=" container-lg d-flex h-100-complete mov-flex-wrap ">
         <div class="part-text">
             <?php if ($subtitulo_story) : ?>
@@ -200,7 +200,7 @@ $ocultar = get_field("ocultar");
     <div class="container-lg">
         <div class="column-recipes">
             <h2 class="color-negro p-titulo_producto"><?= __("Find us in all supermarkets", "kusi") ?></h2>
-            <img class="tribal-recipes" src="<?= to_webp_image($ruta. '/wp-content/uploads/2023/05/VECTOR-03.png')?>" alt="tribal recipes">
+            <img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/05/VECTOR-03.webp" alt="tribal recipes">
         </div>
         <?php
         $slider_markets = get_field("lista");
