@@ -43,7 +43,7 @@ if (substr($ruta_actual, -strlen($patron)) === $patron) {
 	</div>
 </section>
 <section class="message-text">
-	<img src="<?= to_webp_image($ruta.'/wp-content/uploads/2023/05/Group-101-1.png')?>" alt="adorno">
+	<img src="<?= $ruta ?>/wp-content/uploads/2023/05/Group-101-1.webp" alt="adorno">
 	<div class="container-lg">
 		<p class="ptext-simple-3 color-negro w-1140 mov-w-100"><?= $mensaje; ?></p>
 	</div>
