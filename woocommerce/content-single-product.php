@@ -266,7 +266,7 @@ $titulo_presentaciones = get_field("titulo_presentaciones", $id);
 			<?php if ($titulo_caracteristicas) : ?>
 				<h2 class="color-negro w-645"><?= $titulo_caracteristicas; ?></h2>
 			<?php endif; ?>
-			<img class="tribal-recipes" src="<?= to_webp_image(get_public_asset('/img/story/deco-bottom.png')) ?>" alt="">
+			<img class="tribal-recipes" src="<?= $ruta ?>/wp-content/uploads/2023/08/deco-bottom.webp" alt="adorno">
 		</div>
 		<p class="color-negro p-titulo_box mov-hidden"><?= $subtitulo_caracteristicas; ?></p>
 		<div class="row-caract mrg-top-55">
