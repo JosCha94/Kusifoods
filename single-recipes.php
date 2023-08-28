@@ -140,7 +140,7 @@ if ($featured_posts) :
 						<path d="M69.5 9L70.9593 13.4914L75.6819 13.4914L71.8613 16.2672L73.3206 20.7586L69.5 17.9828L65.6794 20.7586L67.1387 16.2672L63.3181 13.4914H68.0407L69.5 9Z" fill="#262323" />
 						<path d="M84.5 9L85.9593 13.4914L90.6819 13.4914L86.8613 16.2672L88.3206 20.7586L84.5 17.9828L80.6794 20.7586L82.1387 16.2672L78.3181 13.4914H83.0407L84.5 9Z" fill="#262323" />
 					</svg>
-					<div class="img-presentation desk-hidden" style="background: url('<?php echo to_webp_image(wp_get_attachment_url( $imagen_relacionada, $size )) ?>')"></div>
+					<div class="img-presentation desk-hidden" style="background: url('<?php echo to_webp_image($image_url) ?>')"></div>
 					<div class="w-322 mov-w-100 flex-row">
 
 						<!--	<img class="img-more-products mrg-b-39" src="<?php echo $image[0]; ?>">-->
