@@ -30,7 +30,7 @@ $titulo_ourStory = get_field("titulo_ourstory");
     <?php if ($descripcion_story) : ?>
         <div class="color-negro p-parraf p-w-705 mov-w-100 fw-400 fz-19"><?= $descripcion_story; ?></div>
     <?php endif; ?>
-    <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?= to_webp_image(get_public_asset('/img/story/deco-bottom.png')) ?>" alt="Decoration">
+    <img class="tribal-recipes mrg-top-73 mov-mrg-top-63" src="<?= $ruta ?>/wp-content/uploads/2023/08/deco-bottom.webp" alt="Decoration">
 </section>
 <?php
 $titulo_chef = get_field("titulo_chef");
