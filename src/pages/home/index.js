@@ -31,7 +31,7 @@ export function initHomeSlider() {
 				arrows: false,
 			},
 		},
-	});	
+	});
 	splide.mount();
 }
 
@@ -66,3 +66,4 @@ export function initOurStorySlide() {
 	})
 	splide.mount({ AutoScroll })
 }
+
