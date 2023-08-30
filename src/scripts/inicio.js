@@ -30,6 +30,21 @@ jQuery(document).ready(function ($) {
             $(this).attr('src', newSrc);
         }
     });
+
+    // guion en nombre producto best sellers
+    $('.slider-productos ul .slick-list .slick-track .slick-slide div li a .center-title-price').each(function () {
+        let texto1 = $(this).text();
+        let pp = texto1.indexOf('$')
+
+        if(pp !== -1) {
+            let pri = texto1.substring(0, pp);
+            let seg = texto1.substring(pp);
+
+            let nuevo = pri+' - '+seg;
+            $(this).html('<p>'+nuevo+'</p>');
+        }
+        // console.log(texto1);
+    })
 });
 
 

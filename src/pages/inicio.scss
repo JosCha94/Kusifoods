@@ -411,6 +411,7 @@
   top: 115% !important;
   right: calc(100vw * (-200 / var(--width_base)));
 }
+
 .slider-market .slick-next {
   right: 0px !important;
 }
@@ -528,6 +529,13 @@
   justify-content: flex-end;
 }
 
-// .btn-supermarkets{
-
-// }
+.center-title-price p {
+  padding: 0 !important;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-size: calc(100vw * 15 / var(--width_base)) !important;
+  line-height: calc(100vw * 25 / var(--width_base));
+  color: var(--color-negro);
+  text-align: center;
+}
