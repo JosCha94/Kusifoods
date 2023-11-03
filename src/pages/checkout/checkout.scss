@@ -10,11 +10,11 @@
   //   padding: calculate(30) calc(100vw * (93 / var(--width_base)));
   //   width: calculate(825);
   // }
-  .section-chk-1{
+  .section-chk-1 {
     background: var(--color-negro);
     padding: calculate(40) calculate(93);
-      width: calculate(825);
-    
+    width: calculate(825);
+
   }
 
   // .div_checkout-child-2 {
@@ -22,11 +22,11 @@
   //   padding: calc(100vw * (30 / var(--width_base))) calc(100vw * (119 / var(--width_base)));
   //   width: calc(100vw * (1095 / var(--width_base)));
   // }
-  .section-chk-2{
+  .section-chk-2 {
     padding: calculate(40) calculate(119);
     width: calculate(1095);
     background-color: var(--color-beige-web);
-    
+
   }
 }
 
@@ -64,7 +64,8 @@
   border-color: var(--color-beige-web);
   color: var(--color-beige-web);
   background: #262323;
-  &:hover{
+
+  &:hover {
     color: var(--color-negro) !important;
     background: var(--color-beige-web) !important;
   }
@@ -72,11 +73,13 @@
 
 .btn-pay-chk {
   border-color: var(--color-beige-web);
-  &:hover{
+
+  &:hover {
     color: var(--color-negro) !important;
     background: var(--color-beige-web) !important;
   }
-  &:focus{
+
+  &:focus {
     color: var(--color-beige-web) !important;
     background: var(--color-negro) !important;
   }
@@ -206,9 +209,10 @@
   display: none;
 }
 
-.chk-checkout-section{
+.chk-checkout-section {
+
   #order_review_heading,
-  .shop_table{
+  .shop_table {
     display: none;
   }
 }
@@ -234,7 +238,7 @@
 
 .shipping_address {
 
-  label{
+  label {
     color: white;
     font-family: "Inter";
     font-style: normal;
@@ -242,11 +246,29 @@
     font-size: calc(100vw * 20 / var(--width_base));
     line-height: calc(100vw * 25 / var(--width_base));
   }
-  input{
-  height: calc(100vw * 40 / var(--width_base));
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 300;
-  font-size: calc(100vw * 15 / var(--width_base));
+
+  input {
+    height: calc(100vw * 40 / var(--width_base));
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 300;
+    font-size: calc(100vw * 15 / var(--width_base));
+  }
 }
+
+.woocommerce-additional-fields {
+  color: #EAD2AA;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(100vw * 20 / var(--width_base));
+  line-height: calc(100vw * 25 / var(--width_base));
+  margin-top: calc(100vw * 20 / var(--width_base));;
+  .woocommerce-additional-fields__field-wrapper{
+    color: white;
+  }
+}
+
+.w-100ext{
+  width: 100% !important;
 }
