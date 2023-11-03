@@ -256,19 +256,31 @@
   }
 }
 
-.woocommerce-additional-fields {
-  color: #EAD2AA;
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 500;
-  font-size: calc(100vw * 20 / var(--width_base));
-  line-height: calc(100vw * 25 / var(--width_base));
-  margin-top: calc(100vw * 20 / var(--width_base));;
+.col-1 .woocommerce-additional-fields {
+margin-top: calc(100vw * 30 / var(--width_base));
+  h3{
+    color: #EAD2AA;
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500 !important;
+    font-size: calc(100vw * 25 / var(--width_base)) !important;
+    line-height: calc(100vw * 30 / var(--width_base))!important;    
+  }
   .woocommerce-additional-fields__field-wrapper{
     color: white;
+    font-weight: 500;
+    font-size: calc(2000vw / var(--width_base));
   }
 }
 
 .w-100ext{
   width: 100% !important;
+}
+
+.font-ext{
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500 !important;
+  font-size: calc(100vw * 25 / var(--width_base)) !important;
+  line-height: calc(100vw * 30 / var(--width_base))!important;
 }
