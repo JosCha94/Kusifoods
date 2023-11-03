@@ -309,16 +309,20 @@
     padding-top: calc(100vw * (20 / var(--width_base)));
     padding-bottom: calc(100vw * (35 / var(--width_base)));
   }
-  
-  .main-banner::after{
+
+  .main-banner::after {
     transform: rotate(-50deg);
-  }
-  .insta-btns{
-    margin-top:calculate(34);
+    display: none;
   }
 
-  .redondeado{
-  border-radius: calculate(10);
-  height: 100% !important;
-}
+  .insta-btns {
+    margin-top: calculate(34);
+  }
+
+  .redondeado {
+    border-radius: calculate(10);
+    height: 100% !important;
+  }
+
+
 }

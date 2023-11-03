@@ -110,8 +110,8 @@
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  font-size: calc(100vw * (15 / var(--width_base)));
-  line-height: calc(100vw * (16 / var(--width_base)));
+  font-size: calculate(17);
+  line-height: calculate(18);
 }
 
 #slideoutmenu {
@@ -166,15 +166,15 @@
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  font-size: calc(100vw * 15 / var(--width_base));
-  line-height: calc(100vw * 16 / var(--width_base));
+  font-size: calculate(17);
+  line-height: calculate(18);
 
   a {
     color: var(--color-beige);
   }
 
   a:hover {
-    text-decoration: underline var(--color-beige) !important;
+    // border-bottom: 1px solid var(--color-beige);
   }
 }
 
@@ -186,6 +186,7 @@
   justify-content: center;
 }
 
-.div-idiomas {
-  visibility: hidden !important;
+.borde-negro {
+  border-bottom-color: #262323 !important;
+  border-bottom-width: 1px !important;
 }

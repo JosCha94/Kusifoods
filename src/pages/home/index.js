@@ -1,24 +1,24 @@
-import Splide from "@splidejs/splide";
-import { AutoScroll } from "@splidejs/splide-extension-auto-scroll";
+import Splide from "@splidejs/splide"
+import { AutoScroll } from "@splidejs/splide-extension-auto-scroll"
 
 export function initHomeSlider() {
-	const banner = document.querySelector(".main-banner");
-	if (!banner) return;
-	const slides = banner.querySelectorAll(".splide__slide");
-    const cantSlides = slides.length;
+	const banner = document.querySelector(".main-banner")
+	if (!banner) return
+	const slides = banner.querySelectorAll(".splide__slide")
+	const cantSlides = slides.length
 	// console.log(cantSlides);
 	const splide = new Splide(banner, {
-		type: "loop",
+		type: "slide",
 		speed: 2000,
 		autoplay: true,
 		interval: 6000,
 		pauseOnHover: false,
 		pagination: false,
-		arrows: (cantSlides > 1)? true : false,
+		arrows: (cantSlides > 1) ? true : false,
 		isNavigation: true,
 		perPage: 1,
 		perMove: 1,
-		drag:(cantSlides > 1)? true : false,
+		drag: (cantSlides > 1) ? true : false,
 		// padding: 'calc(100vw * 190 / var(--width-base))',
 		focus: "center",
 		updateOnMove: true,
@@ -36,9 +36,9 @@ export function initHomeSlider() {
 }
 
 export function initOurStorySlide() {
-	const ourStory = document.querySelector(".our-story-slide");
+	const ourStory = document.querySelector(".our-story-slide")
 
-	if (!ourStory) return;
+	if (!ourStory) return
 
 	const splide = new Splide(ourStory, {
 		type: "loop",
@@ -55,7 +55,7 @@ export function initOurStorySlide() {
 		autoScroll: {
 			speed: 1,
 		},
-    drag: false,
+		drag: false,
 		breakpoints: {
 			767: {
 				direction: "ltr",
@@ -63,6 +63,7 @@ export function initOurStorySlide() {
 				gap: "0rem",
 			},
 		},
-	});
-	splide.mount({ AutoScroll });
+	})
+	splide.mount({ AutoScroll })
 }
+

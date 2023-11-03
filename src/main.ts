@@ -22,7 +22,7 @@ import "./pages";
 import { initMenu } from "./partials";
 
 $(document).ready(function () {
-  console.log('asdasdsa');
+  // console.log('asdasdsa');
   // changeArrows();
   if (window.location.pathname.indexOf("/order-received/") > -1) {
     bloquearNavegacion();
@@ -254,6 +254,11 @@ jQuery(document).ready(function () {
   jQuery(
     ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product .col-links-prod .btn-trans"
   ).attr("href", window.location.href + "/products/");
+
+  jQuery(
+    ".slider-productos .slick-slider .slick-list .slick-track .slick-slide div .product a img"
+  ).attr("alt", "best selling product in kusi foods");
+
 });
 
 

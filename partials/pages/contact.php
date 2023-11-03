@@ -7,10 +7,10 @@ $correo_2 = get_field('correo_2');
 $telefono = get_field('telefono');
 $link_instagram = get_field('link_instagram');
 ?>
-<section id="contact-page" style="background: linear-gradient(0deg, rgba(2, 2, 2, 0.6), rgba(2, 2, 2, 0.70)), url('<?= $imagen_fondo['url'] ?>')">
+<section id="contact-page" style="background: linear-gradient(0deg, rgba(2, 2, 2, 0.6), rgba(2, 2, 2, 0.70)), url('<?= to_webp_image($imagen_fondo['url']) ?>')">
    <!-- <img src="<?= $imagen_fondo['url'] ?>" alt=""">-->
     <div class="titulo">
-        <h2 class="color-beige"><?= $titulo ?></h2>
+        <h1 class="color-beige"><?= $titulo ?></h1>
         <a class="btn-beige btn-profile" href="<?= $link_instagram ?>" target="_blank" rel="noopener noreferrer">
             <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M17.979 2.00587C19.3079 2.00984 20.5813 2.53953 21.5211 3.47925C22.4608 4.41898 22.9905 5.69238 22.9945 7.02135V17.0512C22.9905 18.3802 22.4608 19.6536 21.5211 20.5933C20.5813 21.5331 19.3079 22.0627 17.979 22.0667H7.94908C6.62012 22.0627 5.34671 21.5331 4.40699 20.5933C3.46726 19.6536 2.93757 18.3802 2.9336 17.0512V7.02135C2.93757 5.69238 3.46726 4.41898 4.40699 3.47925C5.34671 2.53953 6.62012 2.00984 7.94908 2.00587H17.979ZM17.979 0H7.94908C4.08726 0 0.927734 3.15953 0.927734 7.02135V17.0512C0.927734 20.9131 4.08726 24.0726 7.94908 24.0726H17.979C21.8408 24.0726 25.0003 20.9131 25.0003 17.0512V7.02135C25.0003 3.15953 21.8408 0 17.979 0Z" fill="#262323" />

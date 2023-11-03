@@ -14,7 +14,7 @@ $imagen = get_field("imagen");
             <?php endif; ?>
         </div>
         <?php if ($imagen) : ?>
-            <div class="box-2-recipes" style="background: url(<?php echo $imagen['url']; ?>)">
+            <div class="box-2-recipes" style="background: url(<?php echo to_webp_image($imagen['url']) ?>)">
             </div>
         <?php endif; ?>
     </div>
@@ -148,7 +148,7 @@ $listado_de_tips = get_field("listado_de_tips");
                 ?>
                 <a class="all link-receta <?= $clase ?> id-<?= $item_id ?>" href="<?= $item_url; ?>">
                     <div class="card-receta-2">
-                        <div class="img-box-receta-2" style="background: url( <?php echo $image['url']; ?>);"></div>
+                        <div class="img-box-receta-2" style="background: url( <?php echo to_webp_image($image['url']) ?>);"></div>
                         <div class="card-receta-text">
                             <?php if ($item_title) : ?>
                                 <p class="p-titulo_box color-negro mrg-top-18"><?= $item_title; ?></p>

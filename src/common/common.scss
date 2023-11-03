@@ -248,6 +248,26 @@ footer form input[type=email] {
     height: calc(100vw*(40/var(--width_base)));
 }
 
+.btn-ourStory {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-size: calc(100vw*(15/var(--width_base)));
+    line-height: calc(100vw*(20/var(--width_base)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background: var(--color-negro);
+    color: var(--color-beige);
+    border: 1px solid var(--color-beige);
+    border-radius: calc(100vw*(5/var(--width_base)));
+
+    width: calc(100vw*(178/var(--width_base)));
+    height: calc(100vw*(40/var(--width_base)));
+}
+.btn-ourStory:hover,
 .btn-beige:hover {
     color: var(--color-negro);
     background: var(--color-beige-web);
@@ -287,6 +307,22 @@ footer form input[type=email] {
             fill: var(--color-negro);
 
         }
+        
+    }
+    &:focus{
+        color: var(--color-yellow);
+    }
+    &:hover {
+        background-color: var(--color-yellow);
+        color: var(--color-negro);
+
+        svg,
+        svg path,
+        svg rect {
+            fill: var(--color-negro);
+
+        }
+        
     }
 }
 
@@ -414,9 +450,11 @@ footer form input[type=email] {
     width: 100vw;
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--color-beige-web);
+    row-gap: calculate(50);
 }
 
 .parent-producto .woocommerce-product-rating {

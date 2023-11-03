@@ -17,18 +17,35 @@ jQuery(document).ready(function ($) {
         $('.woocommerce-order-overview__payment-method').html('Método de pago:<br><strong>Tarjetas de crédito/débito</strong>');
         $(".woocommerce-table--order-details tfoot tr:eq(1) td").text('Tarjetas de crédito/débito');
 
-        // Change inpts placeholder
-        var input = $("#billing_address_1");
-        var Placeholder = "Dirección";
-        input.attr("placeholder", Placeholder);
-
-        var input = $("#billing_city");
-        var Placeholder = "Ciudad";
-        input.attr("placeholder", Placeholder);
-
-        var input = $("#billing_postcode");
-        var Placeholder = "Código postal";
-        input.attr("placeholder", Placeholder);
-
     }
+
+
+    $('.slider-productos ul .slick-list .slick-track .slick-slide div li a img').each(function () {
+        let misrc = $(this).attr('src');
+        let actualsrc = '.png';
+        let newsrc = ".webp";
+    
+        if (misrc.endsWith(actualsrc)) {
+            let newSrc = misrc.replace(actualsrc, newsrc);
+            $(this).attr('src', newSrc);
+        }
+    });
+
+    // guion en nombre producto best sellers
+    $('.slider-productos ul .slick-list .slick-track .slick-slide div li a .center-title-price').each(function () {
+        let texto1 = $(this).text();
+        let pp = texto1.indexOf('$')
+
+        if(pp !== -1) {
+            let pri = texto1.substring(0, pp);
+            let seg = texto1.substring(pp);
+
+            let nuevo = pri+' - '+seg;
+            $(this).html('<p>'+nuevo+'</p>');
+        }
+        // console.log(texto1);
+    })
 });
+
+
+
