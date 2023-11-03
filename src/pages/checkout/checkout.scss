@@ -213,3 +213,22 @@
   color: #A52312 !important;
   background-color: transparent;
 }
+
+.shipping_address {
+
+  label{
+    color: white;
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: calc(100vw * 20 / var(--width_base));
+    line-height: calc(100vw * 25 / var(--width_base));
+  }
+  input{
+  height: calc(100vw * 40 / var(--width_base));
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 300;
+  font-size: calc(100vw * 15 / var(--width_base));
+}
+}
