@@ -38,7 +38,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 				<?php do_action('woocommerce_checkout_before_customer_details'); ?>
 
 				<div class="col2-set" id="customer_details">
-					<div class="col-1 w-100">
+					<div class="col-1 w-100ext">
 						<h2 class="color-beige">Checkout</h2>
 						<div class="divider-checkout"></div>
 						<div class="div-contact mb-60 ">
@@ -72,10 +72,10 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 						</div>
 					</div>
 
-					<div class="col-2" style="width:auto">
-						<!-- <?php do_action('woocommerce_checkout_shipping'); ?> -->
+					<!-- <div class="col-2" style="width:auto">
+						<?php do_action('woocommerce_checkout_shipping'); ?>
 
-					</div>
+					</div> -->
 				</div>
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
