@@ -51,9 +51,8 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 						<!-- ERRORES DEL FORM -->
 						<div id="div_errores_chk">
 							<p class="ptext-simple red"><?= __("Mistakes", "kusi") ?></p>
-							<p id="p_errores" class="p-parraf red"></p>
+							<p id="p_errores" class="p-parraf red"></p>						
 						</div>
-
 						<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 						<div class="div-btn-chk" style="margin-bottom:30px">
 							<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart", "kusi") ?></button>

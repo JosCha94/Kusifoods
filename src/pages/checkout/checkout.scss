@@ -284,3 +284,7 @@ margin-top: calc(100vw * 30 / var(--width_base));
   font-size: calc(100vw * 25 / var(--width_base)) !important;
   line-height: calc(100vw * 30 / var(--width_base))!important;
 }
+.street_address{
+  margin-top: calc(100vw * 5 / var(--width_base));
+}
+
