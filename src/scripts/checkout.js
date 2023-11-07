@@ -29,6 +29,18 @@ let zip = $("#billing_postcode");
 let phone = $("#billing_phone");
 let mail = $("#billing_email");
 
+let box = $("#ship-to-different-address-checkbox");
+
+let sf_name = $("#shipping_first_name");
+let sl_name = $("#shipping_last_name");
+let s_company = $("#shipping_company");
+let s_country = $("#shipping_country");
+let s_address = $("#shipping_address_1");
+let s_address2 = $("#shipping_address_2");
+let s_city = $("#shipping_city");
+let s_state = $("#shipping_state");
+let s_zip = $("#shipping_postcode");
+
 
 let ruta_actual = window.location.href;
 let patron = "es/confirmar/";
@@ -41,7 +53,11 @@ jQuery(".btn-pay-chk").on("click", function () {
   let fild_state = $("#billing_state_field");
   let fild_zip = $("#billing_postcode_field");
 
+  let s_fild_state = $("#shipping_state_field");
+  let s_fild_zip = $("#shipping_postcode_field");
+
   let errores = [];
+
 
   if (ruta_actual.substr(-patron.length) === patron) {
 
@@ -111,11 +127,68 @@ jQuery(".btn-pay-chk").on("click", function () {
     } else {
       phone.css("border", "none");
     }
+
+    if (box.is(':checked')) {
+
+      if ($.trim(sf_name.val()).length === 0) {
+        sf_name.css("border", "1px solid #A52312");
+        errores.push("* Por favor, escribe un nombre.");
+      } else {
+        sf_name.css("border", "none");
+      }
+
+      if ($.trim(sl_name.val()).length === 0) {
+        sl_name.css("border", "1px solid #A52312");
+        errores.push("* Por favor, escribe un apellido.");
+      } else {
+        sl_name.css("border", "none");
+      }
+
+      if (s_country.val() === "") {
+        s_country.css("border", "1px solid #A52312");
+        errores.push("* Por favor, seleccione un pais.");
+      } else {
+        s_country.css("border", "none");
+      }
+
+      if ($.trim(s_address.val()).length === 0) {
+        s_address.css("border", "1px solid #A52312");
+        errores.push("* Por favor, escribe una dirección.");
+      } else {
+        s_address.css("border", "none");
+      }
+
+      if ($.trim(s_city.val()).length === 0) {
+        s_city.css("border", "1px solid #A52312");
+        errores.push("* Por favor, escribe una ciudad.");
+      } else {
+        s_city.css("border", "none");
+      }
+
+      if (s_fild_state.css("display") != "none") {
+        if ($.trim(s_state.val()).length === 0 || state.val() === "") {
+          s_state.css("border", "1px solid #A52312");
+          errores.push("* Por favor, seleccione un estado.");
+        } else {
+          s_state.css("border", "none");
+        }
+      }
+
+      if (s_fild_zip.css("display") != "none") {
+        if ($.trim(s_zip.val()).length === 0) {
+          s_zip.css("border", "1px solid #A52312");
+          errores.push("* Por favor, escriba un código postal.");
+        } else {
+          s_zip.css("border", "none");
+        }
+      }
+    }
+
   } else {
 
     if (country.val() === "") {
       country.css("border", "1px solid #A52312");
-      errores.push("* Please, select a state.");
+      errores.push("* Please, select a country.");
     } else {
       country.css("border", "none");
     }
@@ -180,6 +253,62 @@ jQuery(".btn-pay-chk").on("click", function () {
       phone.css("border", "none");
     }
 
+    if (box.is(':checked')) {
+
+      if ($.trim(sf_name.val()).length === 0) {
+        sf_name.css("border", "1px solid #A52312");
+        errores.push("* Please, write a name.");
+      } else {
+        sf_name.css("border", "none");
+      }
+
+      if ($.trim(sl_name.val()).length === 0) {
+        sl_name.css("border", "1px solid #A52312");
+        errores.push("* Please, write a last name.");
+      } else {
+        sl_name.css("border", "none");
+      }
+
+      if (s_country.val() === "") {
+        s_country.css("border", "1px solid #A52312");
+        errores.push("* Please, select a country.");
+      } else {
+        s_country.css("border", "none");
+      }
+
+      if ($.trim(s_address.val()).length === 0) {
+        s_address.css("border", "1px solid #A52312");
+        errores.push("* Please, write an address.");
+      } else {
+        s_address.css("border", "none");
+      }
+
+      if ($.trim(s_city.val()).length === 0) {
+        s_city.css("border", "1px solid #A52312");
+        errores.push("* Please, write a city.");
+      } else {
+        s_city.css("border", "none");
+      }
+
+      if (s_fild_state.css("display") != "none") {
+        if ($.trim(s_state.val()).length === 0 || state.val() === "") {
+          s_state.css("border", "1px solid #A52312");
+          errores.push("* Please, select a state.");
+        } else {
+          s_state.css("border", "none");
+        }
+      }
+
+      if (s_fild_zip.css("display") != "none") {
+        if ($.trim(s_zip.val()).length === 0) {
+          s_zip.css("border", "1px solid #A52312");
+          errores.push("* Please, write a Zip Code.");
+        } else {
+          s_zip.css("border", "none");
+        }
+      }
+    }
+
   }
   if (errores != "") {
     jQuery("#div_errores_chk").css("display", "block");
@@ -191,6 +320,7 @@ jQuery(".btn-pay-chk").on("click", function () {
     jQuery("#div_errores_chk").css("display", "none");
     return true;
   }
+
 });
 
 // Clean form checkout
@@ -203,6 +333,14 @@ jQuery(document).ready(function () {
   zip.val("");
   phone.val("");
   mail.val("");
+
+  sf_name.val("");
+  sl_name.val("");
+  s_company.val("");
+  s_address.val("");
+  s_address2.val("");
+  s_city.val("");
+  s_zip.val("");
 });
 
 // change name of inputs
@@ -220,6 +358,31 @@ jQuery(document).ready(function ($) {
     var input = $("#billing_postcode");
     var Placeholder = "Código postal";
     input.attr("placeholder", Placeholder);
+
+    var input = $("#shipping_address_1");
+    var Placeholder = "Dirección";
+    input.attr("placeholder", Placeholder);
+
+    var input = $("#shipping_city");
+    var Placeholder = "Ciudad";
+    input.attr("placeholder", Placeholder);
+
+    var input = $("#shipping_postcode");
+    var Placeholder = "Código postal";
+    input.attr("placeholder", Placeholder);
   }
 })
 
+// $('.coupon button').on('click', function () {
+//   $.ajax({
+//     url: '/wp-admin/admin-ajax.php',
+//     type: 'POST',
+//     data: {
+//       action: 'apply_coupon',
+//       coupon_code: $('.coupon input').val()
+//     },
+//     success: function (response) {
+//       console.log(response);
+//     }
+//   })
+// })
