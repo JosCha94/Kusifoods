@@ -313,7 +313,7 @@ jQuery(".btn-pay-chk").on("click", function () {
   if (errores != "") {
     jQuery("#div_errores_chk").css("display", "block");
     jQuery("#payment").css("display", "none");
-    p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));    
+    p_errores.css("white-space", "pre-wrap").html(errores.join("<br/>"));
     return false;
   } else {
     jQuery("#payment").css("display", "block");
@@ -358,7 +358,7 @@ jQuery(document).ready(function ($) {
     var input = $("#billing_postcode");
     var Placeholder = "Código postal";
     input.attr("placeholder", Placeholder);
-    
+
     var input = $("#shipping_address_1");
     var Placeholder = "Dirección";
     input.attr("placeholder", Placeholder);
@@ -373,3 +373,16 @@ jQuery(document).ready(function ($) {
   }
 })
 
+// $('.coupon button').on('click', function () {
+//   $.ajax({
+//     url: '/wp-admin/admin-ajax.php',
+//     type: 'POST',
+//     data: {
+//       action: 'apply_coupon',
+//       coupon_code: $('.coupon input').val()
+//     },
+//     success: function (response) {
+//       console.log(response);
+//     }
+//   })
+// })
