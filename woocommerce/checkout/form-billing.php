@@ -195,7 +195,7 @@ defined('ABSPATH') || exit;
 			</label>
 		</h3>
 
-		<div class="shipping_address" style="display:grid; row-gap: calc(100vw * (15 / var(--width_base)));" >
+		<div class="shipping_address" style="display:grid; row-gap: calc(100vw * (15 / var(--width_base)));">
 
 			<?php do_action('woocommerce_before_checkout_shipping_form', $checkout); ?>
 
@@ -268,7 +268,7 @@ defined('ABSPATH') || exit;
 			echo '</div>';
 
 			// Quinta fila
-			echo '<div class="row town_city ">';
+			echo '<div class="row div-city">';
 			echo '<div class="column">';
 			$field = $fields['shipping_city'];
 			// $field['placeholder'] = $field['label'];
@@ -276,20 +276,12 @@ defined('ABSPATH') || exit;
 			$field['label'] = false;
 			woocommerce_form_field('shipping_city', $field, $checkout->get_value('shipping_city'));
 			echo '</div>';
-			echo '</div>';
-
-			// Sexta fila
-			echo '<div class="row div-shipping_state">';
 			echo '<div class="column">';
 			$field = $fields['shipping_state'];
 			$field['placeholder'] = $field['label'];
 			$field['label'] = false;
 			woocommerce_form_field('shipping_state', $fields, $checkout->get_value('shipping_state'));
 			echo '</div>';
-			echo '</div>';
-
-			// Septima fila
-			echo '<div class="row addresszip">';
 			echo '<div class="column">';
 			$field = $fields['shipping_postcode'];
 			// $field['placeholder'] = $field['label'];

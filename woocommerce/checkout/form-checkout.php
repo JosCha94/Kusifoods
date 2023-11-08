@@ -56,7 +56,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 						<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 						<div class="div-btn-chk" style="margin-bottom:30px">
 							<button class="btn-trans w-100 btn-rtnCart-chk"><?= __("Return to cart", "kusi") ?></button>
-							<a href="#" class="btn-beige w-100 btn-pay-chk" onclick="return false;"><?= __("Pay", "kusi") ?></a>
+							<a href="#" class="btn-beige w-100 btn-pay-chk save-data" onclick="return false;"><?= __("Pay", "kusi") ?></a>
 						</div>
 						<div class="chk-checkout-section">
 							<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>

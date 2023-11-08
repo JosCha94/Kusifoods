@@ -13,3 +13,4 @@ $(document).ready(function () {
       $(".div_inside-modalCar").css("margin-right", "auto");
     }
   });
+

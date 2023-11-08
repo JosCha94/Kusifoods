@@ -2,10 +2,10 @@
 $ruta_actual = home_url();
 $patron = "es/";
 if (substr($ruta_actual, -strlen($patron)) === $patron) {
-    $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
-    $ruta = $nuevaRuta;
+	$nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+	$ruta = $nuevaRuta;
 } else {
-    $ruta = $ruta_actual;
+	$ruta = $ruta_actual;
 }
 ?>
 
@@ -571,19 +571,21 @@ $ocultar = get_field('ocultar_slider', $id);
 		$slider_markets = get_field("lista", 5);
 		?>
 		<div class="slider-market">
-			<?php foreach ($slider_markets as $item) : ?>
-				<?php
-				$item_image = $item["logo"];
-				$item_direccion = $item["direccion"];
-				$item_image_url = $item_image ? $item_image["url"] : null;
-				?>
-				<?php if ($item_image) : ?>
-					<div class="card-maket">
-						<img src="<?php echo to_webp_image($item_image['url']) ?>" alt="logo-spermarket">
-						<p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
-					</div>
-				<?php endif; ?>
-			<?php endforeach; ?>
+			<?php if ($slider_markets) : ?>
+				<?php foreach ($slider_markets as $item) : ?>
+					<?php
+					$item_image = $item["logo"];
+					$item_direccion = $item["direccion"];
+					$item_image_url = $item_image ? $item_image["url"] : null;
+					?>
+					<?php if ($item_image) : ?>
+						<div class="card-maket">
+							<img src="<?php echo to_webp_image($item_image['url']) ?>" alt="logo-spermarket">
+							<p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
+						</div>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>
