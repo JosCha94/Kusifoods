@@ -321,13 +321,13 @@ do_action('woocommerce_before_cart'); ?>
 			?>
 			<div class="div_kep-chk">
 
-				<button type="submit" class="btn-dark w-button btn_update-cart w-extra" name="update_cart" value="Update Cart" aria-disabled="false"><?= __("Update Cart", "kusi") ?></button>
+				<button type="submit" class="btn-dark w-button btn_update-cart w-extra save-data" name="update_cart" value="Update Cart" aria-disabled="false"><?= __("Update Cart", "kusi") ?></button>
 				<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
 				<input type="hidden" name="_wp_http_referer" value="">
 			</div>
 			<div class="div_kep-chk coupon">
 				<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="<?= __("Gift card or discount code", "kusi") ?>">
-				<button type="submit" class="btn-dark w-button wp-element-button" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
+				<button type="submit" class="btn-dark w-button wp-element-button save-data" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
 			</div>
 		</form>
 		<div id="divTotal-Subt" class="mb-60">

@@ -96,14 +96,14 @@ jQuery(".btn-pay-chk").on("click", function () {
       city.css("border", "none");
     }
 
-    if (fild_state.css("display") != "none") {
-      if ($.trim(state.val()).length === 0 || state.val() === "") {
-        state.css("border", "1px solid #A52312");
-        errores.push("* Por favor, seleccione un estado.");
-      } else {
-        state.css("border", "none");
-      }
-    }
+    // if (fild_state.css("display") != "none") {
+    //   if ($.trim(state.val()).length === 0 || state.val() === "") {
+    //     state.css("border", "1px solid #A52312");
+    //     errores.push("* Por favor, seleccione un estado.");
+    //   } else {
+    //     state.css("border", "none");
+    //   }
+    // }
 
     if (fild_zip.css("display") != "none") {
       if ($.trim(zip.val()).length === 0) {
@@ -165,14 +165,14 @@ jQuery(".btn-pay-chk").on("click", function () {
         s_city.css("border", "none");
       }
 
-      if (s_fild_state.css("display") != "none") {
-        if ($.trim(s_state.val()).length === 0 || state.val() === "") {
-          s_state.css("border", "1px solid #A52312");
-          errores.push("* Por favor, seleccione un estado.");
-        } else {
-          s_state.css("border", "none");
-        }
-      }
+      // if (s_fild_state.css("display") != "none") {
+      //   if ($.trim(s_state.val()).length === 0 || s_state.val() === "") {
+      //     s_state.css("border", "1px solid #A52312");
+      //     errores.push("* Por favor, seleccione un estado.");
+      //   } else {
+      //     s_state.css("border", "none");
+      //   }
+      // }
 
       if (s_fild_zip.css("display") != "none") {
         if ($.trim(s_zip.val()).length === 0) {
@@ -221,14 +221,14 @@ jQuery(".btn-pay-chk").on("click", function () {
       city.css("border", "none");
     }
 
-    if (fild_state.css("display") != "none") {
-      if ($.trim(state.val()).length === 0 || state.val() === "") {
-        state.css("border", "1px solid #A52312");
-        errores.push("* Please, select a state.");
-      } else {
-        state.css("border", "none");
-      }
-    }
+    // if (fild_state.css("display") != "none") {
+    //   if ($.trim(state.val()).length === 0 || state.val() === "") {
+    //     state.css("border", "1px solid #A52312");
+    //     errores.push("* Please, select a state.");
+    //   } else {
+    //     state.css("border", "none");
+    //   }
+    // }
 
     if (fild_zip.css("display") != "none") {
       if ($.trim(zip.val()).length === 0) {
@@ -290,14 +290,14 @@ jQuery(".btn-pay-chk").on("click", function () {
         s_city.css("border", "none");
       }
 
-      if (s_fild_state.css("display") != "none") {
-        if ($.trim(s_state.val()).length === 0 || state.val() === "") {
-          s_state.css("border", "1px solid #A52312");
-          errores.push("* Please, select a state.");
-        } else {
-          s_state.css("border", "none");
-        }
-      }
+      // if (s_fild_state.css("display") != "none") {
+      //   if ($.trim(s_state.val()).length === 0 || s_state.val() === "") {
+      //     s_state.css("border", "1px solid #A52312");
+      //     errores.push("* Please, select a state.");
+      //   } else {
+      //     s_state.css("border", "none");
+      //   }
+      // }
 
       if (s_fild_zip.css("display") != "none") {
         if ($.trim(s_zip.val()).length === 0) {
@@ -323,8 +323,57 @@ jQuery(".btn-pay-chk").on("click", function () {
 
 });
 
-// Clean form checkout
+// // Clean form checkout
+// jQuery(document).ready(function () {
+//   f_name.val("");
+//   l_name.val("");
+//   address.val("");
+//   address2.val("");
+//   city.val("");
+//   zip.val("");
+//   phone.val("");
+//   mail.val("");
+
+//   sf_name.val("");
+//   sl_name.val("");
+//   s_company.val("");
+//   s_address.val("");
+//   s_address2.val("");
+//   s_city.val("");
+//   s_zip.val("");
+// });
+
+
+$('.save-data').on('click', function () {
+  let datos = {
+    b_name: f_name.val(),
+    b_lname: l_name.val(),
+    b_address: address.val(),
+    b_address2: address2.val(),
+    b_city: city.val(),
+    b_zip: zip.val(),
+    b_phone: phone.val(),
+    b_mail: mail.val(),
+
+    ss_name: sf_name.val(),
+    ss_lname: sl_name.val(),
+    ss_company: s_company.val(),
+    ss_address: s_address.val(),
+    ss_address2: s_address2.val(),
+    ss_city: s_city.val(),
+    ss_zip: s_zip.val(),
+
+  };
+
+   // Convertir el objeto a una cadena de texto JSON
+   let datosString = JSON.stringify(datos);
+
+   // Guardar los datos en el almacenamiento local
+   sessionStorage.setItem('datosGuardados', datosString);
+})
+
 jQuery(document).ready(function () {
+  // Limpiar los campos
   f_name.val("");
   l_name.val("");
   address.val("");
@@ -341,6 +390,34 @@ jQuery(document).ready(function () {
   s_address2.val("");
   s_city.val("");
   s_zip.val("");
+
+
+  // Recuperar los datos guardados del almacenamiento local
+  let datosGuardados = sessionStorage.getItem('datosGuardados');
+
+  // Verificar si hay datos guardados y asignarlos a los campos correspondientes
+  if (datosGuardados) {
+    // Convertir la cadena JSON a un objeto
+    let datos = JSON.parse(datosGuardados);
+
+    // Asignar los valores a los campos
+    f_name.val(datos.b_name);
+    l_name.val(datos.b_lname);
+    address.val(datos.b_address);
+    address2.val(datos.b_address2);
+    city.val(datos.b_city);
+    zip.val(datos.b_zip);
+    phone.val(datos.b_phone);
+    mail.val(datos.b_mail);
+
+    sf_name.val(datos.ss_name);
+    sl_name.val(datos.ss_lname);
+    s_company.val(datos.ss_company);
+    s_address.val(datos.ss_address);
+    s_address2.val(datos.ss_address2);
+    s_city.val(datos.ss_city);
+    s_zip.val(datos.ss_zip);
+  }
 });
 
 // change name of inputs
@@ -373,16 +450,6 @@ jQuery(document).ready(function ($) {
   }
 })
 
-// $('.coupon button').on('click', function () {
-//   $.ajax({
-//     url: '/wp-admin/admin-ajax.php',
-//     type: 'POST',
-//     data: {
-//       action: 'apply_coupon',
-//       coupon_code: $('.coupon input').val()
-//     },
-//     success: function (response) {
-//       console.log(response);
-//     }
-//   })
-// })
+
+
+

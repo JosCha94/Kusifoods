@@ -19,7 +19,7 @@ add_filter('woocommerce_get_image_size_gallery_thumbnail', function ($size) {
 });
 
 
-
+add_filter('woocommerce_checkout_get_value','__return_empty_string',10);
 
 
 function disable_woocommerce_cart_page()
