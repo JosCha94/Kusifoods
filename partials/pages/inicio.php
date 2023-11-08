@@ -206,23 +206,25 @@ $ocultar = get_field("ocultar");
         $slider_markets = get_field("lista");
         ?>
         <div class="slider-market">
-            <?php foreach ($slider_markets as $item) : ?>
-                <?php
-                $item_image = $item["logo"];
-                $item_direccion = $item["direccion"];
-                $item_image_url = $item_image ? $item["url"] : null;
-                ?>
-                <?php if ($item_image) : ?>
-                    <div class="card-maket">
-                        <!-- <a <?= $item_image_url ? 'href="' . $item_image_url . '"' : '' ?> target="_blank" rel="noopener noreferrer"> -->
-                       <div>
-                            <img src="<?php echo to_webp_image($item_image['url']) ?>" alt="supermarkets">
-                            <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
-                      </div>
-                        <!-- </a> -->
-                    </div>
-                <?php endif; ?>
-            <?php endforeach; ?>
+            <?php if ($slider_markets) : ?>
+                <?php foreach ($slider_markets as $item) : ?>
+                    <?php
+                    $item_image = $item["logo"];
+                    $item_direccion = $item["direccion"];
+                    $item_image_url = $item_image ? $item["url"] : null;
+                    ?>
+                    <?php if ($item_image) : ?>
+                        <div class="card-maket">
+                            <!-- <a <?= $item_image_url ? 'href="' . $item_image_url . '"' : '' ?> target="_blank" rel="noopener noreferrer"> -->
+                            <div>
+                                <img src="<?php echo to_webp_image($item_image['url']) ?>" alt="supermarkets">
+                                <p class="p-parraf color-negro mrg-top-26"><?php echo $item_direccion; ?></p>
+                            </div>
+                            <!-- </a> -->
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>

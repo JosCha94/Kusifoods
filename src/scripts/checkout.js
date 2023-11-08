@@ -46,7 +46,6 @@ let ruta_actual = window.location.href;
 let patron = "es/confirmar/";
 
 
-
 jQuery(".btn-pay-chk").on("click", function () {
   let p_errores = $("#p_errores");
 
