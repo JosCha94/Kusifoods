@@ -449,6 +449,8 @@ jQuery(document).ready(function ($) {
   }
 })
 
+// $('.wp-element-button').on('click', function () {
+//   $('.woocommerce-error').css('display', 'none');
 
-
+// });
 

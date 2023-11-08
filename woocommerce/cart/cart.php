@@ -326,7 +326,7 @@ do_action('woocommerce_before_cart'); ?>
 				<input type="hidden" name="_wp_http_referer" value="">
 			</div>
 			<div class="div_kep-chk coupon">
-				<input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="<?= __("Gift card or discount code", "kusi") ?>">
+				<input type="text" name="coupon_code" class="input-text" id="coupon_code_ipt" value="" placeholder="<?= __("Gift card or discount code", "kusi") ?>">
 				<button type="submit" class="btn-dark w-button wp-element-button save-data" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
 			</div>
 		</form>
