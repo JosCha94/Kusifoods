@@ -67,3 +67,9 @@ function to_webp_image($html)
 
   return $html;
 }
+
+// /* Oculta pais y región por defecto en checkout */
+// add_filter('default_checkout_billing_country', '__return_empty_string');
+// add_filter('default_checkout_shipping_country', '__return_empty_string');
+// add_filter('default_checkout_billing_state', '__return_empty_string');
+// add_filter('default_checkout_shipping_state', '__return_empty_string');

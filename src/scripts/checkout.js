@@ -345,6 +345,7 @@ jQuery(".btn-pay-chk").on("click", function () {
 
 $('.save-data').on('click', function () {
   let datos = {
+
     b_name: f_name.val(),
     b_lname: l_name.val(),
     b_address: address.val(),
@@ -400,6 +401,7 @@ jQuery(document).ready(function () {
     let datos = JSON.parse(datosGuardados);
 
     // Asignar los valores a los campos
+
     f_name.val(datos.b_name);
     l_name.val(datos.b_lname);
     address.val(datos.b_address);
