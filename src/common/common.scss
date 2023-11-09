@@ -188,7 +188,7 @@ footer form input[type=email] {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-negro);
+    color: var(--color-negro) !important;
     background-color: var(--color-beige-web) !important;
     border-radius: calc(100vw*(5/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
