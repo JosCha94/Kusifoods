@@ -24,6 +24,14 @@ add_filter('woocommerce_get_image_size_gallery_thumbnail', function ($size) {
 
 
 
+// function custom_checkout_field_validation() {
+//     if ( isset($_POST['custom_field']) && ! empty($_POST['custom_field']) ) {
+//         wc_add_notice(__('Invalid <strong>Custom field</strong>, please check ...'), 'error');
+//     }
+// }
+// add_action('woocommerce_checkout_process', 'custom_checkout_field_validation');
+
+
 function disable_woocommerce_cart_page()
 {
 

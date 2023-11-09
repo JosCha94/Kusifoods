@@ -37,7 +37,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 
 				<?php do_action('woocommerce_checkout_before_customer_details'); ?>
 
-				<div class="col2-set" id="customer_details">
+				<div class="col2-set flex-col" id="customer_details">
 					<div class="col-1 w-100ext">
 						<h2 class="color-beige">Checkout</h2>
 						<div class="divider-checkout"></div>
@@ -48,10 +48,17 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 							</div>
 						</div>
 						<?php do_action('woocommerce_checkout_billing'); ?>
+					</div>
+
+					<div class="col-2 w-100ext">
+						<?php do_action('woocommerce_checkout_shipping'); ?>
+
+					</div>
+					<div class="col-3 w-100ext">
 						<!-- ERRORES DEL FORM -->
 						<div id="div_errores_chk">
 							<p class="ptext-simple red"><?= __("Mistakes", "kusi") ?></p>
-							<p id="p_errores" class="p-parraf red"></p>						
+							<p id="p_errores" class="p-parraf red"></p>
 						</div>
 						<!-- BTN PARA VER FORM PAGO Y OTRO BTN -->
 						<div class="div-btn-chk" style="margin-bottom:30px">
@@ -59,6 +66,7 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 							<a href="#" class="btn-beige w-100 btn-pay-chk save-data" onclick="return false;"><?= __("Pay", "kusi") ?></a>
 						</div>
 						<div class="chk-checkout-section">
+
 							<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
 							<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
@@ -68,30 +76,15 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 							<div id="order_review" class="woocommerce-checkout-review-order">
 								<?php do_action('woocommerce_checkout_order_review'); ?>
 							</div>
+
+							<?php do_action('woocommerce_checkout_after_order_review'); ?>
+
 						</div>
 					</div>
-
-					<!-- <div class="col-2" style="width:auto">
-						<?php do_action('woocommerce_checkout_shipping'); ?>
-
-					</div> -->
 				</div>
 				<?php do_action('woocommerce_checkout_after_customer_details'); ?>
 
 			<?php endif; ?>
-
-			<!-- <?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
-	
-	<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
-	
-	<?php do_action('woocommerce_checkout_before_order_review'); ?>
-
-	<div id="order_review" class="woocommerce-checkout-review-order">
-		<?php do_action('woocommerce_checkout_order_review'); ?>
-	</div> -->
-
-			<?php do_action('woocommerce_checkout_after_order_review'); ?>
-
 		</form>
 
 		<?php do_action('woocommerce_after_checkout_form', $checkout); ?>
