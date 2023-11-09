@@ -256,7 +256,7 @@
   }
 }
 
-.col-1 .woocommerce-additional-fields {
+.col-2 .woocommerce-additional-fields {
 margin-top: calc(100vw * 30 / var(--width_base));
   h3{
     color: #EAD2AA;
@@ -288,3 +288,7 @@ margin-top: calc(100vw * 30 / var(--width_base));
   margin-top: calc(100vw * 5 / var(--width_base));
 }
 
+.flex-col{
+  display: flex;
+  flex-direction: column;
+}
