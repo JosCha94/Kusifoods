@@ -30,156 +30,14 @@ defined('ABSPATH') || exit;
 
 do_action('woocommerce_before_cart'); ?>
 
-<!-- <form class="woocommerce-cart-form" action="<?php echo esc_url(wc_get_cart_url()); ?>" method="post">
-	<?php do_action('woocommerce_before_cart_table'); ?>
-
-	<table class="shop_table shop_table_responsive cart woocommerce-cart-form__contents" cellspacing="0">
-		<thead>
-			<tr>
-				<th class="product-remove"><span class="screen-reader-text"><?php esc_html_e('Remove item', 'woocommerce'); ?></span></th>
-				<th class="product-thumbnail"><span class="screen-reader-text"><?php esc_html_e('Thumbnail image', 'woocommerce'); ?></span></th>
-				<th class="product-name"><?php esc_html_e('Product', 'woocommerce'); ?></th>
-				<th class="product-price"><?php esc_html_e('Price', 'woocommerce'); ?></th>
-				<th class="product-quantity"><?php esc_html_e('Quantity', 'woocommerce'); ?></th>
-				<th class="product-subtotal"><?php esc_html_e('Subtotal', 'woocommerce'); ?></th>
-			</tr>
-		</thead>
-		<tbody>
-			<?php do_action('woocommerce_before_cart_contents'); ?>
-
-			<?php
-			foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-				$_product   = apply_filters('woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key);
-				$product_id = apply_filters('woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key);
-
-				if ($_product && $_product->exists() && $cart_item['quantity'] > 0 && apply_filters('woocommerce_cart_item_visible', true, $cart_item, $cart_item_key)) {
-					$product_permalink = apply_filters('woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink($cart_item) : '', $cart_item, $cart_item_key);
-			?>
-					<tr class="woocommerce-cart-form__cart-item <?php echo esc_attr(apply_filters('woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key)); ?>">
-
-						<td class="product-remove">
-							<?php
-							echo apply_filters( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								'woocommerce_cart_item_remove_link',
-								sprintf(
-									'<a href="%s" class="remove" aria-label="%s" data-product_id="%s" data-product_sku="%s">&times;</a>',
-									esc_url(wc_get_cart_remove_url($cart_item_key)),
-									esc_html__('Remove this item', 'woocommerce'),
-									esc_attr($product_id),
-									esc_attr($_product->get_sku())
-								),
-								$cart_item_key
-							);
-							?>
-						</td>
-
-						<td class="product-thumbnail">
-						<?php
-						$thumbnail = apply_filters('woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key);
-
-						if (!$product_permalink) {
-							echo $thumbnail; // PHPCS: XSS ok.
-						} else {
-							printf('<a href="%s">%s</a>', esc_url($product_permalink), $thumbnail); // PHPCS: XSS ok.
-						}
-						?>
-						</td>
-
-						<td class="product-name" data-title="<?php esc_attr_e('Product', 'woocommerce'); ?>">
-						<?php
-						if (!$product_permalink) {
-							echo wp_kses_post(apply_filters('woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key) . '&nbsp;');
-						} else {
-							echo wp_kses_post(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s">%s</a>', esc_url($product_permalink), $_product->get_name()), $cart_item, $cart_item_key));
-						}
-
-						do_action('woocommerce_after_cart_item_name', $cart_item, $cart_item_key);
-
-						// Meta data.
-						echo wc_get_formatted_cart_item_data($cart_item); // PHPCS: XSS ok.
-
-						// Backorder notification.
-						if ($_product->backorders_require_notification() && $_product->is_on_backorder($cart_item['quantity'])) {
-							echo wp_kses_post(apply_filters('woocommerce_cart_item_backorder_notification', '<p class="backorder_notification">' . esc_html__('Available on backorder', 'woocommerce') . '</p>', $product_id));
-						}
-						?>
-						</td>
-
-						<td class="product-price" data-title="<?php esc_attr_e('Price', 'woocommerce'); ?>">
-							<?php
-							echo apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key); // PHPCS: XSS ok.
-							?>
-						</td>
-
-						<td class="product-quantity" data-title="<?php esc_attr_e('Quantity', 'woocommerce'); ?>">
-						<?php
-						if ($_product->is_sold_individually()) {
-							$min_quantity = 1;
-							$max_quantity = 1;
-						} else {
-							$min_quantity = 0;
-							$max_quantity = $_product->get_max_purchase_quantity();
-						}
-
-						$product_quantity = woocommerce_quantity_input(
-							array(
-								'input_name'   => "cart[{$cart_item_key}][qty]",
-								'input_value'  => $cart_item['quantity'],
-								'max_value'    => $max_quantity,
-								'min_value'    => $min_quantity,
-								'product_name' => $_product->get_name(),
-							),
-							$_product,
-							false
-						);
-
-						echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item); // PHPCS: XSS ok.
-						?>
-						</td>
-
-						<td class="product-subtotal" data-title="<?php esc_attr_e('Subtotal', 'woocommerce'); ?>">
-							<?php
-							echo apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($_product, $cart_item['quantity']), $cart_item, $cart_item_key); // PHPCS: XSS ok.
-							?>
-						</td>
-					</tr>
-					<?php
-				}
-			}
-					?>
-
-			<?php do_action('woocommerce_cart_contents'); ?>
-
-			<tr>
-				<td colspan="6" class="actions">
-
-					<?php if (wc_coupons_enabled()) { ?>
-						<div class="coupon">
-							<label for="coupon_code" class="screen-reader-text"><?php esc_html_e('Coupon:', 'woocommerce'); ?></label> <input type="text" name="coupon_code" class="input-text" id="coupon_code" value="" placeholder="<?php esc_attr_e('Coupon code', 'woocommerce'); ?>" /> <button type="submit" class="button<?php echo esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : ''); ?>" name="apply_coupon" value="<?php esc_attr_e('Apply coupon', 'woocommerce'); ?>"><?php esc_attr_e('Apply coupon', 'woocommerce'); ?></button>
-							<?php do_action('woocommerce_cart_coupon'); ?>
-						</div>
-					<?php } ?>
-
-					<button type="submit" class="button<?php echo esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : ''); ?>" name="update_cart" value="<?php esc_attr_e('Update cart', 'woocommerce'); ?>"><?php esc_html_e('Update cart', 'woocommerce'); ?></button>
-
-					<?php do_action('woocommerce_cart_actions'); ?>
-
-					<?php wp_nonce_field('woocommerce-cart', 'woocommerce-cart-nonce'); ?>
-				</td>
-			</tr>
-
-			<?php do_action('woocommerce_after_cart_contents'); ?>
-		</tbody>
-	</table>
-	<?php do_action('woocommerce_after_cart_table'); ?>
-</form> -->
-
-<!-- CCCCCCCCCCCCCCCCAAAAAAAAAAAAAAAAARRRRRRRRRRRRRRRRRRRTTTTTTTTTTTTTTTTTTTTTTT -->
+<!-- ------------------------------- CART -------------------------------- -->
 
 <div class="div_inside-modalCar">
 
 	<div id="your_cart">
-		<h2><?= __("Your Cart", "kusi") ?></h2>
+		<h2>
+			<?= __("Your Cart", "kusi") ?>
+		</h2>
 		<a class="btn-yellow" href="#" target="_blank">
 			<?= __("FREE SHIPPING on orders over $50!", "kusi") ?>
 			&nbsp;
@@ -188,32 +46,39 @@ do_action('woocommerce_before_cart'); ?>
 					<rect x="18" y="18" width="18" height="18" transform="rotate(-180 18 18)" fill="#D9D9D9" />
 				</mask>
 				<g mask="url(#mask0_255_1710)">
-					<path d="M9 5.25C8.7875 5.25 8.60925 5.322 8.46525 5.466C8.32175 5.6095 8.25 5.7875 8.25 6C8.25 6.2125 8.32175 6.39075 8.46525 6.53475C8.60925 6.67825 8.7875 6.75 9 6.75C9.2125 6.75 9.3905 6.67825 9.534 6.53475C9.678 6.39075 9.75 6.2125 9.75 6C9.75 5.7875 9.678 5.6095 9.534 5.466C9.3905 5.322 9.2125 5.25 9 5.25ZM9.75 8.25L8.25 8.25L8.25 12.75L9.75 12.75L9.75 8.25ZM9 1.5C10.0375 1.5 11.0125 1.697 11.925 2.091C12.8375 2.4845 13.6313 3.01875 14.3063 3.69375C14.9813 4.36875 15.5155 5.1625 15.909 6.075C16.303 6.9875 16.5 7.9625 16.5 9C16.5 10.0375 16.303 11.0125 15.909 11.925C15.5155 12.8375 14.9813 13.6313 14.3063 14.3062C13.6313 14.9812 12.8375 15.5157 11.925 15.9097C11.0125 16.3032 10.0375 16.5 9 16.5C7.9625 16.5 6.9875 16.3032 6.075 15.9097C5.1625 15.5157 4.36875 14.9812 3.69375 14.3062C3.01875 13.6312 2.4845 12.8375 2.091 11.925C1.697 11.0125 1.5 10.0375 1.5 9C1.5 7.9625 1.697 6.9875 2.091 6.075C2.4845 5.1625 3.01875 4.36875 3.69375 3.69375C4.36875 3.01875 5.1625 2.4845 6.075 2.091C6.9875 1.697 7.9625 1.5 9 1.5ZM9 3C7.325 3 5.90625 3.58125 4.74375 4.74375C3.58125 5.90625 3 7.325 3 9C3 10.675 3.58125 12.0937 4.74375 13.2562C5.90625 14.4187 7.325 15 9 15C10.675 15 12.0938 14.4187 13.2563 13.2563C14.4188 12.0938 15 10.675 15 9C15 7.325 14.4188 5.90625 13.2563 4.74375C12.0938 3.58125 10.675 3 9 3Z" fill="#262323" />
+					<path
+						d="M9 5.25C8.7875 5.25 8.60925 5.322 8.46525 5.466C8.32175 5.6095 8.25 5.7875 8.25 6C8.25 6.2125 8.32175 6.39075 8.46525 6.53475C8.60925 6.67825 8.7875 6.75 9 6.75C9.2125 6.75 9.3905 6.67825 9.534 6.53475C9.678 6.39075 9.75 6.2125 9.75 6C9.75 5.7875 9.678 5.6095 9.534 5.466C9.3905 5.322 9.2125 5.25 9 5.25ZM9.75 8.25L8.25 8.25L8.25 12.75L9.75 12.75L9.75 8.25ZM9 1.5C10.0375 1.5 11.0125 1.697 11.925 2.091C12.8375 2.4845 13.6313 3.01875 14.3063 3.69375C14.9813 4.36875 15.5155 5.1625 15.909 6.075C16.303 6.9875 16.5 7.9625 16.5 9C16.5 10.0375 16.303 11.0125 15.909 11.925C15.5155 12.8375 14.9813 13.6313 14.3063 14.3062C13.6313 14.9812 12.8375 15.5157 11.925 15.9097C11.0125 16.3032 10.0375 16.5 9 16.5C7.9625 16.5 6.9875 16.3032 6.075 15.9097C5.1625 15.5157 4.36875 14.9812 3.69375 14.3062C3.01875 13.6312 2.4845 12.8375 2.091 11.925C1.697 11.0125 1.5 10.0375 1.5 9C1.5 7.9625 1.697 6.9875 2.091 6.075C2.4845 5.1625 3.01875 4.36875 3.69375 3.69375C4.36875 3.01875 5.1625 2.4845 6.075 2.091C6.9875 1.697 7.9625 1.5 9 1.5ZM9 3C7.325 3 5.90625 3.58125 4.74375 4.74375C3.58125 5.90625 3 7.325 3 9C3 10.675 3.58125 12.0937 4.74375 13.2562C5.90625 14.4187 7.325 15 9 15C10.675 15 12.0938 14.4187 13.2563 13.2563C14.4188 12.0938 15 10.675 15 9C15 7.325 14.4188 5.90625 13.2563 4.74375C12.0938 3.58125 10.675 3 9 3Z"
+						fill="#262323" />
 				</g>
 			</svg>
 
 		</a>
 	</div>
 	<a href="#" onclick="return false" class="btn-slider-cart desk-hidden">
-		<span class="ptitle-simple-5 btn-center"><?= __("Show order summary", "kusi") ?></span>
+		<span class="ptitle-simple-5 btn-center">
+			<?= __("Show order summary", "kusi") ?>
+		</span>
 		<div class="btn-center">
 			<svg class="arrow-cart" width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<mask id="mask0_311_2672" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="15">
 					<rect y="14.6641" width="14.6641" height="17.0044" transform="rotate(-90 0 14.6641)" fill="#D9D9D9" />
 				</mask>
 				<g mask="url(#mask0_311_2672)">
-					<path d="M13.4622 6.72038L8.50258 13.4414L3.54297 6.72038L7.79407 8.81306L7.79407 1.22136L9.2111 1.22136L9.2111 8.81306L13.4622 6.72038Z" fill="#262323" />
+					<path
+						d="M13.4622 6.72038L8.50258 13.4414L3.54297 6.72038L7.79407 8.81306L7.79407 1.22136L9.2111 1.22136L9.2111 8.81306L13.4622 6.72038Z"
+						fill="#262323" />
 				</g>
 			</svg>
 		</div>
 		<div class="btn-center">
 			<div class="divider_vertical"></div>
-			<span class="p-titulo_box"><?php wc_cart_totals_order_total_html(); ?></span>
+			<span class="p-titulo_box">
+				<?php wc_cart_totals_order_total_html(); ?>
+			</span>
 		</div>
 	</a>
 	<div class="slider-cart">
 		<div class="divider-cart"></div>
-		<!-- <form action="<?php echo esc_url(wc_get_checkout_url()) ?>" method="post" class="w-100_mb-50 cart-form"> -->
 		<form action="<?php echo esc_url(home_url('checkout')) ?>" method="post" class="w-100_mb-50 cart-form">
 			<?php
 			global $woocommerce;
@@ -257,7 +122,7 @@ do_action('woocommerce_before_cart'); ?>
 
 					echo '<div class="div_cantidad_dad" >';
 					echo '<div class="div_cantidad_child">';
-					echo '<span class="p-parraf">' .	__("Quantity", "kusi") . '</span>';
+					echo '<span class="p-parraf">' . __("Quantity", "kusi") . '</span>';
 					echo '</div>';
 					echo '<div class="divider_vertical"></div>';
 
@@ -321,42 +186,56 @@ do_action('woocommerce_before_cart'); ?>
 			?>
 			<div class="div_kep-chk">
 
-				<button type="submit" class="btn-dark w-button btn_update-cart w-extra save-data" name="update_cart" value="Update Cart" aria-disabled="false"><?= __("Update Cart", "kusi") ?></button>
-				<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce" value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
+				<button type="submit" class="btn-dark w-button btn_update-cart w-extra save-data" name="update_cart"
+					value="Update Cart" aria-disabled="false">
+					<?= __("Update Cart", "kusi") ?>
+				</button>
+				<input type="hidden" id="woocommerce-cart-nonce" name="woocommerce-cart-nonce"
+					value="<?php echo wp_create_nonce('woocommerce-cart'); ?>">
 				<input type="hidden" name="_wp_http_referer" value="">
 			</div>
+			<!------------ CUPON --------------->
 			<div class="div_kep-chk coupon">
-				<input type="text" name="coupon_code" class="input-text" id="coupon_code_ipt" value="" placeholder="<?= __("Gift card or discount code", "kusi") ?>">
-				<button type="submit" class="btn-dark w-button wp-element-button save-data" name="apply_coupon" value="Apply"><?= __("Apply", "kusi") ?></button>
+				<input type="text" name="coupon_code" class="input-text" id="coupon_code_ipt" value=""
+					placeholder="<?= __("Gift card or discount code", "kusi") ?>">
+				<button type="submit" class="btn-dark w-button wp-element-button save-data" name="apply_coupon" value="Apply">
+					<?= __("Apply", "kusi") ?>
+				</button>
 			</div>
+			<!------------ END CUPON --------------->
 		</form>
 
-		
+
 		<div id="divTotal-Subt" class="mb-60">
 
 			<div class="div-shipping-cart">
-				<!------------ CUPON --------------->
-				<form name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+				<!------------ TABLA --------------->
+				<form name="checkout" method="post" class="checkout woocommerce-checkout"
+					action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+
+					<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
+
+					<h3 id="order_review_heading">
+						<?php esc_html_e('Your order', 'woocommerce'); ?>
+					</h3>
+
+					<?php do_action('woocommerce_checkout_before_order_review'); ?>
+
+					<div id="order_review" class="woocommerce-checkout-review-order">
+						<?php do_action('woocommerce_checkout_order_review'); ?>
+					</div>
+
+					<?php do_action('woocommerce_checkout_after_order_review'); ?>
 				</form>
-
-				<!--------- TABLA ------------>
-				<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
-
-				<h3 id="order_review_heading"><?php esc_html_e('Your order', 'woocommerce'); ?></h3>
-
-				<?php do_action('woocommerce_checkout_before_order_review'); ?>
-
-				<div id="order_review" class="woocommerce-checkout-review-order">
-					<?php do_action('woocommerce_checkout_order_review'); ?>
-				</div>
-
-				<?php do_action('woocommerce_checkout_after_order_review'); ?>
+				<!--------- END TABLA ------------>
 			</div>
-
 		</div>
+
 		<!--------- PRODUCTOS ----------->
 		<div class="mov-hidden">
-			<p class="p-titulo_box"><?= __("Products Recommended for you", "kusi") ?></p>
+			<p class="p-titulo_box">
+				<?= __("Products Recommended for you", "kusi") ?>
+			</p>
 			<div class="divider_cart-3"></div>
 
 			<?php
@@ -367,9 +246,9 @@ do_action('woocommerce_before_cart'); ?>
 			}
 
 			$args = array(
-				'post_type'      => 'product',
+				'post_type' => 'product',
 				'posts_per_page' => 10,
-				'post__not_in'   => $productos_en_carrito,
+				'post__not_in' => $productos_en_carrito,
 			);
 
 
@@ -412,8 +291,12 @@ do_action('woocommerce_before_cart'); ?>
 		</div>
 		<div class="desk-hidden">
 			<div class="btns-cart">
-				<a href="<?= $ruta ?>/products/" class="btn-trans btn-keep-buy"><?= __("Keep buying", "kusi") ?></a>
-				<a href="#" onclick="return false" class="btn-dark btn-chk-cart"><?= __("Checkout", "kusi") ?></a>
+				<a href="<?= $ruta ?>/products/" class="btn-trans btn-keep-buy">
+					<?= __("Keep buying", "kusi") ?>
+				</a>
+				<a href="#" onclick="return false" class="btn-dark btn-chk-cart">
+					<?= __("Checkout", "kusi") ?>
+				</a>
 			</div>
 		</div>
 	</div>
