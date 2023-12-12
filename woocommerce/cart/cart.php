@@ -207,7 +207,7 @@ do_action('woocommerce_before_cart'); ?>
 
 
 		<div id="divTotal-Subt" class="mb-60">
-
+			<?php if (!wp_is_mobile()): ?>
 			<div class="div-shipping-cart">
 				<!------------ TABLA --------------->
 				<form name="checkout" method="post" class="checkout woocommerce-checkout"
@@ -228,7 +228,8 @@ do_action('woocommerce_before_cart'); ?>
 					<?php do_action('woocommerce_checkout_after_order_review'); ?>
 				</form>
 				<!--------- END TABLA ------------>
-			</div>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<!--------- PRODUCTOS ----------->

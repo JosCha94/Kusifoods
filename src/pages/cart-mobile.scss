@@ -57,17 +57,11 @@
   }
 
   .woocommerce-checkout {
-    margin-top: 100px;
+    // margin-top: 100px;
   }
 
   #divTotal-Subt {
     margin-bottom: calculate(30);
-
-    position: absolute;
-    top: 71%;
-    left: 0;
-    padding-left: calculate(25);
-    padding-right: calculate(25);
 
     div:first-child {
       justify-content: flex-start;
@@ -76,7 +70,7 @@
 
     .divider_cart-2,
     div:last-child {
-      // display: none;
+      display: none;
     }
   }
 

@@ -14,12 +14,3 @@ $(document).ready(function () {
   }
 });
 
-$(document).ready(function () {
-  let anchoVentana = $(window).width();
-
-  if (anchoVentana < 768) {
-    let altura = $('.div-shipping-cart').height();
-
-    $('.chk-checkout-section').css('height', altura + 'px');
-  }
-});

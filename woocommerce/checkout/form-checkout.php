@@ -76,10 +76,9 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 								<?= __("Pay", "kusi") ?>
 							</a>
 						</div>
-
 						<div class="chk-checkout-section">
 
-							<!-- <?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
+							<?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
 
 							<h3 id="order_review_heading">
 								<?php esc_html_e('Your order', 'woocommerce'); ?>
@@ -91,8 +90,10 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 								<?php do_action('woocommerce_checkout_order_review'); ?>
 							</div>
 
-							<?php do_action('woocommerce_checkout_after_order_review'); ?> -->
+							<?php do_action('woocommerce_checkout_after_order_review'); ?>
 
+						</div>
+						<div class="chk-checkout-section 2">
 						</div>
 					</div>
 				</div>

@@ -365,11 +365,11 @@ $('.save-data').on('click', function () {
 
   };
 
-   // Convertir el objeto a una cadena de texto JSON
-   let datosString = JSON.stringify(datos);
+  // Convertir el objeto a una cadena de texto JSON
+  let datosString = JSON.stringify(datos);
 
-   // Guardar los datos en el almacenamiento local
-   sessionStorage.setItem('datosGuardados', datosString);
+  // Guardar los datos en el almacenamiento local
+  sessionStorage.setItem('datosGuardados', datosString);
 })
 
 jQuery(document).ready(function () {
@@ -455,4 +455,3 @@ jQuery(document).ready(function ($) {
 //   $('.woocommerce-error').css('display', 'none');
 
 // });
-
