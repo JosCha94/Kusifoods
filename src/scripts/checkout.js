@@ -451,7 +451,14 @@ jQuery(document).ready(function ($) {
   }
 })
 
-// $('.wp-element-button').on('click', function () {
-//   $('.woocommerce-error').css('display', 'none');
 
-// });
+jQuery(document).ready(function ($) {
+
+  $(document.body).on('updated_checkout', function () {
+    // alert("actualizado checkout");
+    let total = $('#order_review > table > tfoot > tr.order-total > td > strong > span > bdi').text();
+    $('#post-11 > div > div > div > div.div_checkout-dad > section.section-chk-2 > div > div.div_inside-modalCar > a > div:nth-child(3) > span > strong > span > bdi').text(total);
+  });
+
+});
+
