@@ -21,7 +21,7 @@ defined('ABSPATH') || exit;
 ?>
 <div class="woocommerce-shipping-fields" style="margin-top: calc(100vw * (20 / var(--width_base))); color:white;">
 	<!-- ---------------CAMBIAR A TRUE AL SUBIR A PRODUCCION-------------------- -->
-	<?php if (false === WC()->cart->needs_shipping_address()): ?>
+	<?php if (true === WC()->cart->needs_shipping_address()): ?>
 
 		<h3 id="ship-to-different-address" class="color-beige font-ext">
 			<label class="woocommerce-form__label woocommerce-form__label-for-checkbox checkbox">

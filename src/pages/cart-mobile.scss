@@ -63,6 +63,12 @@
   #divTotal-Subt {
     margin-bottom: calculate(30);
 
+    position: absolute;
+    top: 71%;
+    left: 0;
+    padding-left: calculate(25);
+    padding-right: calculate(25);
+
     div:first-child {
       justify-content: flex-start;
       gap: calculate(5);
@@ -70,7 +76,7 @@
 
     .divider_cart-2,
     div:last-child {
-      display: none;
+      // display: none;
     }
   }
 
