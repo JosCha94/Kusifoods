@@ -2,7 +2,8 @@
 
   .div_checkout-dad {
     flex-direction: column-reverse;
-    .section-chk-1{
+
+    .section-chk-1 {
       width: 100%;
       padding: calculate(20);
     }
@@ -40,12 +41,16 @@
       }
     }
   }
-  .chk-checkout-section{
+
+  .chk-checkout-section {
+
     background-color: var(--color-beige-web);
-    #order_review_heading{
+
+    #order_review_heading {
       display: block;
     }
-    .shop_table{
+
+    .shop_table {
       display: block;
       margin-bottom: calculate(30) !important;
     }
