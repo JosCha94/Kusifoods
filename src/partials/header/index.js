@@ -1,9 +1,45 @@
 import $ from "jquery"
 
+let patron, patron2;
 let ruta_nueva = "";
 let ruta_actual = window.location.href;
 
-// ------------ PRODUCCION --------------
+// Detectar el entorno basándose en la URL actual
+if (ruta_actual.includes("kusifoods.com")) {
+  patron = "https://kusifoods.com";
+  patron2 = "https://kusifoods.com/es";
+} else if (ruta_actual.includes("apros-qa")) {
+  patron = "https://apros-qa.net.pe/kusi-foods/";
+  patron2 = "https://apros-qa.net.pe/kusi-foods/es/";
+} else if (ruta_actual.includes("kusifoods.local")) {
+  patron = "http://kusifoods.local";
+  patron2 = "http://kusifoods.local/es";
+}
+
+// Cambiar ruta btn ingles
+$('.btn-en').on('click', function () {
+  if (ruta_actual.startsWith(patron2)) {
+    let nuevo_valor = patron;
+    ruta_nueva = nuevo_valor + ruta_actual.substring(patron2.length);
+  }
+  window.location.href = ruta_nueva;
+});
+
+// Cambiar ruta btn español
+$('.btn-es').on('click', function () {
+  if (ruta_actual.startsWith(patron2)) {
+  } else if (ruta_actual.startsWith(patron)) {
+    let nuevo_valor = patron2;
+    ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+  }
+  window.location.href = ruta_nueva;
+});
+
+
+// -------------------------------------
+
+
+// // ------------ PRODUCCION --------------
 
 // let patron = "https://kusifoods.com";
 // let patron2 = "https://kusifoods.com/es";
@@ -27,14 +63,14 @@ let ruta_actual = window.location.href;
 // });
 
 
-// ---------- APROS -------------
+// // ---------- APROS -------------
 
 // let patron = "https://apros-qa.net.pe/kusi-foods/";
 // let patron2 = "https://apros-qa.net.pe/kusi-foods/es/";
 // // cambiar ruta btn ingles
 // $('.btn-en').on('click', function () {
 //   if (ruta_actual.startsWith(patron2)) {
-//     let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/"; 
+//     let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/";
 //     ruta_nueva = nuevo_valor + ruta_actual.substring(patron2.length);
 //   }
 //   window.location.href = ruta_nueva;
@@ -45,37 +81,36 @@ let ruta_actual = window.location.href;
 //   if (ruta_actual.startsWith(patron2)) {
 //   } else
 //     if (ruta_actual.startsWith(patron)) {
-//       let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/"; 
+//       let nuevo_valor = "https://apros-qa.net.pe/kusi-foods/es/";
 //       ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
 //     }
 //   window.location.href = ruta_nueva;
 // })
 
 
-// ----------- LOCAL ---------------
+// // ----------- LOCAL ---------------
 
-let patron = "http://kusifoods.local";
-let patron2 = "http://kusifoods.local/es";
-// cambiar ruta btn ingles
-$('.btn-en').on('click', function () {
-  if (ruta_actual.startsWith(patron2)) {
-    let nuevo_valor = "http://kusifoods.local"; // Reemplaza esto con el valor que deseas  
-    ruta_nueva = nuevo_valor + ruta_actual.substring(patron2.length);
-  }
-  window.location.href = ruta_nueva;
-});
-// cambiar ruta btn español
-$('.btn-es').on('click', function () {
-  if (ruta_actual.startsWith(patron2)) {
-  } else
-    if (ruta_actual.startsWith(patron)) {
-      let nuevo_valor = "http://kusifoods.local/es";
-      ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
-    }
-  window.location.href = ruta_nueva;
-});
+// let patron = "http://kusifoods.local";
+// let patron2 = "http://kusifoods.local/es";
+// // cambiar ruta btn ingles
+// $('.btn-en').on('click', function () {
+//   if (ruta_actual.startsWith(patron2)) {
+//     let nuevo_valor = "http://kusifoods.local"; // Reemplaza esto con el valor que deseas  
+//     ruta_nueva = nuevo_valor + ruta_actual.substring(patron2.length);
+//   }
+//   window.location.href = ruta_nueva;
+// });
+// // cambiar ruta btn español
+// $('.btn-es').on('click', function () {
+//   if (ruta_actual.startsWith(patron2)) {
+//   } else
+//     if (ruta_actual.startsWith(patron)) {
+//       let nuevo_valor = "http://kusifoods.local/es";
+//       ruta_nueva = nuevo_valor + ruta_actual.substring(patron.length);
+//     }
+//   window.location.href = ruta_nueva;
+// });
 
-// -------------------------------------
 // -------------------------------------
 
 export function initMenu() {
@@ -255,11 +290,11 @@ $(document).ready(function () {
     window.location.pathname.indexOf("/legales/") > -1 ||
     window.location.pathname.indexOf("/confirmar/") > -1
   ) {
-      $(".estilo-idiomas a").hover(function () {
-        $(this).css("border-bottom", "1px solid var(--color-negro)");
-      }, function () {
-        $(this).css("border-bottom", "none");
-      });
+    $(".estilo-idiomas a").hover(function () {
+      $(this).css("border-bottom", "1px solid var(--color-negro)");
+    }, function () {
+      $(this).css("border-bottom", "none");
+    });
   } else {
     $(window).scroll(scrollFunction);
     function scrollFunction() {
