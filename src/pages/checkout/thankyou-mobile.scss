@@ -1,0 +1,42 @@
+@media (max-width: 767px) {
+  .woocommerce-order {
+    padding: calculate(10);
+
+    // background: rebeccapurple;
+    .order_details {
+      display: flex;
+      flex-direction: column;
+
+      .woocommerce-order-overview__order,
+      .woocommerce-order-overview__date,
+      .woocommerce-order-overview__total,
+      .woocommerce-order-overview__payment-method {
+        margin-right: 0;
+        padding-right: 0;
+      }
+    }
+  }
+
+  .div-btn-home {
+    a {
+      padding: calculate(0) calculate(0);
+    }
+  }
+
+  .woocommerce-order {
+
+    padding-top: calculate(90) !important;
+
+  }
+  .thankyou-2 {
+    width: 100% !important;
+    flex-direction: column;
+    padding-left:calculate(0) !important;
+    padding-right: calculate(0) !important;
+  }
+  .w-50thanks{
+    width: 100% !important;
+    margin-bottom: calculate(10) !important;;
+  }
+
+}

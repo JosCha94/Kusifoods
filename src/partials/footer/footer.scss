@@ -18,7 +18,6 @@ footer form input[type="email"]{
     margin-right: calc(100vw*(18/var(--width_base)));
 }
 input[type="submit"]{
-    background: var(--color-beige);
     border-radius: calc(100vw*(5/var(--width_base)));
     width: calc(100vw*(179/var(--width_base)));
     height: calc(100vw*(40/var(--width_base)));
@@ -29,13 +28,22 @@ input[type="submit"]{
     display: flex;
     align-items: center;
     text-align: center;
-    color: var(--color-negro);
+    // background: var(--color-beige);
+    // color: var(--color-negro);
+    background: var(--color-negro);
+    color: var(--color-beige);
+    border: 1px solid var(--color-beige);
     display: flex;
     justify-content: center;
     align-items: center;
 }
+input[type="submit"]:hover{
+    color: var(--color-negro);
+    background: var(--color-beige);
+}
 .inline-input p{
     display: flex;
+    align-items: flex-end;
 }
 .wpcf7-spinner{
     display: none;
@@ -49,12 +57,13 @@ input[type="submit"]{
 footer form{
     margin-top: calc(100vw*(39/var(--width_base)));
 }
-.wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.unaccepted .wpcf7-response-output, .wpcf7 form.payment-required .wpcf7-response-output {
+.wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.unaccepted .wpcf7-response-output, .wpcf7 form.payment-required .wpcf7-response-output, .wpcf7 form.sent .wpcf7-response-output {
     border-color: var(--color-beige) !important;
     color: var(--color-beige) !important;
     font-size: calc(100vw*(14/var(--width_base))) !important;
 }
 .body-redes{
+    width: calc(100vw*(100/var(--width_base)));
     display: flex;
     flex-direction: column;
 }
@@ -70,7 +79,8 @@ footer form{
 .box-b{
     width: calc(100vw*(844/var(--width_base)));
     display: flex;
-    justify-content: space-between;
+    // justify-content: space-between;
+    justify-content: flex-end;
     align-items: flex-end;
 }
 .box-a > div{
@@ -98,4 +108,15 @@ footer form{
 }
 .mrg-b-10{
     margin-bottom: calc(100vw*(10/var(--width_base))) !important;
+}
+
+.wpcf7-response-output{
+    position: absolute;
+    width: 42%;
+}
+.wpcf7-not-valid-tip{
+    display: none;
+}
+.sub-footer{
+    width: 50%;
 }

@@ -5,6 +5,7 @@
     }
     .head-footer{
         flex-wrap: wrap;
+        flex-direction: column;
     }
     .head-footer img{
         width: calc(100vw*(105.89/var(--width_base)));
@@ -28,7 +29,9 @@
         font-size: calc(100vw*(13/var(--width_base)));
     }
     .body-redes{
-        display: none;
+        // display: none;
+        margin-top: calculate(20);
+        row-gap: calculate(20);;
     }
     .body-address{
         width: 100%;
@@ -49,5 +52,17 @@
     .p-dir{
         font-size: calc(100vw*(13/var(--width_base)));
         line-height: calc(100vw*(20/var(--width_base)));
+    }
+
+    .wpcf7-response-output{
+        position: static;
+        width: calc(100vw*(300/var(--width_base)));
+    }
+
+    // .wpcf7-form-control .has-spinner .wpcf7-submit{
+    //     padding: 8px 20px !important;
+    // }
+    .sub-footer{
+            width: 100%;
     }
 }

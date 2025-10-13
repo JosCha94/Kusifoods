@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html <?php language_attributes(); ?>>
 
 <head>
   <?php
@@ -12,11 +12,29 @@
 
 </head>
 
+<?php
+$red_1 = get_field("red_1", 5);
+$link_red_1 = get_field("link_red_1", 5);
+$red_2 = get_field("red_2", 5);
+$link_red_2 = get_field("link_red_2", 5);
+$red_3 = get_field("red_3", 5);
+$link_red_3 = get_field("link_red_3", 5);
+?>
+<?php
+$ruta_actual = home_url();
+$patron = "es/";
+if (substr($ruta_actual, -strlen($patron)) === $patron) {
+  $nuevaRuta = substr($ruta_actual, 0, -strlen($patron));
+  $ruta = $nuevaRuta;
+} else {
+  $ruta = $ruta_actual;
+}
+?>
+
 <body>
 
-  <!-- <header class="bg-green-300 text-white font-bold navbar"> -->
   <header class="navbar">
-    <a href="<?php echo home_url(); ?>" style="text-decoration: none;">
+    <a href="<?= home_url(); ?>" aria-label="Homepage Kusifoods" style="text-decoration: none;">
       <svg class="logo" width="80" height="42" viewBox="0 0 80 42" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M17.3296 13.8663C17.3296 15.6231 18.0492 17.6269 18.0492 17.7257V17.8174H11.9961V17.7257C11.9961 17.634 12.7157 15.6231 12.7157 13.8663V5.13844C12.7157 3.38159 11.9961 1.37778 11.9961 1.279V1.19434H18.0492V1.28606C18.0492 1.37778 17.3296 3.38864 17.3296 5.1455V13.8663ZM28.8714 17.7257V17.8174H21.7601C21.7601 17.7257 21.6472 15.8771 20.6948 14.4025L17.6047 9.647C17.5342 9.53411 17.513 9.48472 17.6541 9.37183L21.8094 5.54061C23.7495 3.76259 22.9171 1.47656 22.9171 1.33545V1.19434H28.3917V1.30723C27.4251 1.95635 26.381 2.9018 25.09 4.08009L21.4214 7.49503L26.2964 14.466C27.277 15.8983 28.8714 17.634 28.8714 17.7257Z" fill="#EAD2AA" />
         <path d="M29.8602 10.7971V5.13844C29.8602 3.38159 29.1406 1.37778 29.1406 1.279V1.19434H35.1937V1.28606C35.1937 1.37778 34.4741 3.38864 34.4741 5.1455V11.3545C34.4741 14.7482 35.8569 16.2017 38.0721 16.2017C40.2873 16.2017 41.7689 14.7271 41.7689 11.5167V7.10697C41.7689 4.47521 40.3367 1.46951 40.3367 1.33545V1.19434H44.3792V1.33545C44.3792 1.47656 42.947 4.47521 42.947 7.10697V11.5167C42.947 16.2299 40.3367 18.0997 36.8305 18.0997C33.557 18.0926 29.8602 16.4063 29.8602 10.7971Z" fill="#EAD2AA" />
@@ -30,21 +48,22 @@
       </svg>
 
     </a>
+    <div class="div_menu_inside">
 
-    <ul class="menu">
-      <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-      <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-      <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-      <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-    </ul>
-    <a href="#" class="btn_menu" style="text-decoration: none;">
-      <h2>Menu</h2>
-    </a>
-    <div class="mobile-navs">
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+        // 'menu_class' => "",
+        'container_class' => "header-menu-list-container",
+      ));
+      ?>
+      <div class="div-idiomas">
+        <p class="estilo-idiomas"><a href="#" onclick="return false;" class="btn-es">ES</a> / <a href="#" onclick="return false;" class="btn-en">EN</a></p>
+      </div>
+      <div class="d-flex" id="carPlusNum">
+        <div class="carro-icon">
 
-      <div class="carro-icon">
-      
-          <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="icon-cart" width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <mask id="mask0_340_3476" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
               <rect y="0.638672" width="22.6436" height="22.6436" fill="#EAD2AA" />
             </mask>
@@ -52,39 +71,57 @@
               <path d="M6.60427 21.3961C6.08535 21.3961 5.64113 21.2113 5.2716 20.8418C4.90206 20.4722 4.7173 20.028 4.7173 19.5091C4.7173 18.9902 4.90206 18.5459 5.2716 18.1764C5.64113 17.8069 6.08535 17.6221 6.60427 17.6221C7.12318 17.6221 7.56741 17.8069 7.93694 18.1764C8.30647 18.5459 8.49124 18.9902 8.49124 19.5091C8.49124 20.028 8.30647 20.4722 7.93694 20.8418C7.56741 21.2113 7.12318 21.3961 6.60427 21.3961ZM16.0391 21.3961C15.5202 21.3961 15.076 21.2113 14.7064 20.8418C14.3369 20.4722 14.1521 20.028 14.1521 19.5091C14.1521 18.9902 14.3369 18.5459 14.7064 18.1764C15.076 17.8069 15.5202 17.6221 16.0391 17.6221C16.558 17.6221 17.0023 17.8069 17.3718 18.1764C17.7413 18.5459 17.9261 18.9902 17.9261 19.5091C17.9261 20.028 17.7413 20.4722 17.3718 20.8418C17.0023 21.2113 16.558 21.3961 16.0391 21.3961ZM5.80231 6.30031L8.06667 11.0177H14.6711L17.2656 6.30031H5.80231ZM4.906 4.41334H18.8224C19.1841 4.41334 19.4592 4.57452 19.6479 4.89687C19.8366 5.21923 19.8445 5.54552 19.6715 5.87574L16.3222 11.914C16.1492 12.2285 15.9172 12.4723 15.6263 12.6452C15.3354 12.8182 15.017 12.9047 14.6711 12.9047H7.6421L6.60427 14.7917H17.9261V16.6786H6.60427C5.89665 16.6786 5.36201 16.3681 5.00034 15.7469C4.63867 15.1258 4.62295 14.5086 4.95317 13.8954L6.22687 11.5838L2.83033 4.41334H0.943359V2.52637H4.00968L4.906 4.41334Z" fill="#EAD2AA" />
             </g>
           </svg>
-        
+
+        </div>
+        <?php
+        // $carrito = WC()->cart->get_cart();
+        // $num = 0;
+        $cart_counter = WC()->cart->get_cart_contents_count();
+
+        // foreach ($carrito as $producto_carrito => $cart_item) {
+        //   $num++;
+        // }
+        echo '<div class="circulo p-parraf cart-counter text-sps">' . $cart_counter . '</div>';
+        ?>
+
       </div>
-      <div class="toggle-menu  block md:hidden">
-        <svg width="29" height="21" viewBox="0 0 29 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="top" d="M26.7588 8.75H2.25879C1.2923 8.75 0.508789 9.53351 0.508789 10.5C0.508789 11.4665 1.2923 12.25 2.25879 12.25H26.7588C27.7253 12.25 28.5088 11.4665 28.5088 10.5C28.5088 9.53351 27.7253 8.75 26.7588 8.75Z" fill="#EAD2AA" />
-          <path class="middle" d="M2.25879 4.08301H26.7588C27.7253 4.08301 28.5088 3.2995 28.5088 2.33301C28.5088 1.36652 27.7253 0.583008 26.7588 0.583008H2.25879C1.2923 0.583008 0.508789 1.36652 0.508789 2.33301C0.508789 3.2995 1.2923 4.08301 2.25879 4.08301Z" fill="#EAD2AA" />
-          <path class="bottom" d="M26.7588 16.916H2.25879C1.2923 16.916 0.508789 17.6995 0.508789 18.666C0.508789 19.6325 1.2923 20.416 2.25879 20.416H26.7588C27.7253 20.416 28.5088 19.6325 28.5088 18.666C28.5088 17.6995 27.7253 16.916 26.7588 16.916Z" fill="#EAD2AA" />
-        </svg>
+
+      <div class="mobile-navs">
+        <div class="toggle-menu  block md:hidden">
+          <svg width="29" height="21" viewBox="0 0 29 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="top" d="M26.7588 8.75H2.25879C1.2923 8.75 0.508789 9.53351 0.508789 10.5C0.508789 11.4665 1.2923 12.25 2.25879 12.25H26.7588C27.7253 12.25 28.5088 11.4665 28.5088 10.5C28.5088 9.53351 27.7253 8.75 26.7588 8.75Z" fill="#EAD2AA" />
+            <path class="middle" d="M2.25879 4.08301H26.7588C27.7253 4.08301 28.5088 3.2995 28.5088 2.33301C28.5088 1.36652 27.7253 0.583008 26.7588 0.583008H2.25879C1.2923 0.583008 0.508789 1.36652 0.508789 2.33301C0.508789 3.2995 1.2923 4.08301 2.25879 4.08301Z" fill="#EAD2AA" />
+            <path class="bottom" d="M26.7588 16.916H2.25879C1.2923 16.916 0.508789 17.6995 0.508789 18.666C0.508789 19.6325 1.2923 20.416 2.25879 20.416H26.7588C27.7253 20.416 28.5088 19.6325 28.5088 18.666C28.5088 17.6995 27.7253 16.916 26.7588 16.916Z" fill="#EAD2AA" />
+          </svg>
+        </div>
       </div>
     </div>
   </header>
 
   <div id="slideoutmenu">
     <nav class="navigation">
-      <ul class="">
-        <li><a href="<?php echo home_url(); ?>/story/">Story</a></li>
-        <li><a href="<?php echo home_url(); ?>/products/">Products</a></li>
-        <li><a href="<?php echo home_url(); ?>/recipes/">Recipes</a></li>
-        <li><a href="<?php echo home_url(); ?>/contact">Contact</a></li>
-        <li><a href="<?php echo home_url(); ?>/cart/">Carrito</a></li>
-      </ul>
+      <?php
+      wp_nav_menu(array(
+        'menu' => 'Principal',
+      ));
+      ?>
     </nav>
     <div class="">
       <div class="redes">
-        <a href="#" target="_blank">Instagram</a>
-        <a href="#" target="_blank">Facebook</a>
-        <a href="#" target="_blank">Whatsapp</a>
+        <?php if ($link_red_1) : ?>
+          <a href="<?= $link_red_1; ?>" target="_blank"><?= $red_1; ?></a>
+        <?php endif; ?>
+        <?php if ($link_red_2) : ?>
+          <a href="<?= $link_red_2; ?>" target="_blank"><?= $red_2; ?></a>
+        <?php endif; ?>
+        <?php if ($link_red_3) : ?>
+          <a href="<?= $link_red_3; ?>" target="_blank"><?= $red_3; ?></a>
+        <?php endif; ?>
       </div>
       <div class="copyright">
         <p>
-          Copyright © 2023 - Kusi Foods. All rights reserved.
+          <?= __("Copyright © 2023 - Kusi Foods. All rights reserved.", "kusi") ?>
         </p>
       </div>
     </div>
   </div>
-</body>

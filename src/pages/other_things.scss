@@ -1,0 +1,25 @@
+//  .woocommerce-error {
+//     display: none;
+//  }
+
+.woocommerce .woocommerce-notices-wrapper .woocommerce-error{
+    display: none;
+  }
+
+.woocommerce-info, .return-to-shop, .woocommerce-message{
+    display: none;
+}
+
+.entry-header .entry-title{
+    display: none;
+}
+
+.entry-header{
+    width: 100%;
+    height: calc(100vw * (48 / var(--width_base)));
+}
+
+.search-form,.inside-right-sidebar{
+    display: none;
+}
+

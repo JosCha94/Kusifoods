@@ -1,12 +1,14 @@
 .box-1-recipes{
     width: calc(100vw*(1015/var(--width_base)));
+    padding-top: calc(100vw*(50/var(--width_base)));
 }
 .box-2-recipes{
     width: calc(100vw*(705/var(--width_base)));
-    height: calc(100vw*(705/var(--width_base)));
+    height: calc(100vw*(652/var(--width_base)));
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
+    border-radius: 10px !important;
 }
 .intro-recipes{
     background: var(--color-beige-web);
@@ -14,7 +16,7 @@
 }
 .box-1-recipes {
     h1{
-        margin-bottom:  calc(100vw*(30/var(--width_base))) !important; 
+        margin-bottom:  calc(100vw*(75/var(--width_base))) !important; 
     }
 }
 .chef-tips{
@@ -23,8 +25,8 @@
     }
 }
 .chef-tips{
-    padding-bottom: calc(100vw * 120 / var(--width_base));
-    padding-top: calc(100vw * 100 / var(--width_base));
+    padding-bottom: calculate(120);
+    padding-top: calculate(60);
 }
 .finder-recipes{
     padding-bottom: calc(100vw * 131 / var(--width_base));

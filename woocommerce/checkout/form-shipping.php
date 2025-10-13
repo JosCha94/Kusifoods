@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Checkout shipping information form
  *
@@ -16,55 +17,148 @@
  * @global WC_Checkout $checkout
  */
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 ?>
-<div class="woocommerce-shipping-fields">
-	<?php if ( true === WC()->cart->needs_shipping_address() ) : ?>
+<div class="woocommerce-shipping-fields" style="margin-top: calc(100vw * (20 / var(--width_base))); color:white;">
+	<!-- ---------------CAMBIAR A TRUE AL SUBIR A PRODUCCION-------------------- -->
+	<?php if (true === WC()->cart->needs_shipping_address()): ?>
 
-		<h3 id="ship-to-different-address">
+		<h3 id="ship-to-different-address" class="color-beige font-ext">
 			<label class="woocommerce-form__label woocommerce-form__label-for-checkbox checkbox">
-				<input id="ship-to-different-address-checkbox" class="woocommerce-form__input woocommerce-form__input-checkbox input-checkbox" <?php checked( apply_filters( 'woocommerce_ship_to_different_address_checked', 'shipping' === get_option( 'woocommerce_ship_to_destination' ) ? 1 : 0 ), 1 ); ?> type="checkbox" name="ship_to_different_address" value="1" /> <span><?php esc_html_e( 'Ship to a different address?', 'woocommerce' ); ?></span>
+				<input id="ship-to-different-address-checkbox"
+					class="woocommerce-form__input woocommerce-form__input-checkbox input-checkbox" <?php checked(apply_filters('woocommerce_ship_to_different_address_checked', 'shipping' === get_option('woocommerce_ship_to_destination') ? 1 : 0), 1); ?> type="checkbox"
+					name="ship_to_different_address" value="1" /> <span>
+					<?php esc_html_e('Ship to a different address?', 'woocommerce'); ?>
+				</span>
 			</label>
 		</h3>
 
-		<div class="shipping_address">
+		<div class="shipping_address" style="display:grid; row-gap: calc(100vw * (15 / var(--width_base)));">
 
-			<?php do_action( 'woocommerce_before_checkout_shipping_form', $checkout ); ?>
+			<?php do_action('woocommerce_before_checkout_shipping_form', $checkout); ?>
 
-			<div class="woocommerce-shipping-fields__field-wrapper">
+			<!-- <div class="woocommerce-shipping-fields__field-wrapper">
 				<?php
-				$fields = $checkout->get_checkout_fields( 'shipping' );
+				$fields = $checkout->get_checkout_fields('shipping');
 
-				foreach ( $fields as $key => $field ) {
-					woocommerce_form_field( $key, $field, $checkout->get_value( $key ) );
+				foreach ($fields as $key => $field) {
+					woocommerce_form_field($key, $field, $checkout->get_value($key));
 				}
 				?>
-			</div>
+			</div> -->
 
-			<?php do_action( 'woocommerce_after_checkout_shipping_form', $checkout ); ?>
+			<!-- FORM -->
+			<?php
+			$fields = $checkout->get_checkout_fields('shipping');
+			// Primera fila
+			echo '<div class="row" id="name">';
+			echo '<div class="column">';
+			$field = $fields['shipping_first_name'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("First name", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_first_name', $field, $checkout->get_value('shipping_first_name'));
+			echo '</div>';
+			echo '<div class="column">';
+			$field = $fields['shipping_last_name'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("Last name", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_last_name', $field, $checkout->get_value('shipping_last_name'));
+			echo '</div>';
+			echo '</div>';
 
+			// Segunda fila
+			echo '<div class="row company_name">';
+			echo '<div class="column">';
+			$field = $fields['shipping_company'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("Company name (optional)", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_company', $field, $checkout->get_value('shipping_company'));
+			echo '</div>';
+			echo '</div>';
+
+			// Tercera fila
+			echo '<div class="row">';
+			echo '<div class="column">';
+			$field = $fields['shipping_country'];
+			$field['placeholder'] = $field['label']; // Utilizar el label como placeholder
+			$field['label'] = false; // Eliminar el label
+			woocommerce_form_field('shipping_country', $field, $checkout->get_value('shipping_country'));
+			echo '</div>';
+			echo '</div>';
+
+			// Cuarta fila
+			echo '<div class="row street_address">';
+			echo '<div class="column w-100ext">';
+			$field = $fields['shipping_address_1'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("House number and street name", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_address_1', $field, $checkout->get_value('shipping_address_1'));
+			echo '</div>';
+			echo '<div class="column w-100ext">';
+			$field = $fields['shipping_address_2'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("Apartment, suite, unit, etc. (optional)", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_address_2', $field, $checkout->get_value('shipping_address_2'));
+			echo '</div>';
+			echo '</div>';
+
+			// Quinta fila
+			echo '<div class="row div-city">';
+			echo '<div class="column">';
+			$field = $fields['shipping_city'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("Town / City", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_city', $field, $checkout->get_value('shipping_city'));
+			echo '</div>';
+			echo '<div class="column">';
+			$field = $fields['shipping_state'];
+			$field['placeholder'] = $field['label'];
+			$field['label'] = false;
+			woocommerce_form_field('shipping_state', $fields, $checkout->get_value('shipping_state'));
+			echo '</div>';
+			echo '<div class="column">';
+			$field = $fields['shipping_postcode'];
+			// $field['placeholder'] = $field['label'];
+			$field['placeholder'] = __("ZIP Code", "kusi");
+			$field['label'] = false;
+			woocommerce_form_field('shipping_postcode', $field, $checkout->get_value('shipping_postcode'));
+			echo '</div>';
+			echo '</div>';
+
+			?>
+			<!-- END FORM -->
+
+			<?php do_action('woocommerce_after_checkout_shipping_form', $checkout); ?>
 		</div>
-
 	<?php endif; ?>
 </div>
+
 <div class="woocommerce-additional-fields">
-	<?php do_action( 'woocommerce_before_order_notes', $checkout ); ?>
+	<?php do_action('woocommerce_before_order_notes', $checkout); ?>
 
-	<?php if ( apply_filters( 'woocommerce_enable_order_notes_field', 'yes' === get_option( 'woocommerce_enable_order_comments', 'yes' ) ) ) : ?>
+	<?php if (apply_filters('woocommerce_enable_order_notes_field', 'yes' === get_option('woocommerce_enable_order_comments', 'yes'))): ?>
 
-		<?php if ( ! WC()->cart->needs_shipping() || wc_ship_to_billing_address_only() ) : ?>
+		<?php if (!WC()->cart->needs_shipping() || wc_ship_to_billing_address_only()): ?>
 
-			<h3><?php esc_html_e( 'Additional information', 'woocommerce' ); ?></h3>
+			<h3>
+				<?php esc_html_e('Additional information', 'woocommerce'); ?>
+			</h3>
 
 		<?php endif; ?>
 
 		<div class="woocommerce-additional-fields__field-wrapper">
-			<?php foreach ( $checkout->get_checkout_fields( 'order' ) as $key => $field ) : ?>
-				<?php woocommerce_form_field( $key, $field, $checkout->get_value( $key ) ); ?>
+			<?php foreach ($checkout->get_checkout_fields('order') as $key => $field): ?>
+				<?php woocommerce_form_field($key, $field, $checkout->get_value($key)); ?>
 			<?php endforeach; ?>
 		</div>
 
 	<?php endif; ?>
 
-	<?php do_action( 'woocommerce_after_order_notes', $checkout ); ?>
+	<?php do_action('woocommerce_after_order_notes', $checkout); ?>
 </div>

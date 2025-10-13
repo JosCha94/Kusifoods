@@ -1,0 +1,18 @@
+.woocommerce-order {
+  .order_details {
+    a {
+      color: var(--color-negro);
+    }
+  }
+}
+.div-btn-home{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: calculate(120);
+  margin-bottom: calculate(40);
+  a{
+    padding: calculate(20) calculate(40);
+  }
+}

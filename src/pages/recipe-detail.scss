@@ -7,6 +7,7 @@
     background-position: center !important;
     background-size: cover !important;
     position: relative;
+    border-radius: 10px;
 }
 .w-561{
     width: calc(100vw*(561/var(--width_base)));
@@ -45,11 +46,13 @@
 .message-text{
     position: relative;
 }
+
 .message-text img{
     position: absolute;
     right: 0;
     top: 0;
 }
+
 .enjoy-meals-2{
     background: var(--color-beige-web);
     padding-top: calc(100vw*(145/var(--width_base)));
@@ -88,6 +91,7 @@
     background-size: cover !important;
     background-position: center !important;
     position: relative;
+    border-radius: 10px;
 }
 .card-step{
     width: calc(100vw*(916/var(--width_base))) !important;
@@ -99,6 +103,7 @@
     background-position: center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
+    border-radius: 10px;
 }
 .text-step{
     width: calc(100vw*(415/var(--width_base)));
@@ -113,10 +118,14 @@
 }
 .steps{
     background: var(--color-beige-web);
-    padding-bottom:  calc(100vw * 127 / var(--width_base));
+    padding-bottom:  calculate(180);
+overflow: hidden;
 }
 .card-step{
     display: flex !important;
+}
+.slider-steps .slick-arrow{
+    top: 115%;
 }
 .slider-steps .slick-arrow svg path {
     fill: var(--color-negro) !important;
@@ -132,17 +141,21 @@
     background-size: cover !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
+    border-radius: calculate(20);
 }
 .part-presentation{
     display: flex;
     align-items: center;
 }
-.w-415{
-    width: calc(100vw * 415 / var(--width_base));
+.w-715{
+    width: calc(100vw * 715 / var(--width_base));
     margin-right: calc(100vw * 113 / var(--width_base));
 }
 .w-322{
     width: calc(100vw * 322/ var(--width_base));
+}
+.mrg-b-152{
+    margin-bottom: calculate(152);
 }
 .mrg-b-203{
     margin-bottom: calc(100vw * 203 / var(--width_base));
@@ -155,4 +168,42 @@
 }
 .mrg-b-35{
     margin-bottom: calc(100vw * 35 / var(--width_base)) !important;
+}
+.container-lg_2{
+    width: 100%;
+    margin-left: calculate(100);
+    .slider-steps{
+        .slick-prev{
+            left: calculate(0);
+        }
+        .slick-next{
+            right: calculate(200);
+        }
+    }
+}
+#row-cart-response a:nth-child(2){
+    visibility: hidden;
+  }
+
+.flex-row{
+    display: flex;
+    flex-direction: row;
+}
+.w-50{
+    width: 50%;
+}
+.w-100{
+    width: 100%;
+}
+.flex-center{
+    display: flex;
+    justify-content: center;
+}
+
+.mt-10{
+    margin-top: calculate(15);
+}
+
+.mt-70{
+    margin-top: calculate(70);
 }
